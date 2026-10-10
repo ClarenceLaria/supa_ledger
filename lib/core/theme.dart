@@ -28,6 +28,7 @@ class AppTheme {
         color: Colors.black,
       ),
       bodyMedium: TextStyle(fontSize: 14, color: Colors.black),
+      bodySmall: TextStyle(fontSize: 12, color: Colors.black),
       labelLarge: TextStyle(fontSize: 14, color: Colors.black, fontWeight: FontWeight.w600),
     ),
     colorScheme: ColorScheme(
