@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/core/theme.dart';
 import 'package:supa_ledger/widgets/entry_point.dart';
 
 void main() {
@@ -13,9 +14,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Supa Ledger',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
+      theme: AppTheme.lightTheme,
       home: const EntryPoint(),
     );
   }
