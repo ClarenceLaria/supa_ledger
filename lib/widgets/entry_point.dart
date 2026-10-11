@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:supa_ledger/widgets/custom_drawer.dart';
+import 'package:supa_ledger/widgets/drawer/custom_drawer.dart';
+import 'package:supa_ledger/widgets/screen_section_layout.dart';
 
 class EntryPoint extends StatefulWidget {
   const EntryPoint({super.key});
@@ -14,6 +15,8 @@ class _EntryPointState extends State<EntryPoint> {
     Center(child: Text("Screen 2"),),
     Center(child: Text("Screen 3"),),
     Center(child: Text("Screen 4"),),
+    Center(child: Text("Screen 5"),),
+    Center(child: Text("Screen 6"),),
   ];
 
   int _selectedIndex = 0;
@@ -27,9 +30,15 @@ class _EntryPointState extends State<EntryPoint> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
-      drawer: CustomDrawer(selectedIndex: _selectedIndex, onItemTap: _onItemTapped),
-      body: Center(child: screens[_selectedIndex],),
+      body: Row(
+        children: [
+          CustomDrawer(selectedIndex: _selectedIndex, onItemTap: _onItemTapped),
+          VerticalDivider(thickness: 1, width: 1,),
+          Expanded(
+            child: ScreenSectionLayout(activeScreen: screens[_selectedIndex])
+          ),
+        ],
+      ),
     );
   }
 }

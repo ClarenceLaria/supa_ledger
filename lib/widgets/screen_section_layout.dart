@@ -1,0 +1,21 @@
+import 'package:flutter/material.dart';
+import 'package:supa_ledger/widgets/custom_appbar.dart';
+
+class ScreenSectionLayout extends StatelessWidget {
+  final Widget activeScreen;
+
+  const ScreenSectionLayout({super.key, required this.activeScreen});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: Theme.of(context).colorScheme.surface,
+      child: Column(
+        children: [
+          CustomAppbar(),
+          SizedBox(height: MediaQuery.sizeOf(context).height * 0.8, child: Center(child: activeScreen)),
+        ],
+      ),
+    );
+  }
+}
