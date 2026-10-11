@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+
+class TextFieldWidget extends StatefulWidget {
+  final String? labelText;
+  final String hintText;
+  final Icon? icon;
+
+  const TextFieldWidget({
+    super.key,
+    this.labelText,
+    required this.hintText,
+    this.icon,
+  });
+
+  @override
+  State<TextFieldWidget> createState() => _TextFieldWidgetState();
+}
+
+class _TextFieldWidgetState extends State<TextFieldWidget> {
+  final TextEditingController _textController = TextEditingController();
+
+  @override
+  void dispose () {
+    _textController.dispose();
+    super.dispose();
+  }
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: _textController,
+      textAlign: TextAlign.center,
+      textAlignVertical: TextAlignVertical.center,
+      decoration: InputDecoration(
+        labelText: widget.labelText,
+        hintText: widget.hintText,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(2), borderSide: BorderSide(color: Colors.grey, width: 0.5)),
+        prefixIcon: widget.icon,
+        prefixIconColor: Colors.grey,
+        hintStyle: TextStyle(fontSize: Theme.of(context).textTheme.bodyMedium?.fontSize, color: Colors.grey),
+        contentPadding: EdgeInsets.zero,
+      ),
+    );
+  }
+}

@@ -10,6 +10,7 @@ class ScreenSectionLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       color: Theme.of(context).colorScheme.surface,
+      width: MediaQuery.sizeOf(context).width * 0.8,
       child: Column(
         children: [
           CustomAppbar(),
