@@ -16,12 +16,20 @@ class _EntryPointState extends State<EntryPoint> {
     Center(child: Text("Screen 4"),),
   ];
 
+  int _selectedIndex = 0;
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
-      drawer: CustomDrawer(),
-      body: Center(child: Text("Screen"),),
+      drawer: CustomDrawer(selectedIndex: _selectedIndex, onItemTap: _onItemTapped),
+      body: Center(child: screens[_selectedIndex],),
     );
   }
 }
