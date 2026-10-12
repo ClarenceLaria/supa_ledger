@@ -33,10 +33,14 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
         labelText: widget.labelText,
         hintText: widget.hintText,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(2), borderSide: BorderSide(color: Colors.grey, width: 0.5)),
-        prefixIcon: widget.icon,
+        prefixIcon: Padding(padding: EdgeInsets.only(right: 4), child:widget.icon),
         prefixIconColor: Colors.grey,
         hintStyle: TextStyle(fontSize: Theme.of(context).textTheme.bodyMedium?.fontSize, color: Colors.grey),
-        contentPadding: EdgeInsets.zero,
+        contentPadding: EdgeInsets.symmetric(horizontal: 8.0),
+        prefixIconConstraints: BoxConstraints(
+          minHeight: 0,
+          minWidth: 32
+        )
       ),
     );
   }

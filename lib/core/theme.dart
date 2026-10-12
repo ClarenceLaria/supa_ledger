@@ -48,8 +48,9 @@ class AppTheme {
         backgroundColor: Color.fromARGB(255, 15, 23, 42),
         foregroundColor: Colors.white,
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+        textStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadiusGeometry.circular(12),
+          borderRadius: BorderRadiusGeometry.circular(2),
         )
       )
     ),
@@ -59,7 +60,19 @@ class AppTheme {
         foregroundColor: Colors.white,
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadiusGeometry.circular(12),
+          borderRadius: BorderRadiusGeometry.circular(2),
+        ),
+      )
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        iconColor: Color.fromARGB(255, 5, 150, 105),
+        foregroundColor: Colors.black,
+        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+        textStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+        shape: RoundedRectangleBorder(
+          side: BorderSide(color: Colors.grey),
+          borderRadius: BorderRadiusGeometry.circular(2)
         )
       )
     ),

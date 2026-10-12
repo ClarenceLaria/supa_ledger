@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:supa_ledger/widgets/custom_appbar.dart';
+import 'package:supa_ledger/widgets/appbar/custom_appbar.dart';
 
 class ScreenSectionLayout extends StatelessWidget {
   final Widget activeScreen;
