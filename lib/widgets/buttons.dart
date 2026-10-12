@@ -87,3 +87,25 @@ class CustomFilledButton extends StatelessWidget {
     );
   }
 }
+
+class CustomIconButton extends StatelessWidget {
+  final IconData icon;
+  final String toolTipText;
+  final VoidCallback? onPressed;
+
+  const CustomIconButton({
+    super.key,
+    required this.icon,
+    required this.toolTipText,
+    this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: toolTipText,
+      onPressed: onPressed ?? () {},
+      icon: Icon(icon),
+    );
+  }
+}
