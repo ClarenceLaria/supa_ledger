@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/widgets/buttons.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/chartofaccounts_header_buttons.dart';
 
 class ChartofaccountsHeader extends StatelessWidget {
   const ChartofaccountsHeader({super.key});
@@ -37,7 +39,7 @@ class ChartofaccountsHeader extends StatelessWidget {
               ),
             ],
           ),
-          
+          ChartofaccountsHeaderButtons(),
         ],
       ),
     );

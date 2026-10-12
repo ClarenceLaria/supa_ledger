@@ -15,13 +15,15 @@ class CustomOutlinedButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return OutlinedButton(
-      onPressed: () {},
+      onPressed: onPressed ?? () {},
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Icon(icon),
-          SizedBox(width: 10),
-          Text(btnText),
+          if (icon != null) ...[Icon(icon), const SizedBox(width: 10)],
+          Flexible(
+            child: Text(btnText, softWrap: true, textAlign: TextAlign.center),
+          ),
         ],
       ),
     );
@@ -43,12 +45,14 @@ class CustomElevatedButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
-      onPressed: () {},
+      onPressed: onPressed ?? () {},
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon),
-          SizedBox(width: 10),
-          Text(btnText),
+          if (icon != null) ...[Icon(icon), const SizedBox(width: 10)],
+          Flexible(
+            child: Text(btnText, softWrap: true, textAlign: TextAlign.center),
+          ),
         ],
       ),
     );
@@ -70,12 +74,14 @@ class CustomFilledButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FilledButton(
-      onPressed: () {},
+      onPressed: onPressed ?? () {},
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon),
-          SizedBox(width: 10),
-          Text(btnText),
+          if (icon != null) ...[Icon(icon), const SizedBox(width: 10)],
+          Flexible(
+            child: Text(btnText, softWrap: true, textAlign: TextAlign.center),
+          ),
         ],
       ),
     );

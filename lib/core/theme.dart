@@ -68,6 +68,7 @@ class AppTheme {
       style: OutlinedButton.styleFrom(
         iconColor: Color.fromARGB(255, 5, 150, 105),
         foregroundColor: Colors.black,
+        backgroundColor: Colors.white,
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         textStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
         shape: RoundedRectangleBorder(
