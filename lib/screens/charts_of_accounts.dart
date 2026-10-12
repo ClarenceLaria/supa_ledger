@@ -1,0 +1,20 @@
+import 'package:flutter/material.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/chartofaccounts_header.dart';
+
+class ChartsOfAccounts extends StatelessWidget {
+  const ChartsOfAccounts({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      color: colors.surface,
+      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      child: Column(
+        children: [
+          ChartofaccountsHeader(),
+        ],
+      ),
+    );
+  }
+}

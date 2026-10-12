@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/widgets/buttons.dart';
 
 class EntryOptionsButtons extends StatefulWidget {
   final bool showButtonLabels;
@@ -16,16 +17,9 @@ class _EntryOptionsButtonsState extends State<EntryOptionsButtons> {
       spacing: 20,
       children: [
         if (widget.showButtonLabels)
-          OutlinedButton(
-            onPressed: () {},
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Icon(Icons.sync_outlined),
-                SizedBox(width: 10),
-                Text("Sync Daraja"),
-              ],
-            ),
+          CustomOutlinedButton(
+            btnText: "Sync Daraja",
+            icon: Icons.sync_outlined,
           )
         else
           IconButton(
@@ -35,16 +29,7 @@ class _EntryOptionsButtonsState extends State<EntryOptionsButtons> {
           ),
 
         if (widget.showButtonLabels)
-          ElevatedButton(
-            onPressed: () {},
-            child: Row(
-              children: [
-                Icon(Icons.add),
-                SizedBox(width: 10),
-                Text("New Manual Entry"),
-              ],
-            ),
-          )
+          CustomElevatedButton(btnText: "New Manual Entry", icon: Icons.add)
         else
           IconButton(
             tooltip: "New Manual Entry",
