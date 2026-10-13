@@ -22,7 +22,7 @@ class TrialBalanceCard extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border(right: BorderSide(color: Colors.grey)),
       ),
-      width: MediaQuery.sizeOf(context).width * 0.25,
+      width: MediaQuery.sizeOf(context).width * 0.175,
       height: MediaQuery.sizeOf(context).height * 0.12,
       child: Stack(
         children: [

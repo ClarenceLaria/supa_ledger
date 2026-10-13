@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/trial_balance_card.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/trial_balance_variance_card.dart';
 
 class OpeningTrialBalance extends StatelessWidget {
   const OpeningTrialBalance({super.key});
@@ -17,7 +18,7 @@ class OpeningTrialBalance extends StatelessWidget {
         children: [
           TrialBalanceCard(title: "TOTAL DEBIT (DR)", amount: "KES 3,250,000.00", dollarAmount: "25,193.80", dollarRate: "129.00", totalAccounts: 7,),
           TrialBalanceCard(title: "TOTAL CREDIT (DR)", amount: "KES 3,250,000.00", dollarAmount: "25,193.80", dollarRate: "129.00", totalAccounts: 7,),
-          TrialBalanceCard(title: "TOTAL DEBIT (DR)", amount: "KES 3,250,000.00", dollarAmount: "25,193.80", dollarRate: "129.00"),
+          TrialBalanceVarianceCard(title: "TOTAL DEBIT (DR)", debitAmount: 3250001, creditAmount: 3250000),
         ],
       ),
     );
