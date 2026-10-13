@@ -12,6 +12,7 @@ class ChartsOfAccounts extends StatelessWidget {
       color: colors.surface,
       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       child: Column(
+        spacing: 20,
         children: [
           ChartofaccountsHeader(),  
           OpeningTrialBalance(),

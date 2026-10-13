@@ -16,7 +16,11 @@ class ChartofaccountsHeader extends StatelessWidget {
         debugPrint("Main width: $width");
         final isCompact = width < 1100;
 
-        return SizedBox(
+        return Container(
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: Colors.grey, width: 1))
+          ),
+          padding: EdgeInsets.only(bottom: 10),
           width: double.infinity,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,

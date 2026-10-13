@@ -11,7 +11,7 @@ class AccountingEquationValidator extends StatelessWidget {
     return SizedBox(
       width: MediaQuery.sizeOf(context).width * 0.2,
       child: Card(
-        shape: Border.all(color: Theme.of(context).colorScheme.tertiary),
+        shape: Border.all(color: color, width: 0.5),
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: Row(

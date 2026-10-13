@@ -7,6 +7,7 @@ class ChartofaccountsHeaderButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      spacing: 10,
       children: [
         SizedBox(
           width: 140,
