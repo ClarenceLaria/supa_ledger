@@ -43,7 +43,7 @@ class ChartofaccountsHeader extends StatelessWidget {
                         style: textTheme.bodySmall,
                         children: const [
                           TextSpan(
-                            text: 'Debit = Credit',
+                            text: 'Debit = Credit.',
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                             ),
