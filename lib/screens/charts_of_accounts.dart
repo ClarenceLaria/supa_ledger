@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/account_card.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/chartofaccounts_header.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/opening_trial_balance.dart';
 
@@ -16,6 +17,7 @@ class ChartsOfAccounts extends StatelessWidget {
         children: [
           ChartofaccountsHeader(),  
           OpeningTrialBalance(),
+          AccountCard(),
         ],
       ),
     );

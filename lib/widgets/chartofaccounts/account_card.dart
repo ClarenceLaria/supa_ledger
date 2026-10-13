@@ -1,0 +1,23 @@
+import 'package:flutter/material.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/account_card_header.dart';
+
+class AccountCard extends StatelessWidget {
+  const AccountCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      child: Card(
+        shape: RoundedRectangleBorder(
+          side: BorderSide(color: Colors.grey, width: 0.5),
+          borderRadius: BorderRadiusGeometry.circular(2)
+        ),
+        child: Column(
+          children: [
+            AccountCardHeader()
+          ],
+        ),
+      ),
+    );
+  }
+}

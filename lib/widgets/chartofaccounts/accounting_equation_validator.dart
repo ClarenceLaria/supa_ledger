@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/custom_badge.dart';
 
 class AccountingEquationValidator extends StatelessWidget {
   const AccountingEquationValidator({super.key});
@@ -7,7 +8,9 @@ class AccountingEquationValidator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isSatisfied ? Theme.of(context).colorScheme.secondary : Colors.red;
+    final color = isSatisfied
+        ? Theme.of(context).colorScheme.secondary
+        : Colors.red;
     return SizedBox(
       width: MediaQuery.sizeOf(context).width * 0.2,
       child: Card(
@@ -19,15 +22,16 @@ class AccountingEquationValidator extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Container(
-                padding: const EdgeInsets.all(8.0), // Spacing around the icon
-                decoration: BoxDecoration(
+              SizedBox(
+                width: 40,
+                height: 40,
+                child: CustomBadge(
                   color: color,
-                  borderRadius: BorderRadius.circular(
-                    2,
+                  childWidget: const Icon(
+                    Icons.balance_outlined,
+                    color: Colors.white,
                   ),
                 ),
-                child: const Icon(Icons.balance_outlined, color: Colors.white),
               ),
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
