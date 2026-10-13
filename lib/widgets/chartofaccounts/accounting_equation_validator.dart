@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 class AccountingEquationValidator extends StatelessWidget {
   const AccountingEquationValidator({super.key});
 
+  final isSatisfied = true;
+
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).colorScheme.tertiary;
+    final color = isSatisfied ? Theme.of(context).colorScheme.secondary : Colors.red;
     return SizedBox(
       width: MediaQuery.sizeOf(context).width * 0.2,
       child: Card(
@@ -14,13 +16,25 @@ class AccountingEquationValidator extends StatelessWidget {
           padding: const EdgeInsets.all(8.0),
           child: Row(
             spacing: 10,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Icon(Icons.balance_outlined, color: color),
+              Container(
+                padding: const EdgeInsets.all(8.0), // Spacing around the icon
+                decoration: BoxDecoration(
+                  color: color,
+                  borderRadius: BorderRadius.circular(
+                    2,
+                  ),
+                ),
+                child: const Icon(Icons.balance_outlined, color: Colors.white),
+              ),
               Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(
-                    width: MediaQuery.sizeOf(context).width * 0.15,
+                    width: MediaQuery.sizeOf(context).width * 0.14,
                     child: Text(
                       "Accounting Equation Satisfied",
                       style: TextStyle(
@@ -32,11 +46,11 @@ class AccountingEquationValidator extends StatelessWidget {
                     ),
                   ),
                   SizedBox(
-                    width: MediaQuery.sizeOf(context).width * 0.15,
+                    width: MediaQuery.sizeOf(context).width * 0.14,
                     child: Text(
                       "Assets = Liabilities + Equity (KES 3.25M = 980K + 2.27M). Ledger is eligible for lock.",
                       softWrap: true,
-                      style: TextStyle(fontSize: 12, ),
+                      style: TextStyle(fontSize: 12),
                     ),
                   ),
                 ],
