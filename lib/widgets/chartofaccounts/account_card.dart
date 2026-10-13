@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/account_card_header.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/account_sub_category_header.dart';
 
 class AccountCard extends StatelessWidget {
   const AccountCard({super.key});
@@ -14,7 +15,8 @@ class AccountCard extends StatelessWidget {
         ),
         child: Column(
           children: [
-            AccountCardHeader()
+            AccountCardHeader(),
+            AccountSubCategoryHeader(),
           ],
         ),
       ),

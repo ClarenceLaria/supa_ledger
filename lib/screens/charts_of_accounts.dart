@@ -9,16 +9,18 @@ class ChartsOfAccounts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return Container(
-      color: colors.surface,
-      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-      child: Column(
-        spacing: 20,
-        children: [
-          ChartofaccountsHeader(),  
-          OpeningTrialBalance(),
-          AccountCard(),
-        ],
+    return SingleChildScrollView(
+      child: Container(
+        color: colors.surface,
+        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        child: Column(
+          spacing: 20,
+          children: [
+            ChartofaccountsHeader(),  
+            OpeningTrialBalance(),
+            AccountCard(),
+          ],
+        ),
       ),
     );
   }
