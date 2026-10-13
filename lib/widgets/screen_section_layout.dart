@@ -14,7 +14,7 @@ class ScreenSectionLayout extends StatelessWidget {
       child: Column(
         children: [
           CustomAppbar(),
-          SizedBox(height: MediaQuery.sizeOf(context).height * 0.8, child: Center(child: activeScreen)),
+          SizedBox(height: MediaQuery.sizeOf(context).height * 0.89, child: Center(child: activeScreen)),
         ],
       ),
     );
