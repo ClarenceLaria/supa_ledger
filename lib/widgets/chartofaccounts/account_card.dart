@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/account_card_header.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/account_data_table.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/account_sub_category_header.dart';
 
 class AccountCard extends StatelessWidget {
@@ -17,6 +18,7 @@ class AccountCard extends StatelessWidget {
           children: [
             AccountCardHeader(),
             AccountSubCategoryHeader(),
+            AccountBalanceTable()
           ],
         ),
       ),
