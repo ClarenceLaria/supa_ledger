@@ -1,10 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class CategoryTotalWidget extends StatelessWidget {
-  const CategoryTotalWidget({super.key});
+  final int categoryTotal;
+  final String normal;
+
+  const CategoryTotalWidget({
+    super.key,
+    required this.categoryTotal,
+    required this.normal,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final formattedTotal = NumberFormat("#,##0.00").format(categoryTotal);
     return SizedBox(
       child: Row(
         spacing: 20,
@@ -18,7 +27,7 @@ class CategoryTotalWidget extends StatelessWidget {
             ),
             padding: EdgeInsets.all(6),
             child: Text(
-              "KES 3,250,000.00 Dr",
+              "KES $formattedTotal $normal",
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
           ),

@@ -3,7 +3,20 @@ import 'package:supa_ledger/widgets/chartofaccounts/category_total_widget.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/custom_badge.dart';
 
 class AccountCardHeader extends StatelessWidget {
-  const AccountCardHeader({super.key});
+  final String categoryTitle;
+  final int accountNumber;
+  final String categoryCodeRange;
+  final String normal;
+  final int categoryTotal;
+
+  const AccountCardHeader({
+    super.key,
+    required this.categoryTitle,
+    required this.accountNumber,
+    required this.categoryCodeRange,
+    required this.normal,
+    required this.categoryTotal,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -33,16 +46,16 @@ class AccountCardHeader extends StatelessWidget {
               ),
               Text.rich(
                 TextSpan(
-                  children: const [
+                  children: [
                     TextSpan(
-                      text: "1 ASSETS",
+                      text: "$accountNumber ${categoryTitle.toUpperCase()}",
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 20,
                       ),
                     ),
                     TextSpan(
-                      text: "   (Normal Debit Balance • 1000 - 1999))",
+                      text: "   (Normal Debit Balance • $categoryCodeRange))",
                       style: TextStyle(fontSize: 14),
                     ),
                   ],
@@ -50,7 +63,7 @@ class AccountCardHeader extends StatelessWidget {
               ),
             ],
           ),
-          CategoryTotalWidget(),
+          CategoryTotalWidget(categoryTotal: categoryTotal,normal: normal,),
         ],
       ),
     );

@@ -17,7 +17,7 @@ class AccountCard extends StatelessWidget {
         ),
         child: Column(
           children: [
-            AccountCardHeader(),
+            AccountCardHeader(accountNumber: 1, categoryCodeRange: "1000 - 1999",categoryTitle: "ASSETS",categoryTotal: 3250000,normal: 'DR',),
             AccountSubCategoryHeader(subCategoryCode: "1000", subCategoryTitle: "Current Assets (Cash, Liquid, Receivables, Inventory)",normal: "DR", subTotal: 2850000,),
             AccountBalanceTable(accountsData: accounts, sixthTitle: 'DARAJA / BANK RAIL')
           ],

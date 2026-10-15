@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 
 class AccountSubCategoryHeader extends StatelessWidget {
@@ -18,6 +19,7 @@ class AccountSubCategoryHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final title =
         "$subCategoryCode • $subCategoryTitle";
+    final formatedSubTotal = NumberFormat('#,##0.00').format(subTotal);
     return Container(
       height: 30,
       decoration: BoxDecoration(
@@ -33,7 +35,7 @@ class AccountSubCategoryHeader extends StatelessWidget {
             style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
           ),
           Text(
-            "Subtotal: KES ${subTotal.toStringAsFixed(2)} $normal",
+            "Subtotal: KES $formatedSubTotal $normal",
             style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
           ),
         ],
