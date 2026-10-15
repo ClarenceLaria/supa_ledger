@@ -108,8 +108,8 @@ class AccountBalanceTable extends StatelessWidget {
                   _cell(
                     Center(
                       child: StatusWidget(
-                        type: account['status']!,
-                        text: account['statusType']!,
+                        type: account['statusType']!,
+                        text: account['status']!,
                       ),
                     ),
                   ),
