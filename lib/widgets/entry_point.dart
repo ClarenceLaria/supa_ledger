@@ -12,8 +12,8 @@ class EntryPoint extends StatefulWidget {
 
 class _EntryPointState extends State<EntryPoint> {
   final screens = [
+    Center(child: Text("Screen 1"),),
     ChartsOfAccounts(),
-    Center(child: Text("Screen 2"),),
     Center(child: Text("Screen 3"),),
     Center(child: Text("Screen 4"),),
     Center(child: Text("Screen 5"),),

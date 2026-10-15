@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/data/account_data.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/balance_field.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/normal_field_container.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/status_widget.dart';
 
 class AccountBalanceTable extends StatelessWidget {
@@ -9,7 +10,6 @@ class AccountBalanceTable extends StatelessWidget {
 
   static const Color borderColor = Color(0xFFC5C8D0);
   static const Color headerColor = Color(0xFF344054);
-  static const Color debitColor = Color(0xFFE1ECFF);
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +71,6 @@ class AccountBalanceTable extends StatelessWidget {
                       ),
                     ),
                   ),
-
                   _cell(
                     Column(
                       crossAxisAlignment:
@@ -91,39 +90,21 @@ class AccountBalanceTable extends StatelessWidget {
                       ],
                     ),
                   ),
-
                   _cell(
                     Text(
                       account['subcategory']!,
                       style: textTheme.bodyMedium,
                     ),
                   ),
-
                   _cell(
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: debitColor,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                        child: Text(
-                          account['normal']!,
-                          style: textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
+                      child: NormalFieldContainer(normal: account['normal']!,),
                     ),
                   ),
                   _cell(
-BalanceField(initialValue: account['balance']!,)
+                    BalanceField(initialValue: account['balance']!,)
                   ),
-
                   _cell(
                     Center(
                       child: StatusWidget(
@@ -132,13 +113,10 @@ BalanceField(initialValue: account['balance']!,)
                       ),
                     ),
                   ),
-
                   _cell(
                     IconButton(
                       tooltip: 'Edit account',
-                      onPressed: () {
-                        // TODO: Open account editing dialog.
-                      },
+                      onPressed: () {},
                       icon: const Icon(
                         Icons.edit_outlined,
                         size: 19,
