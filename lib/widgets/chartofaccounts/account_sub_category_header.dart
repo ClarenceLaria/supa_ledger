@@ -1,12 +1,23 @@
 import 'package:flutter/material.dart';
 
 class AccountSubCategoryHeader extends StatelessWidget {
-  const AccountSubCategoryHeader({super.key});
+  final String subCategoryCode;
+  final String subCategoryTitle;
+  final int subTotal;
+  final String normal;
+
+  const AccountSubCategoryHeader({
+    super.key,
+    required this.subCategoryCode,
+    required this.subCategoryTitle,
+    required this.subTotal,
+    required this.normal,
+  });
 
   @override
   Widget build(BuildContext context) {
     final title =
-        "1000 • Current Assets (Cash, Liquid, Receivables, Inventory)";
+        "$subCategoryCode • $subCategoryTitle";
     return Container(
       height: 30,
       decoration: BoxDecoration(
@@ -22,7 +33,7 @@ class AccountSubCategoryHeader extends StatelessWidget {
             style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
           ),
           Text(
-            "Subtotal: KES 2,850,000.00 Dr",
+            "Subtotal: KES ${subTotal.toStringAsFixed(2)} $normal",
             style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
           ),
         ],

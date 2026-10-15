@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/data/account_data.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/account_card_header.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/account_data_table.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/account_sub_category_header.dart';
@@ -17,8 +18,8 @@ class AccountCard extends StatelessWidget {
         child: Column(
           children: [
             AccountCardHeader(),
-            AccountSubCategoryHeader(),
-            AccountBalanceTable()
+            AccountSubCategoryHeader(subCategoryCode: "1000", subCategoryTitle: "Current Assets (Cash, Liquid, Receivables, Inventory)",normal: "DR", subTotal: 2850000,),
+            AccountBalanceTable(accountsData: accounts, sixthTitle: 'DARAJA / BANK RAIL')
           ],
         ),
       ),

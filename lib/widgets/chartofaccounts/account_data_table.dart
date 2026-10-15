@@ -1,12 +1,18 @@
 
 import 'package:flutter/material.dart';
-import 'package:supa_ledger/data/account_data.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/balance_field.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/normal_field_container.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/status_widget.dart';
 
 class AccountBalanceTable extends StatelessWidget {
-  const AccountBalanceTable({super.key});
+  final List<Map<String, String>> accountsData;
+  final String sixthTitle;
+
+  const AccountBalanceTable({
+    super.key,
+    required this.accountsData,
+    required this.sixthTitle
+  });
 
   static const Color borderColor = Color(0xFFC5C8D0);
   static const Color headerColor = Color(0xFF344054);
@@ -51,13 +57,13 @@ class AccountBalanceTable extends StatelessWidget {
                 _header('SUBCATEGORY'),
                 _header('NORMAL'),
                 _header('OPENING BALANCE (KES)'),
-                _header('DARAJA / BANK RAIL'),
+                _header(sixthTitle),
                 _header('ACTIONS'),
               ],
             ),
 
             // Account rows
-            ...accounts.map(
+            ...accountsData.map(
               (account) => TableRow(
                 decoration: const BoxDecoration(
                   color: Colors.white,
