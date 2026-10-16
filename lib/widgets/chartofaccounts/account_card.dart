@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:supa_ledger/data/account_data.dart';
-import 'package:supa_ledger/models/account_category.dart';
+import 'package:supa_ledger/models/account_type.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/account_card_header.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/account_data_table.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/account_sub_category_header.dart';
 
 class AccountCard extends StatelessWidget {
-  final AccountCategoryData category;
+  final AccountTypeData category;
 
   const AccountCard({
     super.key,

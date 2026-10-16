@@ -1,13 +1,13 @@
 
-class AccountCategoryData {
+class AccountTypeData {
   final int accountNumber;
   final String categoryCodeRange;
   final String categoryTitle;
   final double categoryTotal;
   final String normal;
-  final List<AccountSubcategoryData> subcategories;
+  final List<AccountSubTypeData> subcategories;
 
-  const AccountCategoryData({
+  const AccountTypeData({
     required this.accountNumber,
     required this.categoryCodeRange,
     required this.categoryTitle,
@@ -17,14 +17,14 @@ class AccountCategoryData {
   });
 }
 
-class AccountSubcategoryData {
+class AccountSubTypeData {
   final String subCategoryCode;
   final String subCategoryTitle;
   final String normal;
   final double subTotal;
   final List<AccountModel> accounts;
 
-  const AccountSubcategoryData({
+  const AccountSubTypeData({
     required this.subCategoryCode,
     required this.subCategoryTitle,
     required this.normal,

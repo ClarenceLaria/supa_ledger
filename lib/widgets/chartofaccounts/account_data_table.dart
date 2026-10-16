@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-import 'package:supa_ledger/models/account_category.dart';
+import 'package:supa_ledger/models/account_type.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/balance_field.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/normal_field_container.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/status_widget.dart';

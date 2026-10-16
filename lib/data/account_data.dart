@@ -1,4 +1,4 @@
-import 'package:supa_ledger/models/account_category.dart';
+import 'package:supa_ledger/models/account_type.dart';
 
 final List<AccountModel> accounts = [
     AccountModel(
@@ -48,15 +48,15 @@ final List<AccountModel> accounts = [
 // Keep your existing accounts list here.
 // Each subcategory receives only its own account rows.
 
-final List<AccountCategoryData> accountCategories = [
-  AccountCategoryData(
+final List<AccountTypeData> accountCategories = [
+  AccountTypeData(
     accountNumber: 1,
     categoryCodeRange: '1000 - 1999',
     categoryTitle: 'ASSETS',
     categoryTotal: 3250000,
     normal: 'DR',
     subcategories: [
-      AccountSubcategoryData(
+      AccountSubTypeData(
         subCategoryCode: '1000',
         subCategoryTitle:
             'Current Assets (Cash, Liquid, Receivables, Inventory)',
@@ -70,7 +70,7 @@ final List<AccountCategoryData> accountCategories = [
         }).toList(),
       ),
 
-      AccountSubcategoryData(
+      AccountSubTypeData(
         subCategoryCode: '1500',
         subCategoryTitle: 'Non-current Assets',
         normal: 'DR',
@@ -85,14 +85,14 @@ final List<AccountCategoryData> accountCategories = [
     ],
   ),
 
-  AccountCategoryData(
+  AccountTypeData(
     accountNumber: 2,
     categoryCodeRange: '2000 - 2999',
     categoryTitle: 'LIABILITIES',
     categoryTotal: 850000,
     normal: 'CR',
     subcategories: [
-      AccountSubcategoryData(
+      AccountSubTypeData(
         subCategoryCode: '2000',
         subCategoryTitle: 'Current Liabilities',
         normal: 'CR',
@@ -105,7 +105,7 @@ final List<AccountCategoryData> accountCategories = [
         }).toList(),
       ),
 
-      AccountSubcategoryData(
+      AccountSubTypeData(
         subCategoryCode: '2500',
         subCategoryTitle: 'Non-current Liabilities',
         normal: 'CR',
@@ -120,14 +120,14 @@ final List<AccountCategoryData> accountCategories = [
     ],
   ),
 
-  AccountCategoryData(
+  AccountTypeData(
     accountNumber: 3,
     categoryCodeRange: '3000 - 3999',
     categoryTitle: 'EQUITY',
     categoryTotal: 1200000,
     normal: 'CR',
     subcategories: [
-      AccountSubcategoryData(
+      AccountSubTypeData(
         subCategoryCode: '3000',
         subCategoryTitle: 'Capital and Retained Earnings',
         normal: 'CR',
@@ -142,14 +142,14 @@ final List<AccountCategoryData> accountCategories = [
     ],
   ),
 
-  AccountCategoryData(
+  AccountTypeData(
     accountNumber: 4,
     categoryCodeRange: '4000 - 4999',
     categoryTitle: 'REVENUE',
     categoryTotal: 0,
     normal: 'CR',
     subcategories: [
-      AccountSubcategoryData(
+      AccountSubTypeData(
         subCategoryCode: '4000',
         subCategoryTitle: 'Operating Revenue',
         normal: 'CR',
@@ -164,14 +164,14 @@ final List<AccountCategoryData> accountCategories = [
     ],
   ),
 
-  AccountCategoryData(
+  AccountTypeData(
     accountNumber: 5,
     categoryCodeRange: '5000 - 5999',
     categoryTitle: 'EXPENSES',
     categoryTotal: 0,
     normal: 'DR',
     subcategories: [
-      AccountSubcategoryData(
+      AccountSubTypeData(
         subCategoryCode: '5000',
         subCategoryTitle: 'Operating Expenses',
         normal: 'DR',
