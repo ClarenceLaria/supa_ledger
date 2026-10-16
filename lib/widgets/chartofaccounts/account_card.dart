@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/data/account_data.dart';
+import 'package:supa_ledger/models/account_category.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/account_card_header.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/account_data_table.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/account_sub_category_header.dart';
 
 class AccountCard extends StatelessWidget {
-  const AccountCard({super.key});
+  final AccountCategoryData category;
+
+  const AccountCard({
+    super.key,
+    required this.category,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -17,9 +23,11 @@ class AccountCard extends StatelessWidget {
         ),
         child: Column(
           children: [
-            AccountCardHeader(accountNumber: 1, categoryCodeRange: "1000 - 1999",categoryTitle: "ASSETS",categoryTotal: 3250000,normal: 'DR',),
-            AccountSubCategoryHeader(subCategoryCode: "1000", subCategoryTitle: "Current Assets (Cash, Liquid, Receivables, Inventory)",normal: "DR", subTotal: 2850000,),
-            AccountBalanceTable(accountsData: accounts, sixthTitle: 'DARAJA / BANK RAIL')
+            AccountCardHeader(accountNumber: category.accountNumber, categoryCodeRange: category.categoryCodeRange,categoryTitle: category.categoryTitle,categoryTotal: category.categoryTotal,normal: category.normal,),
+            for (final subCategory in category.subcategories) ...[
+            AccountSubCategoryHeader(subCategoryCode: subCategory.subCategoryCode, subCategoryTitle: subCategory.subCategoryTitle,normal: subCategory.normal, subTotal: subCategory.subTotal,),
+            AccountBalanceTable(accountsData: subCategory.accounts, sixthTitle: 'DARAJA / BANK RAIL')
+            ],
           ],
         ),
       ),

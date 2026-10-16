@@ -7,7 +7,7 @@ class AccountCardHeader extends StatelessWidget {
   final int accountNumber;
   final String categoryCodeRange;
   final String normal;
-  final int categoryTotal;
+  final double categoryTotal;
 
   const AccountCardHeader({
     super.key,

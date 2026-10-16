@@ -22,7 +22,7 @@ class AccountSubcategoryData {
   final String subCategoryTitle;
   final String normal;
   final double subTotal;
-  final List<Map<String, dynamic>> accounts;
+  final List<AccountModel> accounts;
 
   const AccountSubcategoryData({
     required this.subCategoryCode,

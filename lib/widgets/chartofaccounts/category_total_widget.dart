@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 class CategoryTotalWidget extends StatelessWidget {
-  final int categoryTotal;
+  final double categoryTotal;
   final String normal;
 
   const CategoryTotalWidget({

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 class AccountSubCategoryHeader extends StatelessWidget {
   final String subCategoryCode;
   final String subCategoryTitle;
-  final int subTotal;
+  final double subTotal;
   final String normal;
 
   const AccountSubCategoryHeader({
