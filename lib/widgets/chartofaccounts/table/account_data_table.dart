@@ -1,9 +1,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/models/account_type.dart';
-import 'package:supa_ledger/widgets/chartofaccounts/balance_field.dart';
-import 'package:supa_ledger/widgets/chartofaccounts/normal_field_container.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/table/balance_field.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/table/normal_field_container.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/status_widget.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/table/table_header.dart';
 
 class AccountBalanceTable extends StatelessWidget {
   final List<AccountModel> accountsData;
@@ -16,7 +17,6 @@ class AccountBalanceTable extends StatelessWidget {
   });
 
   static const Color borderColor = Color(0xFFC5C8D0);
-  static const Color headerColor = Color(0xFF344054);
 
   @override
   Widget build(BuildContext context) {
@@ -53,13 +53,13 @@ class AccountBalanceTable extends StatelessWidget {
                 color: Colors.white,
               ),
               children: [
-                _header('CODE'),
-                _header('ACCOUNT NAME'),
-                _header('SUBCATEGORY'),
-                _header('NORMAL'),
-                _header('OPENING BALANCE (KES)'),
-                _header(sixthTitle),
-                _header('ACTIONS'),
+                TableHeader(text:'CODE'),
+                TableHeader(text:'ACCOUNT NAME'),
+                TableHeader(text:'SUBCATEGORY'),
+                TableHeader(text:'NORMAL'),
+                TableHeader(text:'OPENING BALANCE (KES)'),
+                TableHeader(text:sixthTitle),
+                TableHeader(text:'ACTIONS'),
               ],
             ),
 
@@ -70,7 +70,7 @@ class AccountBalanceTable extends StatelessWidget {
                   color: Colors.white,
                 ),
                 children: [
-                  _cell(
+                  CustomTableCell(child:
                     Text(
                       account.code,
                       style: textTheme.bodyMedium?.copyWith(
@@ -78,7 +78,7 @@ class AccountBalanceTable extends StatelessWidget {
                       ),
                     ),
                   ),
-                  _cell(
+                  CustomTableCell(child:
                     Column(
                       crossAxisAlignment:
                           CrossAxisAlignment.start,
@@ -97,22 +97,22 @@ class AccountBalanceTable extends StatelessWidget {
                       ],
                     ),
                   ),
-                  _cell(
+                  CustomTableCell(child:
                     Text(
                       account.subcategory,
                       style: textTheme.bodyMedium,
                     ),
                   ),
-                  _cell(
+                  CustomTableCell(child:
                     Align(
                       alignment: Alignment.centerLeft,
                       child: NormalFieldContainer(normal: account.normal,),
                     ),
                   ),
-                  _cell(
+                  CustomTableCell(child:
                     BalanceField(initialValue: account.balance,)
                   ),
-                  _cell(
+                  CustomTableCell(child:
                     Center(
                       child: StatusWidget(
                         type: account.statusType,
@@ -120,7 +120,7 @@ class AccountBalanceTable extends StatelessWidget {
                       ),
                     ),
                   ),
-                  _cell(
+                  CustomTableCell(child:
                     IconButton(
                       tooltip: 'Edit account',
                       onPressed: () {},
@@ -137,34 +137,6 @@ class AccountBalanceTable extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-
-  static Widget _header(String text) {
-    return Container(
-      height: 46,
-      alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: Text(
-        text,
-        maxLines: 1,
-        style: const TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.3,
-          color: headerColor,
-        ),
-      ),
-    );
-  }
-
-  static Widget _cell(Widget child) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 10,
-        vertical: 10,
-      ),
-      child: child,
     );
   }
 }
