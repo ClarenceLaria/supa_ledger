@@ -3,6 +3,7 @@ import 'package:supa_ledger/data/account_data.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/account_card.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/chartofaccounts_header.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/opening_trial_balance.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/screen_footer.dart';
 
 class ChartsOfAccounts extends StatelessWidget {
   const ChartsOfAccounts({super.key});
@@ -22,6 +23,7 @@ class ChartsOfAccounts extends StatelessWidget {
             for (final category in accountCategories) ...[
               AccountCard(category: category),
             ],
+            ScreenFooter(),
           ],
         ),
       ),
