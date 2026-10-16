@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class BalanceField extends StatefulWidget {
-  final String initialValue;
+  final double initialValue;
 
   const BalanceField({super.key, required this.initialValue});
 
@@ -15,7 +16,8 @@ class _BalanceFieldState extends State<BalanceField> {
   @override
   void initState() {
     super.initState();
-    controller = TextEditingController(text: widget.initialValue);
+    final formatedInitialValue = NumberFormat('#,##0.00').format(widget.initialValue);
+    controller = TextEditingController(text: formatedInitialValue);
   }
 
   @override

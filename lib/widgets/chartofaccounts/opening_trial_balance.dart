@@ -21,7 +21,7 @@ class OpeningTrialBalance extends StatelessWidget {
         children: [
           TrialBalanceCard(title: "TOTAL DEBIT (DR)", amount: "KES 3,250,000.00", dollarAmount: "25,193.80", dollarRate: "129.00", totalAccounts: 7,),
           TrialBalanceCard(title: "TOTAL CREDIT (DR)", amount: "KES 3,250,000.00", dollarAmount: "25,193.80", dollarRate: "129.00", totalAccounts: 7,),
-          TrialBalanceVarianceCard(title: "TOTAL DEBIT (DR)", debitAmount: 3250001, creditAmount: 3250000),
+          TrialBalanceVarianceCard(title: "TOTAL DEBIT (DR)", debitAmount: 3250000, creditAmount: 3250000),
           AccountingEquationValidator(),
         ],
       ),

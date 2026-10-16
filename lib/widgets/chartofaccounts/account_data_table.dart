@@ -1,11 +1,12 @@
 
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/models/account_category.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/balance_field.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/normal_field_container.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/status_widget.dart';
 
 class AccountBalanceTable extends StatelessWidget {
-  final List<Map<String, String>> accountsData;
+  final List<AccountModel> accountsData;
   final String sixthTitle;
 
   const AccountBalanceTable({
@@ -71,7 +72,7 @@ class AccountBalanceTable extends StatelessWidget {
                 children: [
                   _cell(
                     Text(
-                      account['code']!,
+                      account.code,
                       style: textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
@@ -84,13 +85,13 @@ class AccountBalanceTable extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          account['name']!,
+                          account.name,
                           style: textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w500,
                           ),
                         ),
                         Text(
-                          account['description']!,
+                          account.description,
                           style: textTheme.bodyMedium,
                         ),
                       ],
@@ -98,24 +99,24 @@ class AccountBalanceTable extends StatelessWidget {
                   ),
                   _cell(
                     Text(
-                      account['subcategory']!,
+                      account.subcategory,
                       style: textTheme.bodyMedium,
                     ),
                   ),
                   _cell(
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: NormalFieldContainer(normal: account['normal']!,),
+                      child: NormalFieldContainer(normal: account.normal,),
                     ),
                   ),
                   _cell(
-                    BalanceField(initialValue: account['balance']!,)
+                    BalanceField(initialValue: account.balance,)
                   ),
                   _cell(
                     Center(
                       child: StatusWidget(
-                        type: account['statusType']!,
-                        text: account['status']!,
+                        type: account.statusType,
+                        text: account.status,
                       ),
                     ),
                   ),
