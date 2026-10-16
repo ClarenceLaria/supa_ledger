@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/popup/account_allocations_table.dart';
 
 class AccountAllocations extends StatelessWidget {
   const AccountAllocations({super.key});
@@ -9,6 +10,7 @@ class AccountAllocations extends StatelessWidget {
       child: Column (
         children: [
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text.rich(
                 TextSpan(
@@ -28,7 +30,7 @@ class AccountAllocations extends StatelessWidget {
               ),
             ],
           ),
-          
+          AccountAllocationsTable(),
         ]
       )
     );

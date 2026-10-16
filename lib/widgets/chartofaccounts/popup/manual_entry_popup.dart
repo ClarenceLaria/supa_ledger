@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:supa_ledger/widgets/buttons.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/popup/account_allocations.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/popup/date_account_selector.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/popup/popup_header.dart';
