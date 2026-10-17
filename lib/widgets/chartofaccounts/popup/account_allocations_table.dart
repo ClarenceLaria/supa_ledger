@@ -1,9 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/data/account_data.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/table/table_header.dart';
+import 'package:supa_ledger/widgets/filterable_dropdown.dart';
 
-class AccountAllocationsTable extends StatelessWidget {
+class AccountAllocationsTable extends StatefulWidget {
   const AccountAllocationsTable({super.key});
   static const Color borderColor = Color(0xFFC5C8D0);
+
+  @override
+  State<AccountAllocationsTable> createState() => _AccountAllocationsTableState();
+}
+
+class _AccountAllocationsTableState extends State<AccountAllocationsTable> {
+  String? selectedValue;
 
   @override
   Widget build(BuildContext context) {
@@ -14,9 +23,9 @@ class AccountAllocationsTable extends StatelessWidget {
       child: Table(
         defaultVerticalAlignment: TableCellVerticalAlignment.middle,
         border: const TableBorder(
-          horizontalInside: BorderSide(color: borderColor, width: 0.8),
-          top: BorderSide(color: borderColor),
-          bottom: BorderSide(color: borderColor),
+          horizontalInside: BorderSide(color: AccountAllocationsTable.borderColor, width: 0.8),
+          top: BorderSide(color: AccountAllocationsTable.borderColor),
+          bottom: BorderSide(color: AccountAllocationsTable.borderColor),
         ),
         columnWidths: const {
           0: FixedColumnWidth(115),
@@ -47,26 +56,14 @@ class AccountAllocationsTable extends StatelessWidget {
               children: [
                 CustomTableCell(
                   child: Text(
-                    "",
+                    "01",
                     style: textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
                 CustomTableCell(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        "",
-                        style: textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      Text("", style: textTheme.bodyMedium),
-                    ],
-                  ),
+                  child: FilterableDropdown(selectedValue: selectedValue!, onSelected: (String? value) {}, data: accounts)
                 ),
                 CustomTableCell(
                   child: Text("", style: textTheme.bodyMedium),
