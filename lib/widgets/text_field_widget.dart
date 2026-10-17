@@ -4,12 +4,16 @@ class TextFieldWidget extends StatefulWidget {
   final String? labelText;
   final String hintText;
   final Icon? icon;
+  final TextAlign align;
+  final Color color;
 
   const TextFieldWidget({
     super.key,
     this.labelText,
     required this.hintText,
     this.icon,
+    this.align = TextAlign.center, 
+    this.color = Colors.white,
   });
 
   @override
@@ -28,7 +32,7 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
   Widget build(BuildContext context) {
     return TextField(
       controller: _textController,
-      textAlign: TextAlign.center,
+      textAlign: widget.align,
       textAlignVertical: TextAlignVertical.center,
       decoration: InputDecoration(
         labelText: widget.labelText,
@@ -41,7 +45,9 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
         prefixIconConstraints: BoxConstraints(
           minHeight: 0,
           minWidth: 32
-        )
+        ),
+        filled: true,
+        fillColor: widget.color,
       ),
     );
   }

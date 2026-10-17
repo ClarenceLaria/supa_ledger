@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supa_ledger/data/account_data.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/table/table_header.dart';
 import 'package:supa_ledger/widgets/filterable_dropdown.dart';
+import 'package:supa_ledger/widgets/text_field_widget.dart';
 
 class AccountAllocationsTable extends StatefulWidget {
   const AccountAllocationsTable({super.key});
@@ -17,9 +18,10 @@ class _AccountAllocationsTableState extends State<AccountAllocationsTable> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final color = ColorScheme.of(context).surface;
 
     return SizedBox(
-      width: 1500,
+      width: 1000,
       child: Table(
         defaultVerticalAlignment: TableCellVerticalAlignment.middle,
         border: const TableBorder(
@@ -31,10 +33,9 @@ class _AccountAllocationsTableState extends State<AccountAllocationsTable> {
           0: FixedColumnWidth(115),
           1: FixedColumnWidth(375),
           2: FixedColumnWidth(235),
-          3: FixedColumnWidth(190),
+          3: FixedColumnWidth(250),
           4: FixedColumnWidth(250),
-          5: FixedColumnWidth(240),
-          6: FixedColumnWidth(95),
+          5: FixedColumnWidth(95),
         },
         children: [
           // Table header
@@ -66,20 +67,17 @@ class _AccountAllocationsTableState extends State<AccountAllocationsTable> {
                   child: FilterableDropdown(selectedValue: selectedValue!, onSelected: (String? value) {}, data: accounts)
                 ),
                 CustomTableCell(
-                  child: Text("", style: textTheme.bodyMedium),
+                  child: TextFieldWidget(hintText: "Paid for inventory"),
                 ),
                 CustomTableCell(
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Center(),
-                  ),
+                  child: TextFieldWidget(hintText: "0.00", align: TextAlign.right, color: color,),
                 ),
                 CustomTableCell(
-                  child: Center(),
+                  child: TextFieldWidget(hintText: "0.00", align: TextAlign.right, color: color,),
                 ),
                 CustomTableCell(
                   child: IconButton(
-                    tooltip: 'Edit account',
+                    tooltip: 'Delete entry',
                     onPressed: () {},
                     icon: const Icon(
                       Icons.delete_outline,
