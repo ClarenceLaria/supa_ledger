@@ -9,15 +9,46 @@ class ManualEntryPopup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Colors.white,
-      child: Column(
-        children: [
-          PopupHeader(),
-          DateAccountSelector(),
-          AccountAllocations(),
-          DoubleEntryValidation(),
-        ],
+    return Dialog(
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: 24,
+        vertical: 24,
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: const BorderSide(
+          color: Colors.grey,
+          width: 1,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: 900,
+          maxHeight: MediaQuery.sizeOf(context).height * 0.9,
+        ),
+        child: SizedBox(
+          width: 900,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              PopupHeader(),
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.all(16),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      DateAccountSelector(),
+                      AccountAllocations(),
+                      DoubleEntryValidation(),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

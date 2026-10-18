@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/widgets/buttons.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/popup/manual_entry_popup.dart';
 
 class EntryOptionsButtons extends StatefulWidget {
   final bool showButtonLabels;
@@ -29,11 +30,27 @@ class _EntryOptionsButtonsState extends State<EntryOptionsButtons> {
           ),
 
         if (widget.showButtonLabels)
-          CustomElevatedButton(btnText: "New Manual Entry", icon: Icons.add)
+          CustomElevatedButton(btnText: "New Manual Entry", icon: Icons.add,onPressed: (){
+            showDialog<void>(
+                context: context,
+                barrierDismissible: true,
+                builder: (dialogContext) {
+                  return ManualEntryPopup();
+                },
+              );
+          },)
         else
           IconButton(
             tooltip: "New Manual Entry",
-            onPressed: () {},
+            onPressed: () {
+              showDialog<void>(
+                context: context,
+                barrierDismissible: true,
+                builder: (dialogContext) {
+                  return ManualEntryPopup();
+                },
+              );
+            },
             icon: Icon(Icons.add),
           ),
       ],

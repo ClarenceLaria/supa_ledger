@@ -9,6 +9,7 @@ class DoubleEntryValidation extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Card(
+      shape: Border.all(color: Colors.grey, width:2),
       child: Row(
         children: [
           Container(
