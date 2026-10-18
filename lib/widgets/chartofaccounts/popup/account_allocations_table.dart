@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/data/account_data.dart';
+import 'package:supa_ledger/widgets/buttons.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/table/table_header.dart';
 import 'package:supa_ledger/widgets/filterable_dropdown.dart';
 import 'package:supa_ledger/widgets/text_field_widget.dart';
@@ -9,7 +10,8 @@ class AccountAllocationsTable extends StatefulWidget {
   static const Color borderColor = Color(0xFFC5C8D0);
 
   @override
-  State<AccountAllocationsTable> createState() => _AccountAllocationsTableState();
+  State<AccountAllocationsTable> createState() =>
+      _AccountAllocationsTableState();
 }
 
 class _AccountAllocationsTableState extends State<AccountAllocationsTable> {
@@ -25,22 +27,25 @@ class _AccountAllocationsTableState extends State<AccountAllocationsTable> {
       child: Table(
         defaultVerticalAlignment: TableCellVerticalAlignment.middle,
         border: const TableBorder(
-          horizontalInside: BorderSide(color: AccountAllocationsTable.borderColor, width: 0.8),
+          horizontalInside: BorderSide(
+            color: AccountAllocationsTable.borderColor,
+            width: 0.8,
+          ),
           top: BorderSide(color: AccountAllocationsTable.borderColor),
           bottom: BorderSide(color: AccountAllocationsTable.borderColor),
         ),
         columnWidths: const {
-          0: FixedColumnWidth(115),
-          1: FixedColumnWidth(375),
-          2: FixedColumnWidth(235),
-          3: FixedColumnWidth(250),
-          4: FixedColumnWidth(250),
+          0: FixedColumnWidth(95),
+          1: FixedColumnWidth(250),
+          2: FixedColumnWidth(200),
+          3: FixedColumnWidth(180),
+          4: FixedColumnWidth(180),
           5: FixedColumnWidth(95),
         },
         children: [
           // Table header
           TableRow(
-            decoration: const BoxDecoration(color: Colors.white),
+            decoration: BoxDecoration(color: color),
             children: [
               TableHeader(text: '#'),
               TableHeader(text: 'ACCOUNT CODE & NAME'),
@@ -53,41 +58,74 @@ class _AccountAllocationsTableState extends State<AccountAllocationsTable> {
 
           // Account rows
           TableRow(
-              decoration: const BoxDecoration(color: Colors.white),
-              children: [
-                CustomTableCell(
-                  child: Text(
-                    "01",
-                    style: textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+            decoration: const BoxDecoration(color: Colors.white),
+            children: [
+              CustomTableCell(
+                child: Text(
+                  "01",
+                  style: textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-                CustomTableCell(
-                  child: FilterableDropdown(selectedValue: selectedValue!, onSelected: (String? value) {}, data: accounts)
+              ),
+              CustomTableCell(
+                child: FilterableDropdown(
+                  selectedValue: selectedValue!,
+                  onSelected: (String? value) {},
+                  data: accounts,
                 ),
-                CustomTableCell(
-                  child: TextFieldWidget(hintText: "Paid for inventory"),
+              ),
+              CustomTableCell(
+                child: TextFieldWidget(hintText: "Paid for inventory"),
+              ),
+              CustomTableCell(
+                child: TextFieldWidget(
+                  hintText: "0.00",
+                  align: TextAlign.right,
+                  color: color,
                 ),
-                CustomTableCell(
-                  child: TextFieldWidget(hintText: "0.00", align: TextAlign.right, color: color,),
+              ),
+              CustomTableCell(
+                child: TextFieldWidget(
+                  hintText: "0.00",
+                  align: TextAlign.right,
+                  color: color,
                 ),
-                CustomTableCell(
-                  child: TextFieldWidget(hintText: "0.00", align: TextAlign.right, color: color,),
-                ),
-                CustomTableCell(
-                  child: IconButton(
-                    tooltip: 'Delete entry',
-                    onPressed: () {},
-                    icon: const Icon(
-                      Icons.delete_outline,
-                      size: 19,
-                      color: Color(0xFF344054),
-                    ),
+              ),
+              CustomTableCell(
+                child: IconButton(
+                  tooltip: 'Delete entry',
+                  onPressed: () {},
+                  icon: const Icon(
+                    Icons.delete_outline,
+                    size: 19,
+                    color: Color(0xFF344054),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
+          ),
+          TableRow(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  CustomOutlinedButton(
+                    btnText: "Add Account Line (Alt + L)",
+                    icon: Icons.add_circle_outline,
+                  ),
+                  Row(
+                    spacing: 10,
+                    children: [
+                      Text("Tab: Move next cell", style: textTheme.bodySmall),
+                      Text("·", style: textTheme.bodySmall),
+                      Text("F4: Duplicate row", style: textTheme.bodySmall),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
         ],
       ),
     );
