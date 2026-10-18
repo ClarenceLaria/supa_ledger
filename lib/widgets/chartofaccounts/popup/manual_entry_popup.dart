@@ -22,31 +22,33 @@ class ManualEntryPopup extends StatelessWidget {
         ),
       ),
       clipBehavior: Clip.antiAlias,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxWidth: 900,
-          maxHeight: MediaQuery.sizeOf(context).height * 0.9,
-        ),
-        child: SizedBox(
-          width: 900,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              PopupHeader(),
-              Flexible(
-                child: SingleChildScrollView(
-                  padding: EdgeInsets.all(16),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      DateAccountSelector(),
-                      AccountAllocations(),
-                      DoubleEntryValidation(),
-                    ],
+      child: SizedBox(
+        width: 850,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+          ),
+          child: SizedBox(
+            width: 900,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                PopupHeader(),
+                Flexible(
+                  child: SingleChildScrollView(
+                    padding: EdgeInsets.all(16),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        DateAccountSelector(),
+                        AccountAllocations(),
+                        DoubleEntryValidation(),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

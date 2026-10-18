@@ -44,15 +44,19 @@ class _DateAccountSelectorState extends State<DateAccountSelector> {
               SizedBox(
                 child: Row(
                   children: [
-                    DateSelector(
-                      label: "Posting date",
-                      selectedDate: _selectedDate,
-                      onDateChanged: onDateChanged,
+                    Expanded(
+                      child: DateSelector(
+                        label: "Posting date",
+                        selectedDate: _selectedDate,
+                        onDateChanged: onDateChanged,
+                      ),
                     ),
-                    TextFieldWidget(
-                      hintText: "INV-2026-###",
-                      labelText: "* Source Doc/ Refrence No.",
-                      icon: Icon(Icons.tag_outlined),
+                    Expanded(
+                      child: TextFieldWidget(
+                        hintText: "INV-2026-###",
+                        labelText: "* Source Doc/ Refrence No.",
+                        icon: Icon(Icons.tag_outlined),
+                      ),
                     ),
                   ],
                 ),

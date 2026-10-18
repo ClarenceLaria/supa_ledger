@@ -70,8 +70,12 @@ class _AccountAllocationsTableState extends State<AccountAllocationsTable> {
               ),
               CustomTableCell(
                 child: FilterableDropdown(
-                  selectedValue: selectedValue!,
-                  onSelected: (String? value) {},
+                  selectedValue: selectedValue,
+                  onSelected: (String? value) {
+                    setState(() {
+                      selectedValue = value;
+                    });
+                  },
                   data: accounts,
                 ),
               ),
@@ -107,23 +111,30 @@ class _AccountAllocationsTableState extends State<AccountAllocationsTable> {
           ),
           TableRow(
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  CustomOutlinedButton(
-                    btnText: "Add Account Line (Alt + L)",
-                    icon: Icons.add_circle_outline,
-                  ),
-                  Row(
-                    spacing: 10,
-                    children: [
-                      Text("Tab: Move next cell", style: textTheme.bodySmall),
-                      Text("·", style: textTheme.bodySmall),
-                      Text("F4: Duplicate row", style: textTheme.bodySmall),
-                    ],
-                  ),
-                ],
+              Padding(
+                padding: const EdgeInsets.all(8),
+                child: CustomOutlinedButton(
+                  btnText: "Add Account Line (Alt + L)",
+                  icon: Icons.add_circle_outline,
+                ),
               ),
+              Padding(
+                padding: const EdgeInsets.all(8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text("Tab: Move next cell", style: textTheme.bodySmall),
+                    const SizedBox(width: 10),
+                    Text("·", style: textTheme.bodySmall),
+                    const SizedBox(width: 10),
+                    Text("F4: Duplicate row", style: textTheme.bodySmall),
+                  ],
+                ),
+              ),
+              const SizedBox.shrink(),
+              const SizedBox.shrink(),
+              const SizedBox.shrink(),
+              const SizedBox.shrink(),
             ],
           ),
         ],

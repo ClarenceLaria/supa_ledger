@@ -23,64 +23,62 @@ class CustomAppbar extends StatelessWidget {
           padding: EdgeInsets.all(20),
           height: 70,
           width: MediaQuery.sizeOf(context).width * 0.8,
-          child: Expanded(
-            child: Row(
-              spacing: 10,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text("Supa Ledger", style: textTheme.titleLarge),
-                VerticalDivider(color: Colors.grey, thickness: 1, width: 1),
-                SizedBox(
-                  width: MediaQuery.sizeOf(context).width * 0.17,
-                  height: 30,
-                  child: TextFieldWidget(
-                    hintText: "Search code, name or balance",
-                    icon: Icon(Icons.search_outlined, size: 16),
-                  ),
+          child: Row(
+            spacing: 10,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("Supa Ledger", style: textTheme.titleLarge),
+              VerticalDivider(color: Colors.grey, thickness: 1, width: 1),
+              SizedBox(
+                width: MediaQuery.sizeOf(context).width * 0.17,
+                height: 30,
+                child: TextFieldWidget(
+                  hintText: "Search code, name or balance",
+                  icon: Icon(Icons.search_outlined, size: 16),
                 ),
-                Container(
-                  decoration: BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(
-                        color: Theme.of(context).colorScheme.tertiary,
-                        width: 2,
-                      ),
-                    ),
-                  ),
-                  child: Text(
-                    "FY2024/M11",
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: textTheme.bodyMedium?.fontSize,
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(
+                      color: Theme.of(context).colorScheme.tertiary,
+                      width: 2,
                     ),
                   ),
                 ),
-                Text(
-                  "KES/ USD",
+                child: Text(
+                  "FY2024/M11",
                   style: TextStyle(
-                    color: Colors.grey,
-                    fontSize: textTheme.bodySmall?.fontSize,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
+                    fontSize: textTheme.bodyMedium?.fontSize,
                   ),
                 ),
-                EntryOptionsButtons(showButtonLabels: showButtonLabels),
-                if (showSecondaryActions) ...[
-                  VerticalDivider(color: Colors.grey, thickness: 1, width: 1),
-                  IconButton(
-                    tooltip: "Export PDF",
-                    onPressed: () {},
-                    icon: Icon(Icons.picture_as_pdf_outlined),
-                  ),
-                  IconButton(
-                    tooltip: "Notifications",
-                    onPressed: () {},
-                    icon: Icon(Icons.notifications_none),
-                  ),
-                ],
+              ),
+              Text(
+                "KES/ USD",
+                style: TextStyle(
+                  color: Colors.grey,
+                  fontSize: textTheme.bodySmall?.fontSize,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              EntryOptionsButtons(showButtonLabels: showButtonLabels),
+              if (showSecondaryActions) ...[
                 VerticalDivider(color: Colors.grey, thickness: 1, width: 1),
-                AvatarWidget(),
+                IconButton(
+                  tooltip: "Export PDF",
+                  onPressed: () {},
+                  icon: Icon(Icons.picture_as_pdf_outlined),
+                ),
+                IconButton(
+                  tooltip: "Notifications",
+                  onPressed: () {},
+                  icon: Icon(Icons.notifications_none),
+                ),
               ],
-            ),
+              VerticalDivider(color: Colors.grey, thickness: 1, width: 1),
+              AvatarWidget(),
+            ],
           ),
         );
       },
