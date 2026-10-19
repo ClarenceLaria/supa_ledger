@@ -10,7 +10,6 @@ class DateSelector extends StatelessWidget {
   final DateTime? lastDate;
   final String dateFormat;
   final bool enabled;
-  final IconData icon;
 
   const DateSelector({
     super.key,
@@ -21,7 +20,6 @@ class DateSelector extends StatelessWidget {
     this.lastDate,
     this.dateFormat = 'dd MMM yyyy',
     this.enabled = true,
-    this.icon = Icons.calendar_month_outlined,
   });
 
   Future<void> _selectDate(BuildContext context) async {
@@ -30,8 +28,8 @@ class DateSelector extends StatelessWidget {
     final DateTime? pickedDate = await showDatePicker(
       context: context,
       initialDate: selectedDate,
-      firstDate: firstDate ?? DateTime(2000),
-      lastDate: lastDate ?? DateTime(2100),
+      firstDate: firstDate ?? DateTime(2025),
+      lastDate: lastDate ?? DateTime(2040),
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
@@ -58,28 +56,33 @@ class DateSelector extends StatelessWidget {
     final theme = Theme.of(context);
     final formattedDate = DateFormat(dateFormat).format(selectedDate);
 
-    return InkWell(
-      onTap: enabled ? () => _selectDate(context) : null,
-      borderRadius: BorderRadius.circular(8),
-      child: InputDecorator(
-        decoration: InputDecoration(
-          labelText: label,
-          prefixIcon: Icon(icon),
-          suffixIcon: const Icon(Icons.calendar_today_outlined),
-          enabled: enabled,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 12,
-            vertical: 14,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 8,
+      children: [
+        Text(label, style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),),
+        InkWell(
+          onTap: enabled ? () => _selectDate(context) : null,
+          borderRadius: BorderRadius.circular(8),
+          child: InputDecorator(
+            decoration: InputDecoration(
+              suffixIcon: const Icon(Icons.calendar_today_outlined),
+              enabled: enabled,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(2),
+              ),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 14,
+              ),
+            ),
+            child: Text(
+              formattedDate,
+              style: theme.textTheme.bodyMedium,
+            ),
           ),
         ),
-        child: Text(
-          formattedDate,
-          style: theme.textTheme.bodyMedium,
-        ),
-      ),
+      ],
     );
   }
 }

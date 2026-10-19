@@ -65,7 +65,7 @@ class _DateAccountSelectorState extends State<DateAccountSelector> {
                       child: TextFieldWidget(
                         hintText: 'INV-2026-###',
                         labelText: '* Source Doc/ Reference No.',
-                        icon: const Icon(Icons.tag_outlined),
+                        icon: const Icon(Icons.tag_outlined, size: 16),
                       ),
                     ),
                   ],
@@ -81,19 +81,24 @@ class _DateAccountSelectorState extends State<DateAccountSelector> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: _categories.map((item) {
+                    ListView.builder(
+                      itemCount: _categories.length,
+                      scrollDirection: Axis.horizontal,
+                      padding: EdgeInsets.only(right: 10),
+                      itemBuilder: (BuildContext context, index){
+                        final item = _categories[index];
                         final isSelected = _selectedCategory == item;
 
                         return ChoiceChip(
                           label: Text(item),
+                          labelStyle: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
                           selected: isSelected,
+                          showCheckmark: false,
+                          disabledColor: Colors.white,
+                          selectedColor: theme.colorScheme.secondary,
                           onSelected: (_) => onCategorySelect(item),
                         );
-                      }).toList(),
-                    ),
+                      })
                   ],
                 );
 
@@ -127,10 +132,11 @@ class _DateAccountSelectorState extends State<DateAccountSelector> {
             ),
             const SizedBox(height: 8),
             Container(
+              height:50,
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: theme.colorScheme.surface,
-                borderRadius: BorderRadius.circular(6),
+                borderRadius: BorderRadius.circular(2),
                 border: Border.all(color: Colors.grey.shade300),
               ),
               child: Row(
@@ -139,7 +145,7 @@ class _DateAccountSelectorState extends State<DateAccountSelector> {
                     child: Text(
                       'Purchase of office stationery & printer toner '
                       'via petty cash / NCBA settlement',
-                      style: TextStyle(fontSize: 14),
+                      style: TextStyle(fontSize: 13),
                     ),
                   ),
                   IconButton(
