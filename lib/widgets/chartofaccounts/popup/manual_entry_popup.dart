@@ -13,6 +13,7 @@ class ManualEntryPopup extends StatelessWidget {
     final screen = MediaQuery.sizeOf(context);
 
     return Dialog(
+      backgroundColor: Colors.white,
       insetPadding: const EdgeInsets.symmetric(
         horizontal: 24,
         vertical: 24,

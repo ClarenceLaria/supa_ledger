@@ -66,6 +66,7 @@ class _DateAccountSelectorState extends State<DateAccountSelector> {
                         hintText: 'INV-2026-###',
                         labelText: '* Source Doc/ Reference No.',
                         icon: const Icon(Icons.tag_outlined, size: 16),
+                        fieldHeight: 36,
                       ),
                     ),
                   ],
@@ -138,11 +139,12 @@ class _DateAccountSelectorState extends State<DateAccountSelector> {
               height:40,
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: theme.colorScheme.surface,
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(2),
-                border: Border.all(color: Colors.grey.shade300),
+                border: Border.all(color: Colors.grey),
               ),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   const Expanded(
                     child: Text(
@@ -154,7 +156,12 @@ class _DateAccountSelectorState extends State<DateAccountSelector> {
                   IconButton(
                     tooltip: 'Edit narration',
                     onPressed: () {},
-                    icon: const Icon(Icons.edit_note_outlined),
+                    icon: const Icon(Icons.edit_note_outlined,),
+                    padding: EdgeInsets.zero,
+                    constraints: BoxConstraints(
+                      maxHeight: 32,
+                      maxWidth: 32,
+                    ),
                   ),
                 ],
               ),

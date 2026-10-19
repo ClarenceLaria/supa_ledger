@@ -31,11 +31,11 @@ class CustomAppbar extends StatelessWidget {
               VerticalDivider(color: Colors.grey, thickness: 1, width: 1),
               SizedBox(
                 width: MediaQuery.sizeOf(context).width * 0.17,
-                height: 30,
                 child: TextFieldWidget(
                   hintText: "Search code, name or balance",
                   icon: Icon(Icons.search_outlined, size: 16),
                   expandToParentHeight: true,
+                  fieldHeight: 30,
                 ),
               ),
               Container(

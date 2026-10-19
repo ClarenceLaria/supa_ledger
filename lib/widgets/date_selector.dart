@@ -58,27 +58,30 @@ class DateSelector extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 8,
       children: [
         Text(label, style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),),
-        InkWell(
-          onTap: enabled ? () => _selectDate(context) : null,
-          borderRadius: BorderRadius.circular(8),
-          child: InputDecorator(
-            decoration: InputDecoration(
-              suffixIcon: const Icon(Icons.calendar_today_outlined),
-              enabled: enabled,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(2),
+        SizedBox(height: 8,),
+        SizedBox(
+          height: 36,
+          child: InkWell(
+            onTap: enabled ? () => _selectDate(context) : null,
+            borderRadius: BorderRadius.circular(8),
+            child: InputDecorator(
+              decoration: InputDecoration(
+                suffixIcon: const Icon(Icons.calendar_today_outlined, size:16),
+                enabled: enabled,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(2),
+                ),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 6,
+                  vertical: 4,
+                ),
               ),
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 14,
+              child: Text(
+                formattedDate,
+                style: theme.textTheme.bodySmall,
               ),
-            ),
-            child: Text(
-              formattedDate,
-              style: theme.textTheme.bodyMedium,
             ),
           ),
         ),

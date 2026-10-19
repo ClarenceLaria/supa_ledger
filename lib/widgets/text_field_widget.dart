@@ -7,6 +7,7 @@ class TextFieldWidget extends StatefulWidget {
   final TextAlign align;
   final Color color;
   final bool expandToParentHeight;
+  final double? fieldHeight;
 
   const TextFieldWidget({
     super.key,
@@ -16,6 +17,7 @@ class TextFieldWidget extends StatefulWidget {
     this.align = TextAlign.center,
     this.color = Colors.white,
     this.expandToParentHeight = false,
+    this.fieldHeight,
   });
 
   @override
@@ -35,31 +37,29 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    final textField = TextField(
-      controller: _textController,
-      textAlign: widget.align,
-      expands: widget.expandToParentHeight,
-      minLines: widget.expandToParentHeight ? null : 1,
-      maxLines: widget.expandToParentHeight ? null : 1,
-      textAlignVertical: TextAlignVertical.center,
-      decoration: InputDecoration(
-        hintText: widget.hintText,
-        hintStyle: theme.textTheme.bodyMedium?.copyWith(
-          color: Colors.grey,
-          fontSize: 12,
+    final textField = SizedBox(
+      height: widget.fieldHeight,
+      child: 
+      TextField(
+        controller: _textController,
+        textAlign: widget.align,
+        textAlignVertical: TextAlignVertical.center,
+        decoration: InputDecoration(
+          hintText: widget.hintText,
+          prefixIcon: widget.icon,
+          prefixIconColor: Colors.grey,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 8,
+            vertical: 0,
+          ),
+          isDense: true,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(2),
+          ),
+          filled: true,
+          fillColor: widget.color,
         ),
-        prefixIcon: widget.icon,
-        prefixIconColor: Colors.grey,
-        prefixIconConstraints: const BoxConstraints(minWidth: 32, minHeight: 0),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(2),
-          borderSide: const BorderSide(color: Colors.grey, width: 0.5),
         ),
-        isDense: true,
-        filled: true,
-        fillColor: widget.color,
-      ),
     );
 
     // App-bar usage: no label, so return only the TextField.
@@ -70,15 +70,18 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
     // Form usage: show the label above the TextField.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          widget.labelText!,
-          style: theme.textTheme.bodySmall?.copyWith(
-            fontWeight: FontWeight.w500,
+        if (widget.labelText != null) ...[
+          Text(
+            widget.labelText!,
+            style: theme.textTheme.bodySmall?.copyWith(
+              fontWeight: FontWeight.w500,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
-        ),
-        const SizedBox(height: 8),
+          const SizedBox(height: 8), // Reduced from 8
+        ],
         textField,
       ],
     );
