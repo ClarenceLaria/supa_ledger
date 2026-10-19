@@ -8,50 +8,82 @@ class DoubleEntryValidation extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Card(
-      shape: Border.all(color: Colors.grey, width:2),
-      child: Row(
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: Colors.grey, width: 2),
-            ),
-            child: TrialBalanceCard(
-              title: "TOTAL DEBIT (DR)",
-              amount: "KES 16,820.00",
-              totalAllocations: 2,
-            ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isWide = constraints.maxWidth >= 750;
+
+        final debitCard = TrialBalanceCard(
+          title: 'TOTAL DEBIT (DR)',
+          amount: 'KES 16,820.00',
+          totalAllocations: 2,
+        );
+
+        final creditCard = TrialBalanceCard(
+          title: 'TOTAL CREDIT (CR)',
+          amount: 'KES 16,820.00',
+          totalAllocations: 1,
+        );
+
+        final netImpact = Card(
+          margin: EdgeInsets.zero,
+          shape: RoundedRectangleBorder(
+            side: const BorderSide(color: Colors.grey, width: 1),
+            borderRadius: BorderRadius.circular(8),
           ),
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: Colors.grey, width: 2),
-            ),
-            child: TrialBalanceCard(
-              title: "TOTAL CREDIT (CR)",
-              amount: "KES 16,820.00",
-              totalAllocations: 1,
-            ),
-          ),
-          Card(
-            shape: Border.all(color: Colors.grey, width: 2),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Column(
-                  spacing:5,
-                  children: [
-                    Text("NET LEDGER IMPACT", style: TextStyle(color: theme.colorScheme.secondary, fontSize: 14),),
-                    Text("0.00 KES", style: TextStyle(color: theme.colorScheme.secondary, fontSize: 15, fontWeight: FontWeight.w500),),
-                  ],
+                Text(
+                  'NET LEDGER IMPACT',
+                  style: TextStyle(
+                    color: theme.colorScheme.secondary,
+                    fontSize: 14,
+                  ),
                 ),
-                Text("Ready for ledger commit", style: TextStyle(fontSize: 12),),
+                Text(
+                  '0.00 KES',
+                  style: TextStyle(
+                    color: theme.colorScheme.secondary,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Ready for ledger commit',
+                  style: TextStyle(fontSize: 12),
+                ),
               ],
             ),
-          )
-        ],
-      ),
+          ),
+        );
+
+        if (isWide) {
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: debitCard),
+              const SizedBox(width: 12),
+              Expanded(child: creditCard),
+              const SizedBox(width: 12),
+              Expanded(child: netImpact),
+            ],
+          );
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            debitCard,
+            const SizedBox(height: 8),
+            creditCard,
+            const SizedBox(height: 8),
+            netImpact,
+          ],
+        );
+      },
     );
   }
 }

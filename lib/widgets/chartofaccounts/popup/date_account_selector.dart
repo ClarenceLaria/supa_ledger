@@ -35,83 +35,123 @@ class _DateAccountSelectorState extends State<DateAccountSelector> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+
     return Card(
-      shape: Border.all(color: Colors.grey, width: 2),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              SizedBox(
-                child: Row(
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        side: const BorderSide(color: Colors.grey, width: 1),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final isWide = constraints.maxWidth >= 750;
+
+                final dateAndReference = Row(
                   children: [
                     Expanded(
                       child: DateSelector(
-                        label: "Posting date",
+                        label: 'Posting date',
                         selectedDate: _selectedDate,
                         onDateChanged: onDateChanged,
                       ),
                     ),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: TextFieldWidget(
-                        hintText: "INV-2026-###",
-                        labelText: "* Source Doc/ Refrence No.",
-                        icon: Icon(Icons.tag_outlined),
+                        hintText: 'INV-2026-###',
+                        labelText: '* Source Doc/ Reference No.',
+                        icon: const Icon(Icons.tag_outlined),
                       ),
                     ),
                   ],
-                ),
-              ),
-              SizedBox(
-                child: Column(
+                );
+
+                final categorySelector = Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Transaction Category/ Ledger Segment",
-                      style: TextStyle(
-                        fontSize: 12,
+                      'Transaction Category / Ledger Segment',
+                      style: theme.textTheme.bodySmall?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    ListView.builder(
-                      itemCount: _categories.length,
-                      controller: ScrollController(),
-                      physics: AlwaysScrollableScrollPhysics(),
-                      scrollDirection: Axis.horizontal,
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: _categories.map((item) {
+                        final isSelected = _selectedCategory == item;
 
-                      itemBuilder: (context, index) {
-                        final item = _categories[index];
-                        return GestureDetector(
-                          onTap: () {onCategorySelect(item);},
-                          child: Container(
-                            color: _selectedCategory == item ? theme.colorScheme.secondary : Colors.white,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(2),
-                            ),
-                            child: Text(
-                              _selectedCategory,
-                              style: TextTheme.of(context).bodySmall,
-                            ),
-                          ),
+                        return ChoiceChip(
+                          label: Text(item),
+                          selected: isSelected,
+                          onSelected: (_) => onCategorySelect(item),
                         );
-                      },
+                      }).toList(),
                     ),
                   ],
-                ),
+                );
+
+                if (isWide) {
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(flex: 3, child: dateAndReference),
+                      const SizedBox(width: 20),
+                      Expanded(flex: 2, child: categorySelector),
+                    ],
+                  );
+                }
+
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    dateAndReference,
+                    const SizedBox(height: 16),
+                    categorySelector,
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'General Ledger Narration & Business Purpose',
+              style: theme.textTheme.bodySmall?.copyWith(
+                fontWeight: FontWeight.w600,
               ),
-            ],
-          ),
-          
-          Text("General Ledger Narration & Business Purpose", style:TextStyle(fontSize:  theme.textTheme.bodySmall?.fontSize, fontWeight: FontWeight.w600)),
-          Container(
-            color: Colors.white,
-            padding: EdgeInsets.all(10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text("Purchase of office stationery & printer toner via petty cash / NCBA settlement", style: TextStyle(fontSize: 16),),
-                Icon(Icons.edit_note_outlined)
-              ],
-            ))
-        ],
+            ),
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surface,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: Colors.grey.shade300),
+              ),
+              child: Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      'Purchase of office stationery & printer toner '
+                      'via petty cash / NCBA settlement',
+                      style: TextStyle(fontSize: 14),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Edit narration',
+                    onPressed: () {},
+                    icon: const Icon(Icons.edit_note_outlined),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/popup/account_allocations.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/popup/date_account_selector.dart';
@@ -9,6 +10,8 @@ class ManualEntryPopup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screen = MediaQuery.sizeOf(context);
+
     return Dialog(
       insetPadding: const EdgeInsets.symmetric(
         horizontal: 24,
@@ -16,39 +19,34 @@ class ManualEntryPopup extends StatelessWidget {
       ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(
-          color: Colors.grey,
-          width: 1,
-        ),
+        side: const BorderSide(color: Colors.grey),
       ),
       clipBehavior: Clip.antiAlias,
       child: SizedBox(
-        width: 850,
+        width: screen.width < 1000 ? screen.width * 0.92 : 1000,
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+            maxHeight: screen.height * 0.85,
           ),
-          child: SizedBox(
-            width: 900,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                PopupHeader(),
-                Flexible(
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.all(16),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        DateAccountSelector(),
-                        AccountAllocations(),
-                        DoubleEntryValidation(),
-                      ],
-                    ),
+          child: Column(
+            children: [
+              const PopupHeader(),
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: const Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      DateAccountSelector(),
+                      SizedBox(height: 16),
+                      AccountAllocations(),
+                      SizedBox(height: 16),
+                      DoubleEntryValidation(),
+                    ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
