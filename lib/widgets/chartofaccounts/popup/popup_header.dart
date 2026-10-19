@@ -16,6 +16,7 @@ class PopupHeader extends StatelessWidget {
               children: [
                 Row(
                   spacing: 20,
+                  mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     Text(
                       "Create Manual Journal Voucher",
@@ -39,7 +40,7 @@ class PopupHeader extends StatelessWidget {
               ],
             ),
           ),
-          CustomIconButton(icon: Icons.close, toolTipText: "Close Popup", onPressed: () {},),
+          CustomIconButton(icon: Icons.close, toolTipText: "Close Popup", onPressed: () {Navigator.pop(context);},),
         ],
       ),
     );

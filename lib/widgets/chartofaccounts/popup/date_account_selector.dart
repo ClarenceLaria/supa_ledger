@@ -40,7 +40,7 @@ class _DateAccountSelectorState extends State<DateAccountSelector> {
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         side: const BorderSide(color: Colors.grey, width: 1),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(2),
       ),
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -81,24 +81,27 @@ class _DateAccountSelectorState extends State<DateAccountSelector> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    ListView.builder(
-                      itemCount: _categories.length,
-                      scrollDirection: Axis.horizontal,
-                      padding: EdgeInsets.only(right: 10),
-                      itemBuilder: (BuildContext context, index){
-                        final item = _categories[index];
-                        final isSelected = _selectedCategory == item;
-
-                        return ChoiceChip(
-                          label: Text(item),
-                          labelStyle: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
-                          selected: isSelected,
-                          showCheckmark: false,
-                          disabledColor: Colors.white,
-                          selectedColor: theme.colorScheme.secondary,
-                          onSelected: (_) => onCategorySelect(item),
-                        );
-                      })
+                    // SizedBox(
+                    //   width: 350,
+                    //   child: ListView.builder(
+                    //     itemCount: _categories.length,
+                    //     scrollDirection: Axis.horizontal,
+                    //     padding: EdgeInsets.only(right: 10),
+                    //     itemBuilder: (BuildContext context, index){
+                    //       final item = _categories[index];
+                    //       final isSelected = _selectedCategory == item;
+                      
+                    //       return ChoiceChip(
+                    //         label: Text(item),
+                    //         labelStyle: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
+                    //         selected: isSelected,
+                    //         showCheckmark: false,
+                    //         disabledColor: Colors.white,
+                    //         selectedColor: theme.colorScheme.secondary,
+                    //         onSelected: (_) => onCategorySelect(item),
+                    //       );
+                    //     }),
+                    // )
                   ],
                 );
 
@@ -132,7 +135,7 @@ class _DateAccountSelectorState extends State<DateAccountSelector> {
             ),
             const SizedBox(height: 8),
             Container(
-              height:50,
+              height:40,
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: theme.colorScheme.surface,

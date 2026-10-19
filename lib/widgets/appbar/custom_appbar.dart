@@ -35,6 +35,7 @@ class CustomAppbar extends StatelessWidget {
                 child: TextFieldWidget(
                   hintText: "Search code, name or balance",
                   icon: Icon(Icons.search_outlined, size: 16),
+                  expandToParentHeight: true,
                 ),
               ),
               Container(
