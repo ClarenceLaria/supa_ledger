@@ -50,10 +50,15 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
           prefixIconColor: Colors.grey,
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 8,
-            vertical: 0,
+            vertical: 8,
           ),
           isDense: true,
-          border: OutlineInputBorder(
+          enabledBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: Colors.grey.shade700, width: 0.5,),
+            borderRadius: BorderRadius.circular(2),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: Colors.grey.shade700, width: 0.5,),
             borderRadius: BorderRadius.circular(2),
           ),
           filled: true,

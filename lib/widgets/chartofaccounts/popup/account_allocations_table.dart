@@ -20,11 +20,16 @@ class _AccountAllocationsTableState extends State<AccountAllocationsTable> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final onSurfaceColor = Color.fromARGB(255, 248, 249, 255);
     final color = ColorScheme.of(context).surface;
 
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      child: SizedBox(
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey, width: 0.5),
+          borderRadius: BorderRadius.circular(2)
+        ),
         width: 965,
         child: Column(
           children: [
@@ -84,20 +89,25 @@ class _AccountAllocationsTableState extends State<AccountAllocationsTable> {
                       ),
                     ),
                     CustomTableCell(
-                      child: TextFieldWidget(hintText: "Paid for inventory"),
-                    ),
-                    CustomTableCell(
                       child: TextFieldWidget(
-                        hintText: "0.00",
-                        align: TextAlign.right,
-                        color: color,
+                        hintText: "Paid for inventory",
+                        fieldHeight: 30,
                       ),
                     ),
                     CustomTableCell(
                       child: TextFieldWidget(
                         hintText: "0.00",
                         align: TextAlign.right,
-                        color: color,
+                        color: onSurfaceColor,
+                        fieldHeight: 30,
+                      ),
+                    ),
+                    CustomTableCell(
+                      child: TextFieldWidget(
+                        hintText: "0.00",
+                        align: TextAlign.right,
+                        color: onSurfaceColor,
+                        fieldHeight: 30,
                       ),
                     ),
                     CustomTableCell(
