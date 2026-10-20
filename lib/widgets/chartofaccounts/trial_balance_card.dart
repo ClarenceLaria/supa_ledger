@@ -7,6 +7,10 @@ class TrialBalanceCard extends StatelessWidget {
   final String? dollarAmount;
   final String? dollarRate;
   final int? totalAllocations;
+  final Color? color;
+  final double? height;
+  final double? width;
+  final double? vertPadding;
 
   const TrialBalanceCard({
     super.key,
@@ -16,6 +20,10 @@ class TrialBalanceCard extends StatelessWidget {
     this.dollarAmount,
     this.dollarRate,
     this.totalAllocations,
+    this.color = Colors.transparent,
+    this.height,
+    this.width,
+    this.vertPadding,
   });
 
   @override
@@ -23,10 +31,12 @@ class TrialBalanceCard extends StatelessWidget {
     final theme = Theme.of(context);
     return Container(
       decoration: BoxDecoration(
-        border: Border(right: BorderSide(color: Colors.grey)),
+        color: color,
+        border: height != null ? Border.all(color: Colors.grey.shade700, width: 0.5): Border(right: BorderSide(color: Colors.grey)),
       ),
-      width: MediaQuery.sizeOf(context).width * 0.175,
-      height: MediaQuery.sizeOf(context).height * 0.12,
+      width: width ?? MediaQuery.sizeOf(context).width * 0.175,
+      height: height ?? MediaQuery.sizeOf(context).height * 0.12,
+      padding: EdgeInsets.symmetric(horizontal: 10, vertical: vertPadding ?? 0),
       child: Stack(
         children: [
           Column(

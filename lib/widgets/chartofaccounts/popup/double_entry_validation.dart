@@ -16,19 +16,25 @@ class DoubleEntryValidation extends StatelessWidget {
           title: 'TOTAL DEBIT (DR)',
           amount: 'KES 16,820.00',
           totalAllocations: 2,
+          color: Colors.white,
+          height: 90,
+          vertPadding: 10,
         );
 
         final creditCard = TrialBalanceCard(
           title: 'TOTAL CREDIT (CR)',
           amount: 'KES 16,820.00',
           totalAllocations: 1,
+          color: Colors.white,
+          height: 90,
+          vertPadding: 10,
         );
 
         final netImpact = Card(
           margin: EdgeInsets.zero,
           shape: RoundedRectangleBorder(
-            side: const BorderSide(color: Colors.grey, width: 1),
-            borderRadius: BorderRadius.circular(8),
+            side: BorderSide(color: theme.colorScheme.secondary, width: 0.5),
+            borderRadius: BorderRadius.circular(2),
           ),
           child: Padding(
             padding: const EdgeInsets.all(12),
@@ -61,15 +67,24 @@ class DoubleEntryValidation extends StatelessWidget {
         );
 
         if (isWide) {
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: debitCard),
-              const SizedBox(width: 12),
-              Expanded(child: creditCard),
-              const SizedBox(width: 12),
-              Expanded(child: netImpact),
-            ],
+          return Card(
+            shape: RoundedRectangleBorder(
+              side: BorderSide(color: Colors.grey.shade700, width: 0.5),
+              borderRadius: BorderRadiusGeometry.circular(2),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: debitCard),
+                  const SizedBox(width: 12),
+                  Expanded(child: creditCard),
+                  const SizedBox(width: 12),
+                  Expanded(child: netImpact),
+                ],
+              ),
+            ),
           );
         }
 
