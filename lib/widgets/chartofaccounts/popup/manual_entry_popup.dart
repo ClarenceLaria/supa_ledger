@@ -32,7 +32,7 @@ class ManualEntryPopup extends StatelessWidget {
           ),
           child: Column(
             children: [
-              const PopupHeader(),
+              const PopupHeader(title:"Create Manual Journal Voucher",badgeText: "⬤ FY2026/ M11 (Open)", description: "Enter balanced double-entry accounting transactions. Debits must equal Credits before posting.",),
               Flexible(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(16),

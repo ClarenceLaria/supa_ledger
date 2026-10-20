@@ -2,7 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:supa_ledger/widgets/buttons.dart';
 
 class PopupHeader extends StatelessWidget {
-  const PopupHeader({super.key});
+  final String title;
+  final String description;
+  final String badgeText;
+  final Color? bgColor;
+  final Color? badgeColor;
+
+  const PopupHeader({
+    super.key,
+    required this.title,
+    required this.description,
+    required this.badgeText,
+    this.bgColor,
+    this.badgeColor,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -10,7 +23,7 @@ class PopupHeader extends StatelessWidget {
     final onSurfaceColor = Color.fromARGB(255, 248, 249, 255);
     return Container(
       padding: EdgeInsets.all(10),
-      color: theme.colorScheme.surface,
+      color: bgColor ?? theme.colorScheme.surface,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -22,14 +35,14 @@ class PopupHeader extends StatelessWidget {
                   spacing: 20,
                   children: [
                     Text(
-                      "Create Manual Journal Voucher",
+                      title,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     Card(
-                      color: onSurfaceColor,
+                      color: badgeColor ?? onSurfaceColor,
                       shape: RoundedRectangleBorder(
                         side: BorderSide(color: theme.colorScheme.secondary, width:0.5),
                         borderRadius: BorderRadiusGeometry.circular(2),
@@ -37,15 +50,15 @@ class PopupHeader extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 4),
                         child: Text(
-                          "⬤ FY2026/ M11 (Open)",
-                          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.secondary),
+                          badgeText,
+                          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.secondary, fontWeight: FontWeight.w700),
                         ),
                       ),
                     ),
                   ],
                 ),
                 Text(
-                  "Enter balanced double-entry accounting transactions. Debits must equal Credits before posting.",
+                  description,
                   style: TextTheme.of(context).bodySmall,
                 ),
               ],
