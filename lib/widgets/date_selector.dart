@@ -68,10 +68,17 @@ class DateSelector extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
             child: InputDecorator(
               decoration: InputDecoration(
+                fillColor: Colors.white,
+                filled: true,
                 suffixIcon: const Icon(Icons.calendar_today_outlined, size:16),
                 enabled: enabled,
-                border: OutlineInputBorder(
+                focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(2),
+                  borderSide: BorderSide(color: Colors.grey.shade700, width: 0.5)
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(2),
+                  borderSide: BorderSide(color: Colors.grey.shade700, width: 0.5)
                 ),
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 6,

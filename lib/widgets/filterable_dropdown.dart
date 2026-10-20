@@ -50,7 +50,7 @@ class FilterableDropdown extends StatelessWidget {
           Icons.arrow_drop_up,
           size: 20,
         ),
-        inputDecorationTheme: const InputDecorationTheme(
+        inputDecorationTheme: InputDecorationTheme(
           isDense: true,
           filled: true,
           fillColor: Colors.white,
@@ -62,10 +62,17 @@ class FilterableDropdown extends StatelessWidget {
             horizontal: 8,
             vertical: 0,
           ),
-          border: OutlineInputBorder(
+          focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.all(Radius.circular(2)),
             borderSide: BorderSide(
-              color: Colors.grey,
+              color: Colors.grey.shade700,
+              width: 0.5,
+            ),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(2)),
+            borderSide: BorderSide(
+              color: Colors.grey.shade700,
               width: 0.5,
             ),
           ),
