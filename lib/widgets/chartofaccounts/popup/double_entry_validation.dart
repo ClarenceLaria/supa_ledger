@@ -46,6 +46,7 @@ class DoubleEntryValidation extends StatelessWidget {
                   style: TextStyle(
                     color: theme.colorScheme.secondary,
                     fontSize: 14,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 Text(
@@ -53,7 +54,7 @@ class DoubleEntryValidation extends StatelessWidget {
                   style: TextStyle(
                     color: theme.colorScheme.secondary,
                     fontSize: 15,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -74,14 +75,38 @@ class DoubleEntryValidation extends StatelessWidget {
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Column(
                 children: [
-                  Expanded(child: debitCard),
-                  const SizedBox(width: 12),
-                  Expanded(child: creditCard),
-                  const SizedBox(width: 12),
-                  Expanded(child: netImpact),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text("Double-Entry Real-time Verification", style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),),
+                      Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(color: theme.colorScheme.secondary, width: 0.5),
+                          borderRadius: BorderRadius.circular(2),
+                          color: Color.fromARGB(255, 201, 247, 230),
+                        ),
+                        padding: EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                        child: Row(children: [
+                          Icon(Icons.check_circle_rounded,size: 16, color: theme.colorScheme.secondary,),
+                          const SizedBox(width: 8),
+                          Text("Balanced (Variance: KES 0.00)", style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: theme.colorScheme.secondary),),
+                        ],),
+                      )
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: debitCard),
+                      const SizedBox(width: 12),
+                      Expanded(child: creditCard),
+                      const SizedBox(width: 12),
+                      Expanded(child: netImpact),
+                    ],
+                  ),
                 ],
               ),
             ),
