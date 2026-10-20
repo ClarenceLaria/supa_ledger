@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/widgets/buttons.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/popup/custom_checkbox.dart';
 
 class PopupFooter extends StatelessWidget {
@@ -16,6 +17,12 @@ class PopupFooter extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           CustomCheckbox(label: "Create recurring auto-reversal entry"),
+          Spacer(),
+          CustomOutlinedButton(onPressed: (){},btnText: "Save as Draft",),
+          SizedBox(width: 10),
+          TextButton(onPressed: (){},child: Text("Cancel"),),
+          SizedBox(width: 10),
+          CustomElevatedButton(onPressed: (){},btnText: "Post and Lock to General Ledger (Ctrl + Enter)", icon: Icons.lock_outline),
         ],
       ),
     );
