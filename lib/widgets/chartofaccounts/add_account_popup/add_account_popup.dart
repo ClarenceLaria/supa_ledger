@@ -1,9 +1,7 @@
 
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/account_form.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/progress_indicator.dart';
-import 'package:supa_ledger/widgets/chartofaccounts/popup/account_allocations.dart';
-import 'package:supa_ledger/widgets/chartofaccounts/popup/date_account_selector.dart';
-import 'package:supa_ledger/widgets/chartofaccounts/popup/double_entry_validation.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/popup/popup_footer.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/popup/popup_header.dart';
 
@@ -38,12 +36,10 @@ class AddAccountPopup extends StatelessWidget {
               Flexible(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(16),
-                  child: const Column(
+                  child: const Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      AccountAllocations(),
-                      SizedBox(height: 16),
-                      DoubleEntryValidation(),
+                      AccountForm(),
                     ],
                   ),
                 ),

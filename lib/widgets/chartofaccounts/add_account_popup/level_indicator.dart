@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
 
 class LevelIndicatorWidget extends StatelessWidget {
-  const LevelIndicatorWidget({super.key});
+  final String level;
+  final String levelTitle;
+
+  const LevelIndicatorWidget({
+    super.key,
+    required this.level,
+    required this.levelTitle,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,9 +29,9 @@ class LevelIndicatorWidget extends StatelessWidget {
                 width: 2.0, // Thickness of the border
               ),
             ),
-            child: const Text('1', style: TextStyle(fontSize: 11)),
+            child: Text(level, style: TextStyle(fontSize: 11)),
           ),
-          Text('Category (Level 1)', style: TextStyle(fontSize: 11)),
+          Text('$levelTitle (Level $level)', style: TextStyle(fontSize: 11)),
         ],
       ),
     );

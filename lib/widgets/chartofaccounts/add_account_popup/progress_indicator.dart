@@ -9,8 +9,13 @@ class ProgressIndicatorWidget extends StatelessWidget {
     final theme = Theme.of(context);
     return Card(
       child: Row(
+        spacing: 16,
         children: [
-          LevelIndicatorWidget(),
+          LevelIndicatorWidget(level: "1", levelTitle: "Category",),
+          Icon(Icons.chevron_right_outlined,size: 16, color: theme.colorScheme.secondary,),
+          LevelIndicatorWidget(level: "2", levelTitle: "Sub-Type",),
+          Icon(Icons.chevron_right_outlined,size: 16, color: theme.colorScheme.secondary,),
+          LevelIndicatorWidget(level: "3", levelTitle: "Sub-Type",),
         ],
       ),
     );
