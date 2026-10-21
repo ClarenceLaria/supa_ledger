@@ -39,6 +39,7 @@ class AddAccountPopup extends StatelessWidget {
                   child: const Row(
                     children: [
                       Flexible(flex: 3,child: AccountForm()),
+                      Flexible(flex: 1,child: Center(child: Text("center"),)),
                     ],
                   ),
                 ),

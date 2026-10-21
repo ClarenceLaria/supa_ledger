@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 class AccountTypeCard extends StatelessWidget {
@@ -17,41 +18,72 @@ class AccountTypeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+
     return Container(
-      height: 150,
-      width: 250,
-      decoration: BoxDecoration(),
+      width: MediaQuery.sizeOf(context).width * 0.15,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        border: Border.all(
+          color: colors.secondary,
+        ),
+        borderRadius: BorderRadius.circular(2),
+      ),
       child: Stack(
         children: [
           Column(
-            spacing: 10,
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 4,
             children: [
               Text(
                 codeRange,
-                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
+                ),
               ),
               Text(
                 accountClass,
-                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
+                ),
               ),
               Text(
                 examples.join(', '),
-                style: TextStyle(fontWeight: FontWeight.w300, fontSize: 12),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w300,
+                  fontSize: 12,
+                ),
               ),
             ],
           ),
-          Align(
-            alignment: Alignment.topRight,
+          Positioned(
+            top: 0,
+            right: 0,
             child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 6,
+                vertical: 4,
+              ),
               decoration: BoxDecoration(
-                color: colors.surface,
-                border: Border.all(color: Colors.grey, width: 0.5),
+                color: colors.surfaceContainerHighest,
+                border: Border.all(
+                  color: colors.outlineVariant,
+                  width: 0.5,
+                ),
                 borderRadius: BorderRadius.circular(2),
               ),
-              padding: EdgeInsets.symmetric(horizontal:4, vertical: 4),
-              child: Text(normal, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
-            )
-          )
+              child: Text(
+                normal,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );

@@ -33,6 +33,7 @@ class AccountTypeSelector extends StatelessWidget {
               crossAxisCount: 3,
               crossAxisSpacing: 8,
               mainAxisSpacing: 8,
+              mainAxisExtent: 100,
             ),
             itemCount: accountCategories.length,
             itemBuilder: (BuildContext context, index) {
