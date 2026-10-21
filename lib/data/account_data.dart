@@ -48,7 +48,7 @@ final List<AccountModel> accounts = [
 // Keep your existing accounts list here.
 // Each subcategory receives only its own account rows.
 
-final List<AccountTypeData> accountCategories = [
+final List<AccountTypeData> accountCategoriesData = [
   AccountTypeData(
     accountNumber: 1,
     categoryCodeRange: '1000 - 1999',

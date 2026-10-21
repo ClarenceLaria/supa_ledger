@@ -9,6 +9,7 @@ class AccountForm extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(children: [
       AccountTypeSelector(),
+      const SizedBox(height: 20),
       AccountSubTypeSelector(),
     ],);
   }

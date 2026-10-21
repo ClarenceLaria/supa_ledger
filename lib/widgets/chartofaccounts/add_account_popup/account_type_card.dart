@@ -32,7 +32,7 @@ class AccountTypeCard extends StatelessWidget {
           color: isSelected ? colors.surface : Colors.white,
           border: Border.all(
             color: isSelected ? colors.secondary : Colors.grey.shade700,
-            width: isSelected ? 1 : 0.5,
+            width: isSelected ? 2 : 0.5,
           ),
           borderRadius: BorderRadius.circular(2),
         ),

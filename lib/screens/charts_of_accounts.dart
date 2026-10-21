@@ -20,7 +20,7 @@ class ChartsOfAccounts extends StatelessWidget {
           children: [
             ChartofaccountsHeader(),
             OpeningTrialBalance(),
-            for (final category in accountCategories) ...[
+            for (final category in accountCategoriesData) ...[
               AccountCard(category: category),
             ],
             ScreenFooter(),

@@ -15,8 +15,6 @@ class _AccountTypeSelectorState extends State<AccountTypeSelector> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context).colorScheme;
-
     return Column(
       children: [
         AccountSelectorHeader(
