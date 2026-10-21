@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 class AccountSelectorHeader extends StatelessWidget {
   final String title;
   final Widget widget;
-  final IconData icon;
+  final IconData? icon;
 
   const AccountSelectorHeader({
     super.key,
     required this.title,
     required this.widget,
-    required this.icon,
+    this.icon,
   });
 
   @override
@@ -18,7 +18,7 @@ class AccountSelectorHeader extends StatelessWidget {
 
     return Row(
       children: [
-        Icon(icon, color: theme.secondary, size: 20),
+        if (icon != null) ...[Icon(icon, color: theme.secondary, size: 20)],
         const SizedBox(width: 10),
         Text(
           title,
