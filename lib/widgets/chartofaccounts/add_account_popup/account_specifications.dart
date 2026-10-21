@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/account_selector_header.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/rich_text_widget.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/specifications_textfield.dart';
-import 'package:supa_ledger/widgets/text_field_widget.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/suffix_text_container.dart';
 
 class AccountSpecifications extends StatelessWidget {
   const AccountSpecifications({super.key});
@@ -9,6 +10,7 @@ class AccountSpecifications extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final onSurfaceColor = Color.fromARGB(255, 248, 249, 255);
     return Column(
       children: [
         AccountSelectorHeader(
@@ -29,56 +31,25 @@ class AccountSpecifications extends StatelessWidget {
               Flexible(
                 flex: 1,
                 child: Column(
-                  crossAxisAlignment:  CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SpecificationsTextfield(
                       isRequired: true,
                       hintText: "1050",
                       labelText: "Account Code",
                       fieldHeight: 30,
-                      suffix: Padding(
-                        padding: const EdgeInsets.only(right: 8.0),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: colors.surface,
-                            border: Border.all(
-                                color: Colors.grey.shade300,
-                              ), // Subtle button border
-                              borderRadius: BorderRadius.circular(2),
-                          ),
-                              padding: EdgeInsets.symmetric(horizontal: 4.0),
-                          margin: EdgeInsets.symmetric(vertical: 4.0),
-                          child: Text(
-                            'Auto',
-                            style: TextStyle(
-                              fontSize: 11.0,
-                              fontWeight: FontWeight.normal,
-                              color: colors.secondary,
-                            ),
-                          ),
-                        ),
+                      suffix: SuffixTextContainer(
+                        bgColor: colors.surface,
+                        textColor: colors.secondary,
+                        text: "Auto",
                       ),
                     ),
                     const SizedBox(height: 4),
-                    RichText(
-                      text: TextSpan(
-                        style: TextStyle(color: colors.secondary, fontSize: 11.0),
-                        children: [
-                          WidgetSpan(
-                            alignment: PlaceholderAlignment.middle,
-                            child: Icon(
-                              Icons.bolt,
-                              color: colors.secondary,
-                              size: 11.0,
-                            ),
-                          ),
-                          TextSpan(text: " Suggested next available: "),
-                          TextSpan(
-                            text: "1050",
-                            style: TextStyle(fontWeight: FontWeight.w700),
-                          ),
-                        ],
-                      ),
+                    RichTextWidget(
+                      boldText: "1050",
+                      text: " Suggested next available: ",
+                      icon: Icons.bolt,
+                      color: colors.secondary,
                     ),
                   ],
                 ),
@@ -87,7 +58,7 @@ class AccountSpecifications extends StatelessWidget {
               Flexible(
                 flex: 3,
                 child: Column(
-                  crossAxisAlignment:  CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SpecificationsTextfield(
                       isRequired: true,
@@ -96,12 +67,74 @@ class AccountSpecifications extends StatelessWidget {
                       fieldHeight: 30,
                     ),
                     const SizedBox(height: 4),
-                    Text(
-                      "Recommended: Clear location or functional identifier for reconciliation.",
-                      style: TextStyle(fontSize: 10),
+                    RichTextWidget(
+                      text:
+                          "Recommended: Clear location or functional identifier for reconciliation.",
                     ),
                   ],
                 ),
+              ),
+            ],
+          ),
+        ),
+        SpecificationsTextfield(
+          hintText: "Fund to run daily operations",
+          labelText: "Description/ Purpose",
+          fieldHeight: 100,
+        ),
+        IntrinsicHeight(
+          child: Row(
+            children: [
+              Column(
+                children: [
+                  Flexible(
+                    flex:1,
+                    child: SpecificationsTextfield(
+                      isRequired: true,
+                      hintText: "Debit",
+                      labelText: "Normal Balance",
+                      fieldHeight: 30,
+                      color: colors.surface,
+                      icon: Icon(Icons.lock_outline),
+                      prefix: Text(
+                        "⬤",
+                        style: TextStyle(fontSize: 16, color: colors.secondary),
+                      ),
+                      suffix: SuffixTextContainer(
+                        bgColor: onSurfaceColor,
+                        textColor: colors.secondary,
+                        text: "LOCKED",
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  RichTextWidget(text: "Increases via Debit vouchers"),
+                ],
+              ),
+              const SizedBox(width: 10),
+              Column(
+                children: [
+                  Flexible(
+                    flex:1,
+                    child: SpecificationsTextfield(
+                      isRequired: true,
+                      hintText: "0.00",
+                      labelText: "Opening Balance & Type",
+                      fieldHeight: 30,
+                      prefix: Text(
+                        "⬤",
+                        style: TextStyle(fontSize: 16, color: colors.secondary),
+                      ),
+                      suffix: SuffixTextContainer(
+                        bgColor: onSurfaceColor,
+                        textColor: colors.secondary,
+                        text: "LOCKED",
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  RichTextWidget(text: "Increases via Debit vouchers"),
+                ],
               ),
             ],
           ),

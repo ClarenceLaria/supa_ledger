@@ -4,20 +4,24 @@ class SpecificationsTextfield extends StatefulWidget {
   final String? labelText;
   final String hintText;
   final Widget? suffix;
+  final Widget? prefix;
   final Icon? icon;
   final Color color;
   final bool isRequired;
   final double? fieldHeight;
+  final bool readOnly;
 
   const SpecificationsTextfield({
     super.key,
     this.labelText,
     required this.hintText,
     this.suffix,
+    this.prefix,
     this.icon,
     this.color = Colors.white,
     this.isRequired = false,
     this.fieldHeight,
+    this.readOnly = false,
   });
 
   @override
@@ -36,16 +40,17 @@ class _SpecificationsTextfieldState extends State<SpecificationsTextfield> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     final textField = SizedBox(
       height: widget.fieldHeight,
       child: TextField(
+        readOnly: widget.readOnly,
+        enableInteractiveSelection: !widget.readOnly,
         controller: _textController,
         textAlign: TextAlign.start,
         textAlignVertical: TextAlignVertical.center,
         decoration: InputDecoration(
           hintText: widget.hintText,
+          prefix: widget.prefix,
           suffixIcon: widget.suffix,
           suffixIconConstraints: BoxConstraints(maxHeight: 32),
           contentPadding: const EdgeInsets.symmetric(
@@ -80,6 +85,12 @@ class _SpecificationsTextfieldState extends State<SpecificationsTextfield> {
                 TextSpan(
                   text: "*",
                   style: TextStyle(color: Colors.red),
+                ),
+              ],
+              if (widget.icon != null) ...[
+                WidgetSpan(
+                  child: widget.icon!,
+                  style: TextStyle(color: Colors.grey),
                 ),
               ],
             ],
