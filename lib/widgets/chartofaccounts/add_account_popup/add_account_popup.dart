@@ -19,7 +19,7 @@ class AddAccountPopup extends StatelessWidget {
         vertical: 24,
       ),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(4),
         side: const BorderSide(color: Colors.grey),
       ),
       clipBehavior: Clip.antiAlias,
@@ -32,6 +32,7 @@ class AddAccountPopup extends StatelessWidget {
           child: Column(
             children: [
               const PopupHeader(title:"Create Ledger Account",badgeText: "COA-GEN-KE", description: "Configure general ledger properties with automated IFRS normal balance enforcement.",),
+              const SizedBox(height: 10,),
               ProgressIndicatorWidget(),
               Flexible(
                 child: SingleChildScrollView(

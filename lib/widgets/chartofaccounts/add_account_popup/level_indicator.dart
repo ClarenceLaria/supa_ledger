@@ -31,6 +31,7 @@ class LevelIndicatorWidget extends StatelessWidget {
             ),
             child: Text(level, style: TextStyle(fontSize: 11)),
           ),
+          const SizedBox(width: 5,),
           Text('$levelTitle (Level $level)', style: TextStyle(fontSize: 11)),
         ],
       ),
