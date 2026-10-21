@@ -1,7 +1,18 @@
 import 'package:flutter/material.dart';
 
 class AccountTypeCard extends StatelessWidget {
-  const AccountTypeCard({super.key});
+  final String codeRange;
+  final String accountClass;
+  final List<String> examples;
+  final String normal;
+
+  const AccountTypeCard({
+    super.key,
+    required this.codeRange,
+    required this.accountClass,
+    required this.examples,
+    required this.normal,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -16,15 +27,15 @@ class AccountTypeCard extends StatelessWidget {
             spacing: 10,
             children: [
               Text(
-                "1000 - 1999",
+                codeRange,
                 style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
               ),
               Text(
-                "Assets",
+                accountClass,
                 style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
               ),
               Text(
-                "Cash, Bank, Debtors, Property",
+                examples.join(', '),
                 style: TextStyle(fontWeight: FontWeight.w300, fontSize: 12),
               ),
             ],
@@ -38,7 +49,7 @@ class AccountTypeCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(2),
               ),
               padding: EdgeInsets.symmetric(horizontal:4, vertical: 4),
-              child: Text("DR DEBIT", style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+              child: Text(normal, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
             )
           )
         ],

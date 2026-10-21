@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/widgets/buttons.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/add_account_popup.dart';
 
 class ChartofaccountsHeaderButtons extends StatelessWidget {
   const ChartofaccountsHeaderButtons({super.key});
@@ -15,6 +16,15 @@ class ChartofaccountsHeaderButtons extends StatelessWidget {
           child: CustomOutlinedButton(
             btnText: "Add Custom Account",
             icon: Icons.add,
+            onPressed: () {
+              showDialog<void>(
+                context: context,
+                barrierDismissible: true,
+                builder: (dialogContext) {
+                  return AddAccountPopup();
+                }
+              );
+            }
           ),
         ),
         SizedBox(

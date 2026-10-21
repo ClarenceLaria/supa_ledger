@@ -114,107 +114,134 @@ class AccountModel {
   }
 }
 
-// class AccountTypeModel {
-//   final String id;
-//   final String name;
-//   final String normalBalance;
+// class AccountClassData {
+//   final int accountNumber;
+//   final String codeRange;
+//   final String title;
+//   final double total;
+//   final String normal;
+//   final List<AccountTypeData> types;
 
-//   const AccountTypeModel({
-//     required this.id,
-//     required this.name,
-//     required this.normalBalance,
+//   const AccountClassData({
+//     required this.accountNumber,
+//     required this.codeRange,
+//     required this.title,
+//     required this.total,
+//     required this.normal,
+//     required this.types,
 //   });
 // }
 
-// class AccountSubtypeModel {
-//   final String id;
-//   final String accountTypeId;
-//   final String name;
+// class AccountTypeData {
+//   final String code;
+//   final String title;
+//   final String normal;
+//   final double total;
+//   final List<AccountSubtypeData> subtypes;
 
-//   const AccountSubtypeModel({
-//     required this.id,
-//     required this.accountTypeId,
-//     required this.name,
+//   const AccountTypeData({
+//     required this.code,
+//     required this.title,
+//     required this.normal,
+//     required this.total,
+//     required this.subtypes,
 //   });
 // }
 
-// class AccountSubcategoryModel {
-//   final String id;
-//   final String accountSubtypeId;
-//   final String name;
+// class AccountSubtypeData {
+//   final String code;
+//   final String title;
+//   final String normal;
+//   final double total;
+//   final List<AccountLedgerModel> ledgers;
 
-//   const AccountSubcategoryModel({
-//     required this.id,
-//     required this.accountSubtypeId,
-//     required this.name,
+//   const AccountSubtypeData({
+//     required this.code,
+//     required this.title,
+//     required this.normal,
+//     required this.total,
+//     required this.ledgers,
 //   });
 // }
 
-// class AccountModel {
-//   final String id;
+// class AccountLedgerModel {
 //   final String code;
 //   final String name;
-//   final String? description;
-//   final String subcategoryId;
-//   final bool isActive;
+//   final String description;
+//   final String subtypeCode;
+//   final String normal;
+//   final double balance;
+//   final String status;
+//   final String statusType;
 
-//   const AccountModel({
-//     required this.id,
+//   const AccountLedgerModel({
 //     required this.code,
 //     required this.name,
-//     this.description,
-//     required this.subcategoryId,
-//     this.isActive = true,
-//   });
-// }
-
-// class FiscalPeriodModel {
-//   final String id;
-//   final String name;
-//   final DateTime startDate;
-//   final DateTime endDate;
-
-//   const FiscalPeriodModel({
-//     required this.id,
-//     required this.name,
-//     required this.startDate,
-//     required this.endDate,
-//   });
-// }
-
-// class AccountOpeningBalanceModel {
-//   final String id;
-//   final String accountId;
-//   final String fiscalPeriodId;
-
-//   // Keep the database decimal as a string at the API boundary
-//   // if you need exact decimal precision.
-//   final String amount;
-//   final String currency;
-
-//   const AccountOpeningBalanceModel({
-//     required this.id,
-//     required this.accountId,
-//     required this.fiscalPeriodId,
-//     required this.amount,
-//     this.currency = 'KES',
-//   });
-// }
-
-// class AccountIntegrationModel {
-//   final String id;
-//   final String accountId;
-//   final String provider;
-//   final String status;
-//   final String? externalReference;
-//   final DateTime? lastSyncedAt;
-
-//   const AccountIntegrationModel({
-//     required this.id,
-//     required this.accountId,
-//     required this.provider,
+//     required this.description,
+//     required this.subtypeCode,
+//     required this.normal,
+//     required this.balance,
 //     required this.status,
-//     this.externalReference,
-//     this.lastSyncedAt,
+//     required this.statusType,
 //   });
+
+//   factory AccountLedgerModel.fromJson(Map<String, dynamic> json) {
+//     return AccountLedgerModel(
+//       code: json['code'] as String,
+//       name: json['name'] as String,
+//       description: json['description'] as String? ?? '',
+//       subtypeCode: json['subtypeCode'] as String,
+//       normal: json['normal'] as String,
+//       balance: _parseBalance(json['balance']),
+//       status: json['status'] as String? ?? '',
+//       statusType: json['statusType'] as String? ?? 'none',
+//     );
+//   }
+
+//   static double _parseBalance(dynamic value) {
+//     if (value is num) return value.toDouble();
+
+//     if (value is String) {
+//       final parsed = double.tryParse(value.replaceAll(',', '').trim());
+
+//       if (parsed != null) return parsed;
+//     }
+
+//     throw FormatException('Invalid account balance: $value');
+//   }
+
+//   Map<String, dynamic> toJson() {
+//     return {
+//       'code': code,
+//       'name': name,
+//       'description': description,
+//       'subtypeCode': subtypeCode,
+//       'normal': normal,
+//       'balance': balance,
+//       'status': status,
+//       'statusType': statusType,
+//     };
+//   }
+
+//   AccountLedgerModel copyWith({
+//     String? code,
+//     String? name,
+//     String? description,
+//     String? subtypeCode,
+//     String? normal,
+//     double? balance,
+//     String? status,
+//     String? statusType,
+//   }) {
+//     return AccountLedgerModel(
+//       code: code ?? this.code,
+//       name: name ?? this.name,
+//       description: description ?? this.description,
+//       subtypeCode: subtypeCode ?? this.subtypeCode,
+//       normal: normal ?? this.normal,
+//       balance: balance ?? this.balance,
+//       status: status ?? this.status,
+//       statusType: statusType ?? this.statusType,
+//     );
+//   }
 // }
