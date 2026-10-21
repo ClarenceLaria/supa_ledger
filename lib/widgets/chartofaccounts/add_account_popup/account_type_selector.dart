@@ -2,8 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:supa_ledger/data/account_class.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/account_type_card.dart';
 
-class AccountTypeSelector extends StatelessWidget {
+class AccountTypeSelector extends StatefulWidget {
   const AccountTypeSelector({super.key});
+
+  @override
+  State<AccountTypeSelector> createState() => _AccountTypeSelectorState();
+}
+
+class _AccountTypeSelectorState extends State<AccountTypeSelector> {
+  AccountCategory? _selectedClass;
 
   @override
   Widget build(BuildContext context) {
@@ -15,6 +22,7 @@ class AccountTypeSelector extends StatelessWidget {
           Row(
             children: [
               Icon(Icons.category_outlined, color: theme.secondary, size: 20),
+              const SizedBox(width: 10),
               Text(
                 "Account Type (Level 1 Main Category)",
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
@@ -26,6 +34,7 @@ class AccountTypeSelector extends StatelessWidget {
               ),
             ],
           ),
+          const SizedBox(height: 10),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -43,6 +52,12 @@ class AccountTypeSelector extends StatelessWidget {
                 accountClass: item.name,
                 examples: item.examples,
                 normal: item.normalBalance,
+                isSelected: _selectedClass == item,
+                onTap: () {
+                  setState(() {
+                    _selectedClass = item;
+                  });
+                },
               );
             },
           ),
