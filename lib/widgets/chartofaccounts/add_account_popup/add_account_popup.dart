@@ -37,9 +37,8 @@ class AddAccountPopup extends StatelessWidget {
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(16),
                   child: const Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      AccountForm(),
+                      Flexible(flex: 3,child: AccountForm()),
                     ],
                   ),
                 ),

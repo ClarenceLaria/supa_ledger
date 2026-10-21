@@ -27,6 +27,8 @@ class AccountTypeSelector extends StatelessWidget {
             ],
           ),
           GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 3,
               crossAxisSpacing: 8,
