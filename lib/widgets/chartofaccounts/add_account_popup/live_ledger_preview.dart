@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/account_summary_card.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/accounting_path_card.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/keyboard_tip.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/preview_header.dart';
 
-class LiveLedgerPreview extends StatelessWidget {
+class LiveLedgerPreview extends StatefulWidget {
   final String accountCode;
   final String accountType;
   final String accountSubType;
@@ -30,8 +31,21 @@ class LiveLedgerPreview extends StatelessWidget {
   });
 
   @override
+  State<LiveLedgerPreview> createState() => _LiveLedgerPreviewState();
+}
+
+class _LiveLedgerPreviewState extends State<LiveLedgerPreview> {
+  late bool _isActive;
+
+  @override
+  void initState() {
+    super.initState();
+    _isActive = widget.isActive;
+  }
+  @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Card(
           child: Column(
@@ -50,27 +64,64 @@ class LiveLedgerPreview extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               AccountSummaryCard(
-                accountCode: accountCode,
-                accountName: accountName,
-                accountType: accountType,
-                accountSubType: accountSubType,
-                initialBalance: initialBalance,
-                currency: currency,
-                exchangeRate: exchangeRate,
-                isActive: isActive,
+                accountCode: widget.accountCode,
+                accountName: widget.accountName,
+                accountType: widget.accountType,
+                accountSubType: widget.accountSubType,
+                initialBalance: widget.initialBalance,
+                currency: widget.currency,
+                exchangeRate: widget.exchangeRate,
+                isActive: widget.isActive,
               ),
               const SizedBox(height: 16),
               AccountingPathCard(
-                accountType: accountType,
-                accountSubType: accountSubType,
-                postingCode: postingCode,
-                financialStatement: financialStatement,
+                accountType: widget.accountType,
+                accountSubType: widget.accountSubType,
+                postingCode: widget.postingCode,
+                financialStatement: widget.financialStatement,
               ),
               const SizedBox(height: 16,),
-              
+              const Divider(color: Colors.grey,),
+               Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Account Status',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        Text(
+                          _isActive
+                              ? 'Include in active journals'
+                              : 'Excluded from active journals',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Color(0xFF606672),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Switch(
+                    value: _isActive,
+                    activeTrackColor: const Color(0xFF007A50),
+                    activeColor: Colors.white,
+                    onChanged: (value) {
+                      setState(() => _isActive = value);
+                    },
+                  ),
+                ],
+              ),
             ],
           ),
         ),
+        const SizedBox(height: 18,),
+        const KeyboardTip(),
       ],
     );
   }

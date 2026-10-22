@@ -21,7 +21,7 @@ class SuffixTextContainer extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(right: 8.0),
       child: Container(
-        height: double.infinity,
+        // height: double.infinity,
         decoration: BoxDecoration(
           color: bgColor,
           border: Border.all(

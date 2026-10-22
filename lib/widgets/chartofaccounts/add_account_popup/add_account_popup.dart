@@ -1,6 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/account_form.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/live_ledger_preview.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/progress_indicator.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/popup/popup_footer.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/popup/popup_header.dart';
@@ -14,10 +14,7 @@ class AddAccountPopup extends StatelessWidget {
 
     return Dialog(
       backgroundColor: Colors.white,
-      insetPadding: const EdgeInsets.symmetric(
-        horizontal: 24,
-        vertical: 24,
-      ),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(4),
         side: const BorderSide(color: Colors.grey),
@@ -26,21 +23,37 @@ class AddAccountPopup extends StatelessWidget {
       child: SizedBox(
         width: screen.width < 1000 ? screen.width * 0.92 : 1000,
         child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: screen.height * 0.85,
-          ),
+          constraints: BoxConstraints(maxHeight: screen.height * 0.85),
           child: Column(
             children: [
-              const PopupHeader(title:"Create Ledger Account",badgeText: "COA-GEN-KE", description: "Configure general ledger properties with automated IFRS normal balance enforcement.",),
-              const SizedBox(height: 10,),
+              const PopupHeader(
+                title: "Create Ledger Account",
+                badgeText: "COA-GEN-KE",
+                description:
+                    "Configure general ledger properties with automated IFRS normal balance enforcement.",
+              ),
+              const SizedBox(height: 10),
               ProgressIndicatorWidget(),
               Flexible(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(16),
                   child: const Row(
                     children: [
-                      Flexible(flex: 3,child: AccountForm()),
-                      Flexible(flex: 1,child: Center(child: Text("center"),)),
+                      Flexible(flex: 3, child: AccountForm()),
+                      Flexible(
+                        flex: 1,
+                        child: LiveLedgerPreview(
+                          accountCode: '1050',
+                          accountName: 'Petty Cash Office Safe',
+                          accountType: 'Assets',
+                          accountSubType: '1000 Current Assets',
+                          initialBalance: 75000,
+                          currency: 'KES',
+                          exchangeRate: 129,
+                          postingCode: '1050 (Leaf Account)',
+                          financialStatement: 'Balance Sheet (SOFP)',
+                        ),
+                      ),
                     ],
                   ),
                 ),

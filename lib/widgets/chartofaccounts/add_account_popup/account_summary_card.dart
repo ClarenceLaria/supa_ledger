@@ -37,6 +37,11 @@ class AccountSummaryCard extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return Container(
       padding: EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: const Color(0xFFC9CDD5)),
+        borderRadius: BorderRadius.circular(2),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
