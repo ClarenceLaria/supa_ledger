@@ -20,15 +20,15 @@ class ManualEntryPopup extends StatelessWidget {
         vertical: 24,
       ),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(4),
         side: const BorderSide(color: Colors.grey),
       ),
       clipBehavior: Clip.antiAlias,
       child: SizedBox(
-        width: screen.width < 1000 ? screen.width * 0.92 : 1000,
+        width: screen.width < 1000 ? screen.width * 0.92 : 1200,
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            maxHeight: screen.height * 0.85,
+            maxHeight: screen.height * 0.9,
           ),
           child: Column(
             children: [

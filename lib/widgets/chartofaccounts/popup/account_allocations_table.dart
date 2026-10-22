@@ -30,7 +30,7 @@ class _AccountAllocationsTableState extends State<AccountAllocationsTable> {
           border: Border.all(color: Colors.grey, width: 0.5),
           borderRadius: BorderRadius.circular(2)
         ),
-        width: 965,
+        width: 1160,
         child: Column(
           children: [
             Table(
@@ -44,12 +44,12 @@ class _AccountAllocationsTableState extends State<AccountAllocationsTable> {
                 bottom: BorderSide(color: AccountAllocationsTable.borderColor),
               ),
               columnWidths: const {
-                0: FixedColumnWidth(35),
-                1: FixedColumnWidth(320),
-                2: FixedColumnWidth(200),
-                3: FixedColumnWidth(180),
-                4: FixedColumnWidth(180),
-                5: FixedColumnWidth(50),
+                0: FixedColumnWidth(50),
+                1: FixedColumnWidth(400),
+                2: FixedColumnWidth(250),
+                3: FixedColumnWidth(200),
+                4: FixedColumnWidth(200),
+                5: FixedColumnWidth(60),
               },
               children: [
                 // Table header

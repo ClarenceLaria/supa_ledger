@@ -13,7 +13,6 @@ class FilterableDropdown extends StatelessWidget {
     required this.data,
   });
 
-
   @override
   Widget build(BuildContext context) {
     final entries = data.map<DropdownMenuEntry<String>>(
@@ -28,49 +27,67 @@ class FilterableDropdown extends StatelessWidget {
       },
     ).toList();
 
-    return Container(
-      color: Colors.white,
+    return SizedBox(
       height: 30,
-      child: DropdownMenu <String>(
+      width: 300,
+      child: DropdownMenu<String>(
         enableSearch: true,
         enableFilter: true,
-        hintText: "Select account",
+        hintText: 'Select account',
         expandedInsets: EdgeInsets.zero,
         initialSelection: selectedValue,
+        width: 300,
         textStyle: const TextStyle(
           fontSize: 13,
           height: 1.0,
         ),
-        width: 300,
-        trailingIcon: const Icon(
-          Icons.arrow_drop_down,
-          size: 20,
+        trailingIcon: const SizedBox(
+          width: 24,
+          height: 40,
+          child: Center(
+            child: Icon(
+              Icons.arrow_drop_down,
+              size: 18,
+            ),
+          ),
         ),
-        selectedTrailingIcon: const Icon(
-          Icons.arrow_drop_up,
-          size: 20,
+        selectedTrailingIcon: const SizedBox(
+          width: 24,
+          height: 40,
+          child: Center(
+            child: Icon(
+              Icons.arrow_drop_up,
+              size: 18,
+            ),
+          ),
         ),
         inputDecorationTheme: InputDecorationTheme(
           isDense: true,
           filled: true,
           fillColor: Colors.white,
-          constraints: BoxConstraints(
-            minHeight: 30,
-            maxHeight: 30,
+          constraints: const BoxConstraints.tightFor(
+            height: 40,
           ),
-          contentPadding: EdgeInsets.symmetric(
+          contentPadding: const EdgeInsets.symmetric(
             horizontal: 8,
             vertical: 0,
           ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.all(Radius.circular(2)),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(2),
             borderSide: BorderSide(
               color: Colors.grey.shade700,
               width: 0.5,
             ),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.all(Radius.circular(2)),
+            borderRadius: BorderRadius.circular(2),
+            borderSide: BorderSide(
+              color: Colors.grey.shade700,
+              width: 0.5,
+            ),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(2),
             borderSide: BorderSide(
               color: Colors.grey.shade700,
               width: 0.5,
