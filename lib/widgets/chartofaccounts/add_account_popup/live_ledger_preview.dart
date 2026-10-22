@@ -48,76 +48,81 @@ class _LiveLedgerPreviewState extends State<LiveLedgerPreview> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Card(
-          child: Column(
-            children: [
-              PreviewHeader(),
-              const SizedBox(height: 12),
-              const Divider(height: 1, color: Colors.grey),
-              const SizedBox(height: 16),
-              Text(
-                'Real-time preview of this account row inside the Chart of Accounts table:',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Color(0xFF555B66),
-                  height: 1.4,
+          margin: EdgeInsets.zero,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(2), side: BorderSide(color: Colors.grey, width: 1)),
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              children: [
+                PreviewHeader(),
+                const SizedBox(height: 12),
+                const Divider(height: 1, color: Colors.grey),
+                const SizedBox(height: 16),
+                Text(
+                  'Real-time preview of this account row inside the Chart of Accounts table:',
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: Color(0xFF555B66),
+                    height: 1.4,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 14),
-              AccountSummaryCard(
-                accountCode: widget.accountCode,
-                accountName: widget.accountName,
-                accountType: widget.accountType,
-                accountSubType: widget.accountSubType,
-                initialBalance: widget.initialBalance,
-                currency: widget.currency,
-                exchangeRate: widget.exchangeRate,
-                isActive: widget.isActive,
-              ),
-              const SizedBox(height: 16),
-              AccountingPathCard(
-                accountType: widget.accountType,
-                accountSubType: widget.accountSubType,
-                postingCode: widget.postingCode,
-                financialStatement: widget.financialStatement,
-              ),
-              const SizedBox(height: 16,),
-              const Divider(color: Colors.grey,),
-               Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Account Status',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
+                const SizedBox(height: 14),
+                AccountSummaryCard(
+                  accountCode: widget.accountCode,
+                  accountName: widget.accountName,
+                  accountType: widget.accountType,
+                  accountSubType: widget.accountSubType,
+                  initialBalance: widget.initialBalance,
+                  currency: widget.currency,
+                  exchangeRate: widget.exchangeRate,
+                  isActive: widget.isActive,
+                ),
+                const SizedBox(height: 16),
+                AccountingPathCard(
+                  accountType: widget.accountType,
+                  accountSubType: widget.accountSubType,
+                  postingCode: widget.postingCode,
+                  financialStatement: widget.financialStatement,
+                ),
+                const SizedBox(height: 16,),
+                const Divider(color: Colors.grey,),
+                 Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Account Status',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                        ),
-                        Text(
-                          _isActive
-                              ? 'Include in active journals'
-                              : 'Excluded from active journals',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: Color(0xFF606672),
+                          Text(
+                            _isActive
+                                ? 'Include in active journals'
+                                : 'Excluded from active journals',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: Color(0xFF606672),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  Switch(
-                    value: _isActive,
-                    activeTrackColor: const Color(0xFF007A50),
-                    activeColor: Colors.white,
-                    onChanged: (value) {
-                      setState(() => _isActive = value);
-                    },
-                  ),
-                ],
-              ),
-            ],
+                    Switch(
+                      value: _isActive,
+                      activeTrackColor: const Color(0xFF007A50),
+                      activeColor: Colors.white,
+                      onChanged: (value) {
+                        setState(() => _isActive = value);
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 18,),

@@ -21,9 +21,9 @@ class AddAccountPopup extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: SizedBox(
-        width: screen.width < 1000 ? screen.width * 0.92 : 1000,
+        width: screen.width < 1000 ? screen.width * 0.92 : 1300,
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: screen.height * 0.85),
+          constraints: BoxConstraints(maxHeight: screen.height * 0.9),
           child: Column(
             children: [
               const PopupHeader(
@@ -38,8 +38,10 @@ class AddAccountPopup extends StatelessWidget {
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(16),
                   child: const Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Flexible(flex: 3, child: AccountForm()),
+                      SizedBox(width: 10,),
                       Flexible(
                         flex: 1,
                         child: LiveLedgerPreview(

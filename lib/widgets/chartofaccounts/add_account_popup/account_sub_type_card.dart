@@ -26,7 +26,7 @@ class AccountSubTypeCard extends StatelessWidget {
         width: MediaQuery.sizeOf(context).width * 0.15,
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: isSelected ? Colors.white : Colors.grey.shade100,
+          color: isSelected ? Colors.white : Color.fromARGB(255, 248, 249, 255),
           border: Border.all(
             color: isSelected ? colors.secondary : Colors.grey.shade700,
             width: isSelected ? 2 : 0.5,
