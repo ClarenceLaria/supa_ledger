@@ -4,12 +4,16 @@ class SuffixTextContainer extends StatelessWidget {
   final Color bgColor;
   final Color textColor;
   final String text;
+  final bool hasMargin;
+  final double vertpadding;
 
   const SuffixTextContainer({
     super.key,
     required this.bgColor,
     required this.textColor,
     required this.text,
+    this.hasMargin = true,
+    this.vertpadding = 3,
   });
 
   @override
@@ -17,6 +21,7 @@ class SuffixTextContainer extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(right: 8.0),
       child: Container(
+        height: double.infinity,
         decoration: BoxDecoration(
           color: bgColor,
           border: Border.all(
@@ -24,8 +29,8 @@ class SuffixTextContainer extends StatelessWidget {
           ), // Subtle button border
           borderRadius: BorderRadius.circular(2),
         ),
-        padding: EdgeInsets.symmetric(horizontal: 4.0),
-        margin: EdgeInsets.symmetric(vertical: 4.0),
+        padding: EdgeInsets.symmetric(horizontal: 6, vertical:vertpadding),
+        margin: hasMargin ? EdgeInsets.symmetric(vertical: 4.0) : EdgeInsets.zero,
         child: Text(
           text,
           style: TextStyle(

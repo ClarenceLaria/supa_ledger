@@ -50,7 +50,8 @@ class _SpecificationsTextfieldState extends State<SpecificationsTextfield> {
         textAlignVertical: TextAlignVertical.center,
         decoration: InputDecoration(
           hintText: widget.hintText,
-          prefix: widget.prefix,
+          prefixIcon: widget.prefix,
+          prefixIconConstraints: BoxConstraints(maxHeight: 40, maxWidth: 50),
           suffixIcon: widget.suffix,
           suffixIconConstraints: BoxConstraints(maxHeight: 32),
           contentPadding: const EdgeInsets.symmetric(
