@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/account_summary_card.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/accounting_path_card.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/preview_header.dart';
 
 class LiveLedgerPreview extends StatelessWidget {
@@ -6,12 +8,12 @@ class LiveLedgerPreview extends StatelessWidget {
   final String accountType;
   final String accountSubType;
   final String accountName;
-  final String? currency;
+  final String currency;
   final String postingCode;
   final String financialStatement;
   final double initialBalance;
-  final double? exchangeRate;
-  final bool? isActive;
+  final double exchangeRate;
+  final bool isActive;
 
   const LiveLedgerPreview({
     super.key,
@@ -46,7 +48,25 @@ class LiveLedgerPreview extends StatelessWidget {
                   height: 1.4,
                 ),
               ),
-              const SizedBox(height: 14,),
+              const SizedBox(height: 14),
+              AccountSummaryCard(
+                accountCode: accountCode,
+                accountName: accountName,
+                accountType: accountType,
+                accountSubType: accountSubType,
+                initialBalance: initialBalance,
+                currency: currency,
+                exchangeRate: exchangeRate,
+                isActive: isActive,
+              ),
+              const SizedBox(height: 16),
+              AccountingPathCard(
+                accountType: accountType,
+                accountSubType: accountSubType,
+                postingCode: postingCode,
+                financialStatement: financialStatement,
+              ),
+              const SizedBox(height: 16,),
               
             ],
           ),
