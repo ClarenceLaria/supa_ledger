@@ -114,7 +114,7 @@ class _LiveLedgerPreviewState extends State<LiveLedgerPreview> {
                     Switch(
                       value: _isActive,
                       activeTrackColor: const Color(0xFF007A50),
-                      activeColor: Colors.white,
+                      activeThumbColor: Colors.white,
                       onChanged: (value) {
                         setState(() => _isActive = value);
                       },

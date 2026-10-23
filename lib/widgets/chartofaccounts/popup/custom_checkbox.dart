@@ -15,7 +15,7 @@ class _CustomCheckboxState extends State<CustomCheckbox> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Container(
+    return SizedBox(
       width: 300,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
