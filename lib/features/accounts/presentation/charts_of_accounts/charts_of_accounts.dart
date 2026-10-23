@@ -4,8 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:supa_ledger/features/accounts/domain/account_repository.dart';
 import 'package:supa_ledger/features/accounts/domain/ledger_account.dart';
 
-class ChartsOfAccounts extends ChangeNotifier {
-  ChartsOfAccounts(this._repository);
+class ChartsOfAccountsViewModel extends ChangeNotifier {
+  ChartsOfAccountsViewModel(this._repository);
 
   final AccountRepository _repository;
 
