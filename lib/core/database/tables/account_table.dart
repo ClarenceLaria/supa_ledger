@@ -1,18 +1,15 @@
 
 import 'package:drift/drift.dart';
+import 'account_subtypes_table.dart';
 
 class Accounts extends Table {
   IntColumn get id => integer().autoIncrement()();
 
-  TextColumn get accountCode => text().unique()();
+  IntColumn get accountCode => integer()();
 
   TextColumn get name => text()();
 
-  TextColumn get accountType => text()(); //Assets, liablities
-
-  TextColumn get subType => text()(); //Current Assets, non-current assets
-
-  TextColumn get normalBalance => text()();
+  IntColumn get accountSubTypeId => integer().references(AccountSubtypes, #id)(); //Current Assets, non-current assets
 
   IntColumn get openingBalanceCents => integer().withDefault(const Constant(0))();
 

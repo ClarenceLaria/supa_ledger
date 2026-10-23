@@ -17,12 +17,11 @@ class AccountRepositoryImpl implements AccountRepository{
           id: row.id,
           accountCode: row.accountCode,
           name: row.name,
-          accountType: row.accountType,
-          subType: row.subType,
-          normalBalance: row.normalBalance,
+          accountSubTypeId: row.accountSubTypeId,
           openingBalanceCents: row.openingBalanceCents,
           currentBalanceCents: row.currentBalanceCents,
           isActive: row.isActive,
+          syncStatus: row.syncStatus,
           ),
         ).toList(),
       );
@@ -34,12 +33,11 @@ class AccountRepositoryImpl implements AccountRepository{
       AccountsCompanion.insert(
         accountCode: account.accountCode,
         name: account.name,
-        accountType: account.accountType,
-        subType: account.subType,
-        normalBalance: account.normalBalance,
+        accountSubTypeId: account.accountSubTypeId,
         openingBalanceCents: Value(account.openingBalanceCents),
         currentBalanceCents: Value(account.currentBalanceCents),
         isActive: Value(account.isActive),
+        syncStatus: Value(account.syncStatus),
       )
     );
   }

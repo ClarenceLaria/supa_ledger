@@ -3,21 +3,19 @@ class LedgerAccount {
     this.id,
     required this.accountCode,
     required this.name,
-    required this.accountType,
-    required this.subType,
-    required this.normalBalance,
+    required this.accountSubTypeId,
     this.currentBalanceCents = 0,
     this.openingBalanceCents = 0,
     this.isActive = true,
+    this.syncStatus = 'local',
   });
 
   final int? id;
-  final String accountCode;
+  final int accountCode;
   final String name;
-  final String accountType;
-  final String subType;
-  final String normalBalance;
+  final int accountSubTypeId;
   final int openingBalanceCents;
   final int currentBalanceCents;
   final bool isActive;
+  final String syncStatus;
 }
