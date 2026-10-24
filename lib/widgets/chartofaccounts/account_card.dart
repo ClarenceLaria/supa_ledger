@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/features/accounts/domain/charts_of_accounts_model.dart';
 import 'package:supa_ledger/models/account_type.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/account_card_header.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/table/account_data_table.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/account_sub_category_header.dart';
 
 class AccountCard extends StatelessWidget {
-  final AccountTypeData category;
+  final FullHierarchy accountType;
 
   const AccountCard({
     super.key,
-    required this.category,
+    required this.accountType,
   });
 
   @override
@@ -22,7 +23,7 @@ class AccountCard extends StatelessWidget {
         ),
         child: Column(
           children: [
-            AccountCardHeader(accountNumber: category.accountNumber, categoryCodeRange: category.categoryCodeRange,categoryTitle: category.categoryTitle,categoryTotal: category.categoryTotal,normal: category.normal,),
+            AccountCardHeader(accountNumber: accountType.accountNumber, categoryCodeRange: category.categoryCodeRange,categoryTitle: category.categoryTitle,categoryTotal: category.categoryTotal,normal: category.normal,),
             for (final subCategory in category.subcategories) ...[
             AccountSubCategoryHeader(subCategoryCode: subCategory.subCategoryCode, subCategoryTitle: subCategory.subCategoryTitle,normal: subCategory.normal, subTotal: subCategory.subTotal,),
             AccountBalanceTable(accountsData: subCategory.accounts, sixthTitle: 'DARAJA / BANK RAIL')
