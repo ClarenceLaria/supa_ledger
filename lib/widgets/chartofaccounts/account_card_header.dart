@@ -1,25 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/features/accounts/domain/account_type_model.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/category_total_widget.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/custom_badge.dart';
 
 class AccountCardHeader extends StatelessWidget {
-  final String categoryTitle;
-  final int accountNumber;
-  final String categoryCodeRange;
-  final String normal;
-  final double categoryTotal;
+  final AccountTypeModel accountType;
 
   const AccountCardHeader({
     super.key,
-    required this.categoryTitle,
-    required this.accountNumber,
-    required this.categoryCodeRange,
-    required this.normal,
-    required this.categoryTotal,
+    required this.accountType,
   });
 
   @override
   Widget build(BuildContext context) {
+    final normal = accountType.normalBalance;
     return Container(
       height: 50,
       padding: EdgeInsets.symmetric(horizontal: 10),
@@ -48,14 +42,14 @@ class AccountCardHeader extends StatelessWidget {
                 TextSpan(
                   children: [
                     TextSpan(
-                      text: "$accountNumber ${categoryTitle.toUpperCase()}",
+                      text: "${accountType.id} ${accountType.name.toUpperCase()}",
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 20,
                       ),
                     ),
                     TextSpan(
-                      text: "   (Normal Debit Balance • $categoryCodeRange))",
+                      text: "   (Normal Debit Balance • ${accountType.codeStart} - ${accountType.codeEnd}))",
                       style: TextStyle(fontSize: 14),
                     ),
                   ],
@@ -63,7 +57,7 @@ class AccountCardHeader extends StatelessWidget {
               ),
             ],
           ),
-          CategoryTotalWidget(categoryTotal: categoryTotal,normal: normal,),
+          CategoryTotalWidget(categoryTotal: 0,normal: normal,),
         ],
       ),
     );

@@ -1,16 +1,18 @@
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 
-class AccountSubCategoryHeader extends StatelessWidget {
-  final String subCategoryCode;
-  final String subCategoryTitle;
+class AccountaccountSubtypeHeader extends StatelessWidget {
+  final String codeStart;
+  final String codeEnd;
+  final String accountSubtypeTitle;
   final double subTotal;
   final String normal;
 
-  const AccountSubCategoryHeader({
+  const AccountaccountSubtypeHeader({
     super.key,
-    required this.subCategoryCode,
-    required this.subCategoryTitle,
+    required this.codeEnd,
+    required this.codeStart,
+    required this.accountSubtypeTitle,
     required this.subTotal,
     required this.normal,
   });
@@ -18,7 +20,7 @@ class AccountSubCategoryHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final title =
-        "$subCategoryCode • $subCategoryTitle";
+        "$codeStart - $codeEnd • $accountSubtypeTitle";
     final formatedSubTotal = NumberFormat('#,##0.00').format(subTotal);
     return Container(
       height: 30,

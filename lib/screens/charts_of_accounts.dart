@@ -35,7 +35,10 @@ class ChartsOfAccounts extends StatelessWidget {
               else if (viewModel.chartData.isEmpty)
                 const Center(child: Padding(padding: EdgeInsets.all(24), child: Text("No accounts found. Add an account to get started"),),)
               else 
-                  ...viewModel.chartData.map((data) => AccountCard(accountType: data)).toList(),
+                  ...viewModel.chartData.expand((data) => [
+                    for(var accountType in data.accountTypes)
+                      AccountCard(accountType: accountType),
+            ],),
               ScreenFooter(),
             ],
           ),
