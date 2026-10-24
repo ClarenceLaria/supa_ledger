@@ -4,6 +4,7 @@ class LedgerAccount {
     required this.accountCode,
     required this.name,
     required this.accountSubTypeId,
+    this.description = '',
     this.currentBalanceCents = 0,
     this.openingBalanceCents = 0,
     this.isActive = true,
@@ -13,6 +14,7 @@ class LedgerAccount {
   final int? id;
   final int accountCode;
   final String name;
+  final String description;
   final int accountSubTypeId;
   final int openingBalanceCents;
   final int currentBalanceCents;

@@ -1,19 +1,23 @@
 
 import 'package:flutter/material.dart';
-import 'package:supa_ledger/models/account_type.dart';
+import 'package:supa_ledger/features/accounts/domain/ledger_account.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/table/balance_field.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/table/normal_field_container.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/status_widget.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/table/table_header.dart';
 
 class AccountBalanceTable extends StatelessWidget {
-  final List<AccountModel> accountsData;
+  final List<LedgerAccount> accountsData;
+  final String subType;
+  final String normal;
   final String sixthTitle;
 
   const AccountBalanceTable({
     super.key,
     required this.accountsData,
-    required this.sixthTitle
+    required this.subType,
+    required this.normal,
+    required this.sixthTitle,
   });
 
   static const Color borderColor = Color(0xFFC5C8D0);
@@ -72,7 +76,7 @@ class AccountBalanceTable extends StatelessWidget {
                 children: [
                   CustomTableCell(child:
                     Text(
-                      account.code,
+                      account.accountCode.toString(),
                       style: textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
@@ -99,24 +103,24 @@ class AccountBalanceTable extends StatelessWidget {
                   ),
                   CustomTableCell(child:
                     Text(
-                      account.subcategory,
+                      subType,
                       style: textTheme.bodyMedium,
                     ),
                   ),
                   CustomTableCell(child:
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: NormalFieldContainer(normal: account.normal,),
+                      child: NormalFieldContainer(normal: normal,),
                     ),
                   ),
                   CustomTableCell(child:
-                    BalanceField(initialValue: account.balance,)
+                    BalanceField(initialValue: account.currentBalanceCents.toDouble(),)
                   ),
                   CustomTableCell(child:
                     Center(
                       child: StatusWidget(
-                        type: account.statusType,
-                        text: account.status,
+                        type: account.syncStatus,
+                        text: account.syncStatus,
                       ),
                     ),
                   ),

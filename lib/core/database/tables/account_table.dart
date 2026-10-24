@@ -9,6 +9,8 @@ class Accounts extends Table {
 
   TextColumn get name => text()();
 
+  TextColumn get description => text().nullable()();
+
   IntColumn get accountSubTypeId => integer().references(AccountSubtypes, #id)(); //Current Assets, non-current assets
 
   IntColumn get openingBalanceCents => integer().withDefault(const Constant(0))();
