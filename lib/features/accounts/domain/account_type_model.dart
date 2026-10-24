@@ -5,11 +5,11 @@ class AccountTypeModel {
     required this.id,
     required this.codeEnd,
     required this.codeStart,
-    required this.description,
-    required this.isActive,
     required this.name,
     required this.normalBalance,
+    required this.isActive,
     required this.accountSubtypes,
+    this.description,
   });
 
   final int id;
@@ -17,7 +17,7 @@ class AccountTypeModel {
   final int codeEnd;
   final String name;
   final String normalBalance;
-  final String description;
+  final String? description;
   final bool isActive;
   final List<AccountSubtypeModel> accountSubtypes;
 }
@@ -29,10 +29,10 @@ class AccountSubtypeModel {
     required this.name,
     required this.codeEnd,
     required this.codeStart,
-    required this.description,
     required this.isActive,
-    required this.normalBalance,
     required this.accounts,
+    this.description,
+    this.normalBalance,
   });
 
   final int id;
@@ -40,8 +40,8 @@ class AccountSubtypeModel {
   final String name;
   final int codeStart;
   final int codeEnd;
-  final String normalBalance;
-  final String description;
+  final String? normalBalance;
+  final String? description;
   final bool isActive;
   final List<LedgerAccount> accounts;
 }
