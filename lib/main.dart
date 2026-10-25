@@ -11,6 +11,18 @@ void main() async {
 
   await AccountTypeSeeder(database).seed();
 
+  final types = await database.select(
+  database.accountTypes,
+).get();
+
+for (final type in types) {
+  print(
+    '${type.id}: ${type.name} '
+    '${type.codeStart}-${type.codeEnd} '
+    '${type.normalBalance}',
+  );
+}
+
   runApp(provideAppDependencies(database: database, child: const MyApp()));
 }
 

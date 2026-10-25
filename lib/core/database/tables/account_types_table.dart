@@ -17,6 +17,6 @@ class AccountTypes extends Table {
 
   @override
   List<String> get customConstraints => [
-    'CHECK ("codeStart" <= "codeEnd")',
+    'CHECK ("code_start" <= "code_end")',
   ];
 }
