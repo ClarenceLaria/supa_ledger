@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:supa_ledger/data/account_data.dart';
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/charts_of_accounts.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/account_card.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/chartofaccounts_header.dart';

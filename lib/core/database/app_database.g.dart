@@ -1032,6 +1032,17 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _accountSubTypeIdMeta = const VerificationMeta(
     'accountSubTypeId',
   );
@@ -1124,6 +1135,7 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
     id,
     accountCode,
     name,
+    description,
     accountSubTypeId,
     openingBalanceCents,
     currentBalanceCents,
@@ -1165,6 +1177,15 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
       );
     } else if (isInserting) {
       context.missing(_nameMeta);
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
     }
     if (data.containsKey('account_sub_type_id')) {
       context.handle(
@@ -1240,6 +1261,10 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
         DriftSqlType.string,
         data['${effectivePrefix}name'],
       )!,
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      ),
       accountSubTypeId: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}account_sub_type_id'],
@@ -1281,6 +1306,7 @@ class Account extends DataClass implements Insertable<Account> {
   final int id;
   final int accountCode;
   final String name;
+  final String? description;
   final int accountSubTypeId;
   final int openingBalanceCents;
   final int currentBalanceCents;
@@ -1292,6 +1318,7 @@ class Account extends DataClass implements Insertable<Account> {
     required this.id,
     required this.accountCode,
     required this.name,
+    this.description,
     required this.accountSubTypeId,
     required this.openingBalanceCents,
     required this.currentBalanceCents,
@@ -1306,6 +1333,9 @@ class Account extends DataClass implements Insertable<Account> {
     map['id'] = Variable<int>(id);
     map['account_code'] = Variable<int>(accountCode);
     map['name'] = Variable<String>(name);
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String>(description);
+    }
     map['account_sub_type_id'] = Variable<int>(accountSubTypeId);
     map['opening_balance_cents'] = Variable<int>(openingBalanceCents);
     map['current_balance_cents'] = Variable<int>(currentBalanceCents);
@@ -1321,6 +1351,9 @@ class Account extends DataClass implements Insertable<Account> {
       id: Value(id),
       accountCode: Value(accountCode),
       name: Value(name),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
       accountSubTypeId: Value(accountSubTypeId),
       openingBalanceCents: Value(openingBalanceCents),
       currentBalanceCents: Value(currentBalanceCents),
@@ -1340,6 +1373,7 @@ class Account extends DataClass implements Insertable<Account> {
       id: serializer.fromJson<int>(json['id']),
       accountCode: serializer.fromJson<int>(json['accountCode']),
       name: serializer.fromJson<String>(json['name']),
+      description: serializer.fromJson<String?>(json['description']),
       accountSubTypeId: serializer.fromJson<int>(json['accountSubTypeId']),
       openingBalanceCents: serializer.fromJson<int>(
         json['openingBalanceCents'],
@@ -1360,6 +1394,7 @@ class Account extends DataClass implements Insertable<Account> {
       'id': serializer.toJson<int>(id),
       'accountCode': serializer.toJson<int>(accountCode),
       'name': serializer.toJson<String>(name),
+      'description': serializer.toJson<String?>(description),
       'accountSubTypeId': serializer.toJson<int>(accountSubTypeId),
       'openingBalanceCents': serializer.toJson<int>(openingBalanceCents),
       'currentBalanceCents': serializer.toJson<int>(currentBalanceCents),
@@ -1374,6 +1409,7 @@ class Account extends DataClass implements Insertable<Account> {
     int? id,
     int? accountCode,
     String? name,
+    Value<String?> description = const Value.absent(),
     int? accountSubTypeId,
     int? openingBalanceCents,
     int? currentBalanceCents,
@@ -1385,6 +1421,7 @@ class Account extends DataClass implements Insertable<Account> {
     id: id ?? this.id,
     accountCode: accountCode ?? this.accountCode,
     name: name ?? this.name,
+    description: description.present ? description.value : this.description,
     accountSubTypeId: accountSubTypeId ?? this.accountSubTypeId,
     openingBalanceCents: openingBalanceCents ?? this.openingBalanceCents,
     currentBalanceCents: currentBalanceCents ?? this.currentBalanceCents,
@@ -1400,6 +1437,9 @@ class Account extends DataClass implements Insertable<Account> {
           ? data.accountCode.value
           : this.accountCode,
       name: data.name.present ? data.name.value : this.name,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
       accountSubTypeId: data.accountSubTypeId.present
           ? data.accountSubTypeId.value
           : this.accountSubTypeId,
@@ -1424,6 +1464,7 @@ class Account extends DataClass implements Insertable<Account> {
           ..write('id: $id, ')
           ..write('accountCode: $accountCode, ')
           ..write('name: $name, ')
+          ..write('description: $description, ')
           ..write('accountSubTypeId: $accountSubTypeId, ')
           ..write('openingBalanceCents: $openingBalanceCents, ')
           ..write('currentBalanceCents: $currentBalanceCents, ')
@@ -1440,6 +1481,7 @@ class Account extends DataClass implements Insertable<Account> {
     id,
     accountCode,
     name,
+    description,
     accountSubTypeId,
     openingBalanceCents,
     currentBalanceCents,
@@ -1455,6 +1497,7 @@ class Account extends DataClass implements Insertable<Account> {
           other.id == this.id &&
           other.accountCode == this.accountCode &&
           other.name == this.name &&
+          other.description == this.description &&
           other.accountSubTypeId == this.accountSubTypeId &&
           other.openingBalanceCents == this.openingBalanceCents &&
           other.currentBalanceCents == this.currentBalanceCents &&
@@ -1468,6 +1511,7 @@ class AccountsCompanion extends UpdateCompanion<Account> {
   final Value<int> id;
   final Value<int> accountCode;
   final Value<String> name;
+  final Value<String?> description;
   final Value<int> accountSubTypeId;
   final Value<int> openingBalanceCents;
   final Value<int> currentBalanceCents;
@@ -1479,6 +1523,7 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     this.id = const Value.absent(),
     this.accountCode = const Value.absent(),
     this.name = const Value.absent(),
+    this.description = const Value.absent(),
     this.accountSubTypeId = const Value.absent(),
     this.openingBalanceCents = const Value.absent(),
     this.currentBalanceCents = const Value.absent(),
@@ -1491,6 +1536,7 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     this.id = const Value.absent(),
     required int accountCode,
     required String name,
+    this.description = const Value.absent(),
     required int accountSubTypeId,
     this.openingBalanceCents = const Value.absent(),
     this.currentBalanceCents = const Value.absent(),
@@ -1505,6 +1551,7 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     Expression<int>? id,
     Expression<int>? accountCode,
     Expression<String>? name,
+    Expression<String>? description,
     Expression<int>? accountSubTypeId,
     Expression<int>? openingBalanceCents,
     Expression<int>? currentBalanceCents,
@@ -1517,6 +1564,7 @@ class AccountsCompanion extends UpdateCompanion<Account> {
       if (id != null) 'id': id,
       if (accountCode != null) 'account_code': accountCode,
       if (name != null) 'name': name,
+      if (description != null) 'description': description,
       if (accountSubTypeId != null) 'account_sub_type_id': accountSubTypeId,
       if (openingBalanceCents != null)
         'opening_balance_cents': openingBalanceCents,
@@ -1533,6 +1581,7 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     Value<int>? id,
     Value<int>? accountCode,
     Value<String>? name,
+    Value<String?>? description,
     Value<int>? accountSubTypeId,
     Value<int>? openingBalanceCents,
     Value<int>? currentBalanceCents,
@@ -1545,6 +1594,7 @@ class AccountsCompanion extends UpdateCompanion<Account> {
       id: id ?? this.id,
       accountCode: accountCode ?? this.accountCode,
       name: name ?? this.name,
+      description: description ?? this.description,
       accountSubTypeId: accountSubTypeId ?? this.accountSubTypeId,
       openingBalanceCents: openingBalanceCents ?? this.openingBalanceCents,
       currentBalanceCents: currentBalanceCents ?? this.currentBalanceCents,
@@ -1566,6 +1616,9 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     }
     if (name.present) {
       map['name'] = Variable<String>(name.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
     }
     if (accountSubTypeId.present) {
       map['account_sub_type_id'] = Variable<int>(accountSubTypeId.value);
@@ -1597,6 +1650,7 @@ class AccountsCompanion extends UpdateCompanion<Account> {
           ..write('id: $id, ')
           ..write('accountCode: $accountCode, ')
           ..write('name: $name, ')
+          ..write('description: $description, ')
           ..write('accountSubTypeId: $accountSubTypeId, ')
           ..write('openingBalanceCents: $openingBalanceCents, ')
           ..write('currentBalanceCents: $currentBalanceCents, ')
@@ -2450,6 +2504,7 @@ typedef $$AccountsTableCreateCompanionBuilder =
       Value<int> id,
       required int accountCode,
       required String name,
+      Value<String?> description,
       required int accountSubTypeId,
       Value<int> openingBalanceCents,
       Value<int> currentBalanceCents,
@@ -2463,6 +2518,7 @@ typedef $$AccountsTableUpdateCompanionBuilder =
       Value<int> id,
       Value<int> accountCode,
       Value<String> name,
+      Value<String?> description,
       Value<int> accountSubTypeId,
       Value<int> openingBalanceCents,
       Value<int> currentBalanceCents,
@@ -2516,6 +2572,11 @@ class $$AccountsTableFilterComposer
 
   ColumnFilters<String> get name => $composableBuilder(
     column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2597,6 +2658,11 @@ class $$AccountsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get openingBalanceCents => $composableBuilder(
     column: $table.openingBalanceCents,
     builder: (column) => ColumnOrderings(column),
@@ -2670,6 +2736,11 @@ class $$AccountsTableAnnotationComposer
 
   GeneratedColumn<String> get name =>
       $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<int> get openingBalanceCents => $composableBuilder(
     column: $table.openingBalanceCents,
@@ -2750,6 +2821,7 @@ class $$AccountsTableTableManager
                 Value<int> id = const Value.absent(),
                 Value<int> accountCode = const Value.absent(),
                 Value<String> name = const Value.absent(),
+                Value<String?> description = const Value.absent(),
                 Value<int> accountSubTypeId = const Value.absent(),
                 Value<int> openingBalanceCents = const Value.absent(),
                 Value<int> currentBalanceCents = const Value.absent(),
@@ -2761,6 +2833,7 @@ class $$AccountsTableTableManager
                 id: id,
                 accountCode: accountCode,
                 name: name,
+                description: description,
                 accountSubTypeId: accountSubTypeId,
                 openingBalanceCents: openingBalanceCents,
                 currentBalanceCents: currentBalanceCents,
@@ -2774,6 +2847,7 @@ class $$AccountsTableTableManager
                 Value<int> id = const Value.absent(),
                 required int accountCode,
                 required String name,
+                Value<String?> description = const Value.absent(),
                 required int accountSubTypeId,
                 Value<int> openingBalanceCents = const Value.absent(),
                 Value<int> currentBalanceCents = const Value.absent(),
@@ -2785,6 +2859,7 @@ class $$AccountsTableTableManager
                 id: id,
                 accountCode: accountCode,
                 name: name,
+                description: description,
                 accountSubTypeId: accountSubTypeId,
                 openingBalanceCents: openingBalanceCents,
                 currentBalanceCents: currentBalanceCents,
