@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/core/database/app_database.dart';
+import 'package:supa_ledger/core/database/seeders/account_subtype_seeder.dart';
 import 'package:supa_ledger/core/database/seeders/account_type_seeder.dart';
 import 'package:supa_ledger/core/di/provider.dart';
 import 'package:supa_ledger/core/theme.dart';
@@ -10,6 +11,7 @@ void main() async {
   final database = AppDatabase();
 
   await AccountTypeSeeder(database).seed();
+  await AccountSubtypeSeeder(database).seed();
 
   final types = await database.select(
   database.accountTypes,

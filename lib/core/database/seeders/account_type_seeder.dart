@@ -48,15 +48,6 @@ class AccountTypeSeeder{
           AccountTypesCompanion.insert(
             codeStart: 5000,
           codeEnd: 5999,
-          name: 'COGS',
-          normalBalance: 'Debit',
-          description: const Value(
-            'Costs of Goods Sold',
-          ),
-          ),
-          AccountTypesCompanion.insert(
-            codeStart: 6000,
-          codeEnd: 6999,
           name: 'Expenses',
           normalBalance: 'Debit',
           description: const Value(
