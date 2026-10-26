@@ -38,8 +38,8 @@ class AccountLocalDataSource {
       (rows) => rows.map((row) {
         return AccountHierarchyRow(
           accountType: row.readTable(_database.accountTypes),
-          accountSubtype: row.readTable(_database.accountSubtypes),
-          account: row.readTable(_database.accounts),
+          accountSubtype: row.readTableOrNull(_database.accountSubtypes),
+          account: row.readTableOrNull(_database.accounts),
         );
       }).toList(),
     );

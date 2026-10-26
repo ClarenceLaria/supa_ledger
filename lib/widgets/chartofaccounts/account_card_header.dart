@@ -32,7 +32,7 @@ class AccountCardHeader extends StatelessWidget {
                 child: CustomBadge(
                   color: Colors.black,
                   childWidget: Text(
-                    "1",
+                    accountType.id.toString(),
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.white),
                   ),

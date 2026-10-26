@@ -15,34 +15,47 @@ class ChartsOfAccounts extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return Consumer<ChartsOfAccountsViewModel>(
       builder: (context, viewModel, _) {
-      return SingleChildScrollView(
-        child: Container(
-          color: colors.surface,
-          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Column(
-            spacing: 20,
-            children: [
-              ChartofaccountsHeader(),
-              OpeningTrialBalance(),
+        print(viewModel.errorMessage);
+        return SingleChildScrollView(
+          child: Container(
+            color: colors.surface,
+            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            child: Column(
+              spacing: 20,
+              children: [
+                ChartofaccountsHeader(),
+                OpeningTrialBalance(),
 
-              if(viewModel.isLoading)
-                const Center(
-                  child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator(),)
-                )
-              else if (viewModel.errorMessage != null)
-                ErrorMessage(message: viewModel.errorMessage!, onRetry: viewModel.start)
-              else if (viewModel.chartData.isEmpty)
-                const Center(child: Padding(padding: EdgeInsets.all(24), child: Text("No accounts found. Add an account to get started"),),)
-              else 
-                  ...viewModel.chartData.expand((data) => [
-                    for(var accountType in data.accountTypes)
-                      AccountCard(accountType: accountType),
-            ],),
-              ScreenFooter(),
-            ],
+                if (viewModel.isLoading)
+                  const Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(24),
+                      child: CircularProgressIndicator(),
+                    ),
+                  )
+                else if (viewModel.errorMessage != null)
+                  ErrorMessage(
+                    message: viewModel.errorMessage!,
+                    onRetry: viewModel.start,
+                  )
+                else if (viewModel.accountTypesData.isEmpty)
+                  const Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(24),
+                      child: Text(
+                        "No accounts found. Add an account to get started",
+                      ),
+                    ),
+                  )
+                else
+                  ...viewModel.accountTypesData.map(
+                    (accountType) => AccountCard(accountType: accountType),
+                  ),
+                ScreenFooter(),
+              ],
+            ),
           ),
-        ),
-      );
+        );
       },
     );
   }

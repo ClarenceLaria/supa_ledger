@@ -11,39 +11,36 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
 
   final AccountRepository _repository;
 
-  StreamSubscription<List<LedgerAccount>>? _subscription;
+  StreamSubscription<FullHierarchy>? _subscription;
 
-  List<FullHierarchy> _chartData = [];
-  List<AccountTypeModel> _accountTypesData = [];
-  List<AccountSubtypeModel> _accountSubtypesData = [];
-  List<LedgerAccount> _accounts = [];
+  FullHierarchy? _chartData;
   bool _isLoading = true;
   String? _errorMessage;
 
-  List<FullHierarchy> get chartData => List.unmodifiable(_chartData);
-  List<AccountTypeModel> get accountTypesData => List.unmodifiable(_accountTypesData);
-  List<AccountSubtypeModel> get accountSubtypesData => List.unmodifiable(_accountSubtypesData);
-  List<LedgerAccount> get accounts => List.unmodifiable(_accounts);
+  FullHierarchy? get chartData => _chartData;
+  List<AccountTypeModel> get accountTypesData => _chartData?.accountTypes ?? const [];
+  List<AccountSubtypeModel> get accountSubtypesData => List.unmodifiable(accountTypesData.expand((type) => type.accountSubtypes,),);
+  List<LedgerAccount> get accounts => List.unmodifiable(accountSubtypesData.expand((subtype) => subtype.accounts,),);
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
-
-  void getAccountTypes () {
-    if (_accountTypesData != null) return;
-  }
 
   void start (){
     if (_subscription != null) return;
 
-    _subscription = _repository.watchAccounts().listen(
-      (accounts) {
-        _accounts = accounts;
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    _subscription = _repository.watchChartHierarchy().listen(
+      (hierachy) {
+        _chartData = hierachy;
         _isLoading = false;
         _errorMessage = null;
         notifyListeners();
       },
       onError: (Object error) {
         _isLoading = false;
-        _errorMessage = 'Could not load accounts: $error';
+        _errorMessage = 'Could not load charts of accounts: $error';
         notifyListeners();
       },
     );
