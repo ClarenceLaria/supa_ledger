@@ -6,6 +6,7 @@ import 'package:supa_ledger/widgets/chartofaccounts/chartofaccounts_header.dart'
 import 'package:supa_ledger/widgets/chartofaccounts/opening_trial_balance.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/screen_footer.dart';
 import 'package:supa_ledger/widgets/error_message.dart';
+import 'package:collection/collection.dart';
 
 class ChartsOfAccounts extends StatelessWidget {
   const ChartsOfAccounts({super.key});
@@ -48,8 +49,8 @@ class ChartsOfAccounts extends StatelessWidget {
                     ),
                   )
                 else
-                  ...viewModel.accountTypesData.map(
-                    (accountType) => AccountCard(accountType: accountType),
+                  ...viewModel.accountTypesData.mapIndexed(
+                    (index, accountType) => AccountCard(accountType: accountType,accountNumber: index+1,),
                   ),
                 ScreenFooter(),
               ],

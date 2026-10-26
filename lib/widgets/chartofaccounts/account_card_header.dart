@@ -5,10 +5,12 @@ import 'package:supa_ledger/widgets/chartofaccounts/custom_badge.dart';
 
 class AccountCardHeader extends StatelessWidget {
   final AccountTypeModel accountType;
+  final int accountNumber;
 
   const AccountCardHeader({
     super.key,
     required this.accountType,
+    required this.accountNumber,
   });
 
   @override
@@ -32,7 +34,7 @@ class AccountCardHeader extends StatelessWidget {
                 child: CustomBadge(
                   color: Colors.black,
                   childWidget: Text(
-                    accountType.id.toString(),
+                    accountNumber.toString(),
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.white),
                   ),
@@ -42,7 +44,7 @@ class AccountCardHeader extends StatelessWidget {
                 TextSpan(
                   children: [
                     TextSpan(
-                      text: "${accountType.id} ${accountType.name.toUpperCase()}",
+                      text: accountType.name.toUpperCase(),
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 20,

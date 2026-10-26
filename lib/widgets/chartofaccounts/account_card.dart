@@ -6,9 +6,11 @@ import 'package:supa_ledger/widgets/chartofaccounts/account_sub_category_header.
 
 class AccountCard extends StatelessWidget {
   final AccountTypeModel accountType;
+  final int accountNumber;
 
   const AccountCard({
     super.key,
+    required this.accountNumber,
     required this.accountType,
   });
 
@@ -22,7 +24,7 @@ class AccountCard extends StatelessWidget {
         ),
         child: Column(
           children: [
-            AccountCardHeader(accountType: accountType,),
+            AccountCardHeader(accountType: accountType,accountNumber: accountNumber,),
             for (final accountSubtype in accountType.accountSubtypes) ...[
             AccountaccountSubtypeHeader(accountSubtypeTitle: accountSubtype.name, codeEnd: accountSubtype.codeEnd.toString(), codeStart: accountSubtype.codeStart.toString(),normal: accountSubtype.normalBalance!, subTotal: 0,),
             AccountBalanceTable(accountsData: accountSubtype.accounts,subType: accountSubtype.name,normal: accountType.normalBalance, sixthTitle: 'DARAJA / BANK RAIL')
