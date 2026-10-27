@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-class AddAccountForm with ChangeNotifier {
+class AddAccountFormProvider with ChangeNotifier {
   int _currentStep = 0;
   int _maxReachedStep = 0;
 
@@ -32,7 +32,7 @@ class AddAccountForm with ChangeNotifier {
 
   // Step 2 Validation: Ensure account name is not empty
   bool validateStep2() {
-    return accountName.trim().isNotEmpty;
+    return accountName.trim().isNotEmpty && description.isNotEmpty && openingBalanceCents != 0;
   }
 
   void nextStep() {
@@ -45,7 +45,7 @@ class AddAccountForm with ChangeNotifier {
       // Mark current step as completed before moving forward
       _completedSteps[_currentStep] = true;
 
-      if (_currentStep < 3) { // Adjusted to 3 if you have 4 total steps (0, 1, 2, 3)
+      if (_currentStep < 2) { 
         _currentStep++;
         if (_currentStep > _maxReachedStep) {
           _maxReachedStep = _currentStep;
