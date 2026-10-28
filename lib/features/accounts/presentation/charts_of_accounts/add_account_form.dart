@@ -1,13 +1,13 @@
+
 import 'package:flutter/foundation.dart';
 
-class AddAccountFormProvider with ChangeNotifier {
+class AddAccountFormProvider extends ChangeNotifier {
   int _currentStep = 0;
   int _maxReachedStep = 0;
 
   int get currentStep => _currentStep;
   int get maxReachedStep => _maxReachedStep;
 
-  // Form Data Fields
   int accountTypeId = 0;
   int accountSubtypeId = 0;
   String accountName = '';
@@ -16,43 +16,89 @@ class AddAccountFormProvider with ChangeNotifier {
   bool isActive = true;
   String syncStatus = 'local';
 
-  // Track completed steps explicitly if needed
   final Map<int, bool> _completedSteps = {};
-  Map<int, bool> get completedSteps => _completedSteps;
+  Map<int, bool> get completedSteps =>
+      Map.unmodifiable(_completedSteps);
 
-  // Step 0 Validation: Ensure a valid type ID has been selected (e.g., non-zero)
-  bool validateStep0() {
-    return accountTypeId != 0;
+  // Step 0: Account type
+  bool validateStep0() => accountTypeId > 0;
+
+  // Step 1: Account subtype
+  bool validateStep1() => accountSubtypeId > 0;
+
+  // Step 2: Account specifications
+  bool validateStep2() => accountName.trim().isNotEmpty;
+
+  void setAccountType(int id) {
+    if (accountTypeId == id) return;
+
+    accountTypeId = id;
+    accountSubtypeId = 0;
+
+    // A change to an earlier selection invalidates later steps.
+    _completedSteps.remove(1);
+    _completedSteps.remove(2);
+
+    if (_currentStep > 0) _currentStep = 0;
+    _maxReachedStep = 0;
+
+    notifyListeners();
   }
 
-  // Step 1 Validation: Ensure a valid subtype ID has been selected (e.g., non-zero)
-  bool validateStep1() {
-    return accountSubtypeId != 0;
+  void setAccountSubtype(int id) {
+    accountSubtypeId = id;
+    _completedSteps.remove(1);
+    _completedSteps.remove(2);
+    notifyListeners();
   }
 
-  // Step 2 Validation: Ensure account name is not empty
-  bool validateStep2() {
-    return accountName.trim().isNotEmpty && description.isNotEmpty && openingBalanceCents != 0;
+  void setAccountName(String value) {
+    accountName = value;
+    notifyListeners();
   }
 
-  void nextStep() {
-    bool isValid = false;
-    if (_currentStep == 0) isValid = validateStep0();
-    if (_currentStep == 1) isValid = validateStep1();
-    if (_currentStep == 2) isValid = validateStep2();
+  void setDescription(String value) {
+    description = value;
+    notifyListeners();
+  }
 
-    if (isValid) {
-      // Mark current step as completed before moving forward
-      _completedSteps[_currentStep] = true;
+  void setOpeningBalanceCents(int value) {
+    openingBalanceCents = value;
+    notifyListeners();
+  }
 
-      if (_currentStep < 2) { 
-        _currentStep++;
-        if (_currentStep > _maxReachedStep) {
-          _maxReachedStep = _currentStep;
-        }
-        notifyListeners();
+  void setIsActive(bool value) {
+    isActive = value;
+    notifyListeners();
+  }
+
+  bool _validateCurrentStep() {
+    switch (_currentStep) {
+      case 0:
+        return validateStep0();
+      case 1:
+        return validateStep1();
+      case 2:
+        return validateStep2();
+      default:
+        return false;
+    }
+  }
+
+  bool nextStep() {
+    if (!_validateCurrentStep()) return false;
+
+    _completedSteps[_currentStep] = true;
+
+    if (_currentStep < 2) {
+      _currentStep++;
+      if (_currentStep > _maxReachedStep) {
+        _maxReachedStep = _currentStep;
       }
     }
+
+    notifyListeners();
+    return true;
   }
 
   void previousStep() {
@@ -63,19 +109,12 @@ class AddAccountFormProvider with ChangeNotifier {
   }
 
   void goToStep(int step) {
-    if (step <= _maxReachedStep) {
+    if (step >= 0 && step <= _maxReachedStep) {
       _currentStep = step;
       notifyListeners();
     }
   }
 
-  // Complete Step logic: Updates completion status manually if triggered by UI
-  void completeStep(int step) {
-    _completedSteps[step] = true;
-    notifyListeners();
-  }
-
-  // Helper method to reset the entire form state upon submission or cancel
   void resetForm() {
     _currentStep = 0;
     _maxReachedStep = 0;

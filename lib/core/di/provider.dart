@@ -5,6 +5,7 @@ import 'package:supa_ledger/core/database/app_database.dart';
 import 'package:supa_ledger/features/accounts/data/account_repository_impl.dart';
 import 'package:supa_ledger/features/accounts/data/local/account_local_data_source.dart';
 import 'package:supa_ledger/features/accounts/domain/account_repository.dart';
+import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/add_account_form.dart';
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/charts_of_accounts.dart';
 
 Widget provideAppDependencies({
@@ -32,6 +33,11 @@ Widget provideAppDependencies({
         create: (context) =>
             ChartsOfAccountsViewModel(context.read<AccountRepository>())
               ..start(),
+      ),
+
+      // Add a Ledger Account
+      ChangeNotifierProvider<AddAccountFormProvider>(
+        create: (context) => AddAccountFormProvider(),
       ),
     ],
     child: child,
