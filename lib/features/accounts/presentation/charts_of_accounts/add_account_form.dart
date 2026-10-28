@@ -10,6 +10,7 @@ class AddAccountFormProvider extends ChangeNotifier {
 
   int accountTypeId = 0;
   int accountSubtypeId = 0;
+  int accountCode = 0;
   String accountName = '';
   String description = '';
   int openingBalanceCents = 0;

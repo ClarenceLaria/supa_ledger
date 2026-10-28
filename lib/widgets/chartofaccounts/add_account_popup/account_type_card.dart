@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 
 class AccountTypeCard extends StatelessWidget {
   final String codeRange;
-  final String accountClass;
-  final List<String> examples;
+  final String accountType;
+  final String description;
   final String normal;
   final bool isSelected;
   final VoidCallback onTap;
@@ -12,8 +12,8 @@ class AccountTypeCard extends StatelessWidget {
   const AccountTypeCard({
     super.key,
     required this.codeRange,
-    required this.accountClass,
-    required this.examples,
+    required this.accountType,
+    required this.description,
     required this.normal,
     required this.isSelected,
     required this.onTap,
@@ -52,14 +52,14 @@ class AccountTypeCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  accountClass,
+                  accountType,
                   style: const TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                   ),
                 ),
                 Text(
-                  examples.join(', '),
+                  description,
                   style: const TextStyle(
                     fontWeight: FontWeight.w400,
                     fontSize: 12,
