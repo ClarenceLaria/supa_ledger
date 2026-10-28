@@ -12,13 +12,15 @@ class AccountForm extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<AddAccountFormProvider>(
       builder: (context, form, child) {
+    print('Account form: ${form.accountTypeId}');
+
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if(form.currentStep == 0)
-             const AccountTypeSelector()
-            else if (form.currentStep == 1)
+            const AccountTypeSelector(),
+            const SizedBox(height: 20,),
+            if (form.currentStep >= 1 )
             const AccountSubTypeSelector()
             else 
             const AccountSpecifications(),

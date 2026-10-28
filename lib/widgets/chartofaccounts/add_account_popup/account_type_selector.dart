@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:supa_ledger/data/account_class.dart';
-import 'package:supa_ledger/features/accounts/domain/account_type_model.dart';
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/add_account_form.dart';
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/charts_of_accounts.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/account_selector_header.dart';
@@ -12,9 +10,6 @@ class AccountTypeSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final formProvider = context.watch<AddAccountFormProvider>();
-    print(formProvider.accountTypeId);
-
     return Consumer<ChartsOfAccountsViewModel>(
       builder: (context, provider, child) {
         return Column(
@@ -41,13 +36,20 @@ class AccountTypeSelector extends StatelessWidget {
               itemBuilder: (BuildContext context, index) {
                 final item = provider.accountTypesData[index];
                 final codeRange = '${item.codeStart} - ${item.codeStart}';
-                return AccountTypeCard(
-                  codeRange: codeRange,
-                  accountType: item.name,
-                  description: item.description!,
-                  normal: item.normalBalance,
-                  isSelected: formProvider.accountTypeId == item.id,
-                  onTap: () => formProvider.setAccountType(item.id),
+                return Consumer<AddAccountFormProvider>(
+                  builder: (context, formProvider, child) {
+                    return AccountTypeCard(
+                      codeRange: codeRange,
+                      accountType: item.name,
+                      description: item.description!,
+                      normal: item.normalBalance,
+                      isSelected: formProvider.accountTypeId == item.id,
+                      onTap: () {
+                        formProvider.setAccountType(item.id);
+                        formProvider.goToStep(1); 
+                      }
+                    );
+                  }
                 );
               },
             ),

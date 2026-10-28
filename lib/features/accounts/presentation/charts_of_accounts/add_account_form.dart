@@ -110,7 +110,7 @@ class AddAccountFormProvider extends ChangeNotifier {
   }
 
   void goToStep(int step) {
-    if (step >= 0 && step <= _maxReachedStep) {
+    if (step >= 0 && step <= 2) {
       _currentStep = step;
       notifyListeners();
     }
