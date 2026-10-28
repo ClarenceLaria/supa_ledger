@@ -13,6 +13,7 @@ class AccountTypeSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final formProvider = context.watch<AddAccountFormProvider>();
+    print(formProvider.accountTypeId);
 
     return Consumer<ChartsOfAccountsViewModel>(
       builder: (context, provider, child) {
@@ -34,7 +35,7 @@ class AccountTypeSelector extends StatelessWidget {
                 crossAxisCount: 3,
                 crossAxisSpacing: 8,
                 mainAxisSpacing: 8,
-                mainAxisExtent: 100,
+                mainAxisExtent: 110,
               ),
               itemCount: provider.accountTypesData.length,
               itemBuilder: (BuildContext context, index) {

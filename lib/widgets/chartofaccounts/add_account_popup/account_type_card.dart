@@ -84,7 +84,7 @@ class AccountTypeCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(2),
                 ),
                 child: Text(
-                  normal,
+                  normal.toLowerCase()=='debit' ? 'DR $normal' : 'CR $normal',
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
