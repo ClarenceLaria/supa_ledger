@@ -3,10 +3,8 @@ import 'package:flutter/foundation.dart';
 
 class AddAccountFormProvider extends ChangeNotifier {
   int _currentStep = 0;
-  int _maxReachedStep = 0;
 
   int get currentStep => _currentStep;
-  int get maxReachedStep => _maxReachedStep;
 
   int accountTypeId = 0;
   int accountSubtypeId = 0;
@@ -41,7 +39,6 @@ class AddAccountFormProvider extends ChangeNotifier {
     _completedSteps.remove(2);
 
     if (_currentStep > 0) _currentStep = 0;
-    _maxReachedStep = 0;
 
     notifyListeners();
   }
@@ -73,35 +70,6 @@ class AddAccountFormProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool _validateCurrentStep() {
-    switch (_currentStep) {
-      case 0:
-        return validateStep0();
-      case 1:
-        return validateStep1();
-      case 2:
-        return validateStep2();
-      default:
-        return false;
-    }
-  }
-
-  bool nextStep() {
-    if (!_validateCurrentStep()) return false;
-
-    _completedSteps[_currentStep] = true;
-
-    if (_currentStep < 2) {
-      _currentStep++;
-      if (_currentStep > _maxReachedStep) {
-        _maxReachedStep = _currentStep;
-      }
-    }
-
-    notifyListeners();
-    return true;
-  }
-
   void previousStep() {
     if (_currentStep > 0) {
       _currentStep--;
@@ -118,7 +86,6 @@ class AddAccountFormProvider extends ChangeNotifier {
 
   void resetForm() {
     _currentStep = 0;
-    _maxReachedStep = 0;
     accountTypeId = 0;
     accountSubtypeId = 0;
     accountName = '';

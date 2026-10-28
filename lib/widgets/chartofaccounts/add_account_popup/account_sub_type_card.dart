@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 
 class AccountSubTypeCard extends StatelessWidget {
   final String codeRange;
-  final String subType;
-  final List<String> examples;
+  final String subTypeName;
+  final String description;
   final bool isSelected;
   final VoidCallback onTap;
 
   const AccountSubTypeCard({
     super.key,
     required this.codeRange,
-    required this.subType,
-    required this.examples,
+    required this.subTypeName,
+    required this.description,
     required this.isSelected,
     required this.onTap,
   });
@@ -41,7 +41,7 @@ class AccountSubTypeCard extends StatelessWidget {
               spacing: 4,
               children: [
                 Text(
-                  '$codeRange $subType',
+                  '$codeRange $subTypeName',
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
@@ -49,7 +49,7 @@ class AccountSubTypeCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  examples.join(', '),
+                  description,
                   style: TextStyle(
                     fontWeight: FontWeight.w400,
                     fontSize: 12,
