@@ -23,6 +23,7 @@ class AccountForm extends StatelessWidget {
             const SizedBox(height: 20,),
             if (form.currentStep >= 1 )
             const AccountSubTypeSelector(),
+            const SizedBox(height: 20,),
             if (form.currentStep == 2)
             const AccountSpecifications(),
           ],
