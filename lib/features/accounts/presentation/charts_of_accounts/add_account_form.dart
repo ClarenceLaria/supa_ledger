@@ -1,5 +1,7 @@
 
+import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
+import 'package:supa_ledger/core/database/app_database.dart';
 
 class AddAccountFormProvider extends ChangeNotifier {
   int _currentStep = 0;
@@ -82,6 +84,39 @@ class AddAccountFormProvider extends ChangeNotifier {
       _currentStep = step;
       notifyListeners();
     }
+  }
+
+  Future<int> generateCode(int subtypeId) async{
+    final database = AppDatabase();
+
+    final query = database.select(database.accountSubtypes).join([
+      leftOuterJoin(database.accounts, database.accounts.accountSubTypeId.equalsExp(database.accountSubtypes.id)),
+    ])..where(database.accountSubtypes.id.equals(subtypeId));
+
+    final rows = await query.get();
+    if(rows.isEmpty){
+      throw StateError('Account subtype with ID $subtypeId not found');
+    }
+
+    final subtype = rows.first.readTable(database.accountSubtypes);
+    var maxCode = 0;
+
+    for (final row in rows){
+      final account = row.readTableOrNull(database.accounts);
+
+      if (account != null && account.accountCode > maxCode) {// checks for the greatest Account code
+        maxCode = account.accountCode;
+      }
+    }
+
+    final generatedCode = maxCode == 0 ? subtype.codeEnd + 10 : maxCode + 10;
+
+    if(generatedCode > subtype.codeEnd) {
+      throw StateError('No Account codes remaining for subtype ${subtype.name}. '
+      'Allowed range: ${subtype.codeStart}-${subtype.codeEnd}.',);
+    }
+
+    return generatedCode;
   }
 
   void resetForm() {

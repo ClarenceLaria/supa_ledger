@@ -4,7 +4,6 @@ import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/ledger_acc
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/ledger_account_title.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/normal_indicator.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/opening_balance_widget.dart';
-import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/rich_text_widget.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/specifications_textfield.dart';
 
 class AccountSpecifications extends StatelessWidget {
