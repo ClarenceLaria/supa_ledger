@@ -109,7 +109,7 @@ class AddAccountFormProvider extends ChangeNotifier {
       }
     }
 
-    final generatedCode = maxCode == 0 ? subtype.codeEnd + 10 : maxCode + 10;
+    final generatedCode = maxCode == 0 ? subtype.codeStart + 10 : maxCode + 10;
 
     if(generatedCode > subtype.codeEnd) {
       throw StateError('No Account codes remaining for subtype ${subtype.name}. '
