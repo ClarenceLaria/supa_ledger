@@ -16,7 +16,6 @@ class AccountSubTypeSelector extends StatelessWidget {
           type.id == formProvider.accountTypeId).firstOrNull;
         
         final subtypes = selectedType?.accountSubtypes;
-        print(subtypes);
         return Card(
           margin: EdgeInsets.zero,
           shape: RoundedRectangleBorder(
@@ -59,7 +58,7 @@ class AccountSubTypeSelector extends StatelessWidget {
                       description: item.description!,
                       isSelected: formProvider.accountSubtypeId == item.id,
                       onTap: () {
-                        formProvider.accountSubtypeId = item.id;
+                        formProvider.setAccountSubtype(item.id);
                         formProvider.goToStep(2);
                       },
                     );
