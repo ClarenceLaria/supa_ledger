@@ -67,6 +67,11 @@ class AddAccountFormProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void setAccountCode (int subtypeId) async {
+    accountCode = await generateCode(subtypeId);
+    notifyListeners();
+  }
+
   void setIsActive(bool value) {
     isActive = value;
     notifyListeners();

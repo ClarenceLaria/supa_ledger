@@ -59,6 +59,7 @@ class AccountSubTypeSelector extends StatelessWidget {
                       isSelected: formProvider.accountSubtypeId == item.id,
                       onTap: () {
                         formProvider.setAccountSubtype(item.id);
+                        formProvider.setAccountCode(item.id);
                         formProvider.goToStep(2);
                       },
                     );
