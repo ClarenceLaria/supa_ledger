@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/add_account_form.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/rich_text_widget.dart';
@@ -20,6 +21,7 @@ class OpeningBalanceWidget extends StatelessWidget {
           builder: (context, provider, child) {
             return SpecificationsTextfield(
               onChange: provider.setOpeningBalanceCents,
+              formatters: [FilteringTextInputFormatter.digitsOnly],
               keyboard: TextInputType.number,
               isRequired: true,
               hintText: "0.00",

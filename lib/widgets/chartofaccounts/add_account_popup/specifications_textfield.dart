@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class SpecificationsTextfield extends StatefulWidget {
   final String? labelText;
@@ -12,6 +13,7 @@ class SpecificationsTextfield extends StatefulWidget {
   final bool readOnly;
   final ValueChanged<String>? onChange;
   final TextInputType keyboard;
+  final List<TextInputFormatter>? formatters;
 
   const SpecificationsTextfield({
     super.key,
@@ -26,6 +28,7 @@ class SpecificationsTextfield extends StatefulWidget {
     this.readOnly = false,
     this.onChange,
     this.keyboard = TextInputType.text,
+    this.formatters,
   });
 
   @override
@@ -54,6 +57,7 @@ class _SpecificationsTextfieldState extends State<SpecificationsTextfield> {
         controller: _textController,
         textAlign: TextAlign.start,
         textAlignVertical: TextAlignVertical.center,
+        inputFormatters: widget.formatters ?? [FilteringTextInputFormatter.allow(RegExp(r'.*')),],
         decoration: InputDecoration(
           hintText: widget.hintText,
           prefixIcon: widget.prefix,
