@@ -11,6 +11,7 @@ class SpecificationsTextfield extends StatefulWidget {
   final double? fieldHeight;
   final bool readOnly;
   final ValueChanged<String>? onChange;
+  final TextInputType keyboard;
 
   const SpecificationsTextfield({
     super.key,
@@ -24,6 +25,7 @@ class SpecificationsTextfield extends StatefulWidget {
     this.fieldHeight,
     this.readOnly = false,
     this.onChange,
+    this.keyboard = TextInputType.text,
   });
 
   @override
@@ -46,6 +48,7 @@ class _SpecificationsTextfieldState extends State<SpecificationsTextfield> {
       height: widget.fieldHeight,
       child: TextField(
         onChanged: widget.onChange,
+        keyboardType: widget.keyboard,
         readOnly: widget.readOnly,
         enableInteractiveSelection: !widget.readOnly,
         controller: _textController,

@@ -2,7 +2,6 @@
 import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
 import 'package:supa_ledger/core/database/app_database.dart';
-import 'package:supa_ledger/features/accounts/domain/account_type_model.dart';
 
 class AddAccountFormProvider extends ChangeNotifier {
   int _currentStep = 0;
@@ -64,8 +63,8 @@ class AddAccountFormProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setOpeningBalanceCents(int value) {
-    openingBalanceCents = value;
+  void setOpeningBalanceCents(String value) {
+    openingBalanceCents = int.tryParse(value)!;
     notifyListeners();
   }
 
