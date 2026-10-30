@@ -10,6 +10,7 @@ class SpecificationsTextfield extends StatefulWidget {
   final bool isRequired;
   final double? fieldHeight;
   final bool readOnly;
+  final ValueChanged<String>? onChange;
 
   const SpecificationsTextfield({
     super.key,
@@ -22,6 +23,7 @@ class SpecificationsTextfield extends StatefulWidget {
     this.isRequired = false,
     this.fieldHeight,
     this.readOnly = false,
+    this.onChange,
   });
 
   @override
@@ -43,6 +45,7 @@ class _SpecificationsTextfieldState extends State<SpecificationsTextfield> {
     final textField = SizedBox(
       height: widget.fieldHeight,
       child: TextField(
+        onChanged: widget.onChange,
         readOnly: widget.readOnly,
         enableInteractiveSelection: !widget.readOnly,
         controller: _textController,
