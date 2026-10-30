@@ -13,7 +13,9 @@ class AccountForm extends StatelessWidget {
     return Consumer<AddAccountFormProvider>(
       builder: (context, form, child) {
     print('Account Type: ${form.accountTypeId}'
-    'Account Subtype: ${form.accountSubtypeId}');
+    'Account Subtype: ${form.accountSubtypeId}'
+    'Acount Name: ${form.accountName}'
+    'Acount Desc: ${form.description}');
 
         return Column(
           mainAxisSize: MainAxisSize.min,

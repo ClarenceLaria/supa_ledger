@@ -2,6 +2,7 @@
 import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
 import 'package:supa_ledger/core/database/app_database.dart';
+import 'package:supa_ledger/features/accounts/domain/account_type_model.dart';
 
 class AddAccountFormProvider extends ChangeNotifier {
   int _currentStep = 0;
@@ -16,6 +17,7 @@ class AddAccountFormProvider extends ChangeNotifier {
   int openingBalanceCents = 0;
   bool isActive = true;
   String syncStatus = 'local';
+  String? selectedSubtypeNormal = '';
 
   final Map<int, bool> _completedSteps = {};
   Map<int, bool> get completedSteps =>
@@ -104,6 +106,7 @@ class AddAccountFormProvider extends ChangeNotifier {
     }
 
     final subtype = rows.first.readTable(database.accountSubtypes);
+    selectedSubtypeNormal = subtype.normalBalance;
     var maxCode = 0;
 
     for (final row in rows){

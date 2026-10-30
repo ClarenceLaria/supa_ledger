@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/add_account_form.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/account_selector_header.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/ledger_account_code_widget.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/ledger_account_title.dart';
@@ -12,6 +14,7 @@ class AccountSpecifications extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final provider = context.watch<AddAccountFormProvider>();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -46,6 +49,7 @@ class AccountSpecifications extends StatelessWidget {
           hintText: "Fund to run daily operations",
           labelText: "Description/ Purpose",
           fieldHeight: 30,
+          onChange: provider.setDescription,
         ),
         const SizedBox(height: 16),
 
