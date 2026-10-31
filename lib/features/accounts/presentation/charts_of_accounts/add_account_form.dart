@@ -1,7 +1,9 @@
 
 import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:supa_ledger/core/database/app_database.dart';
+import 'package:supa_ledger/widgets/show_snackbar.dart';
 
 class AddAccountFormProvider extends ChangeNotifier {
   int _currentStep = 0;
@@ -17,6 +19,9 @@ class AddAccountFormProvider extends ChangeNotifier {
   bool isActive = true;
   String syncStatus = 'local';
   String? selectedSubtypeNormal = '';
+  
+  String? _errorMessage = '';
+  String? get errorMessage => _errorMessage;
 
   final Map<int, bool> _completedSteps = {};
   Map<int, bool> get completedSteps =>
@@ -138,5 +143,36 @@ class AddAccountFormProvider extends ChangeNotifier {
     syncStatus = 'local';
     _completedSteps.clear();
     notifyListeners();
+  }
+
+  Future<void> submit (BuildContext context) async {
+    final database = AppDatabase();
+
+    if (accountName.trim().isEmpty) {
+      showSnackBar(
+        context,
+        isError: true,
+        text: "Account Name is Required",
+      );
+      return;
+    }
+
+    try {
+      final accountEntry = AccountsCompanion.insert(
+      accountCode: accountCode,
+      name: accountName,
+      accountSubTypeId: accountSubtypeId,
+      description: Value(description),
+      isActive: Value(isActive),
+      syncStatus: Value('local'),
+      openingBalanceCents: Value(openingBalanceCents),
+    ); 
+
+    await database.into(database.accounts).insert(accountEntry);
+
+    showSnackBar(context, isError: false, text: "Account Created Successfully");
+  } catch (e) {
+    showSnackBar(context, isError: true, text: "Failed to create Account $e");
+  }
   }
 }
