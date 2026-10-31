@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class AccountingPathCard extends StatelessWidget {
   final String accountType;
+  final String accountTypeCode;
   final String accountSubType;
   final String postingCode;
   final String financialStatement;
@@ -9,6 +10,7 @@ class AccountingPathCard extends StatelessWidget {
   const AccountingPathCard({
     super.key,
     required this.accountType,
+    required this.accountTypeCode,
     required this.accountSubType,
     required this.postingCode,
     required this.financialStatement,
@@ -33,7 +35,7 @@ class AccountingPathCard extends StatelessWidget {
           const SizedBox(height: 10),
           _AccountingPathRow(
             label: 'Class:',
-            value: '1000 - $accountType',
+            value: '$accountTypeCode - $accountType',
           ),
           _AccountingPathRow(
             label: 'Sub-Class:',
@@ -41,7 +43,7 @@ class AccountingPathCard extends StatelessWidget {
           ),
           _AccountingPathRow(
             label: 'Posting Code:',
-            value: postingCode,
+            value: '$postingCode (Leaf Account)',
             valueColor: const Color(0xFF16804F),
           ),
           _AccountingPathRow(

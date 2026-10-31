@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/add_account_form.dart';
+import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/charts_of_accounts.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/account_form.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/live_ledger_preview.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/progress_indicator.dart';
@@ -37,30 +40,34 @@ class AddAccountPopup extends StatelessWidget {
               Flexible(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(16),
-                  child: const Row(
+                  child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Flexible(flex: 3, child: AccountForm()),
-                      SizedBox(width: 10,),
+                      const Flexible(flex: 3, child: AccountForm()),
+                      const SizedBox(width: 10,),
                       Flexible(
                         flex: 1,
-                        child: LiveLedgerPreview(
-                          accountCode: '1050',
-                          accountName: 'Petty Cash Office Safe',
-                          accountType: 'Assets',
-                          accountSubType: '1000 Current Assets',
-                          initialBalance: 75000,
-                          currency: 'KES',
-                          exchangeRate: 129,
-                          postingCode: '1050 (Leaf Account)',
-                          financialStatement: 'Balance Sheet (SOFP)',
+                        child: Consumer2<AddAccountFormProvider, ChartsOfAccountsViewModel>(
+                          builder: (context, provider, chartprovider, child) {
+                            return LiveLedgerPreview(
+                              accountCode: provider.accountCode.toString(),
+                              accountName: provider.accountName,
+                              accountType: chartprovider.accountTypesData.firstWhere((type) => type.id == provider.accountTypeId).name,
+                              accountTypeCode: chartprovider.accountTypesData.firstWhere((type) => type.id == provider.accountTypeId).codeStart.toString(),
+                              accountSubType: chartprovider.accountSubtypesData.firstWhere((subtype) => subtype.id == provider.accountSubtypeId).name,
+                              initialBalance: provider.openingBalanceCents.toDouble(),
+                              currency: 'KES',
+                              exchangeRate: 129,
+                              financialStatement: 'Balance Sheet (SOFP)',
+                            );
+                          }
                         ),
                       ),
                     ],
                   ),
                 ),
               ),
-              PopupFooter(),
+              const PopupFooter(),
             ],
           ),
         ),

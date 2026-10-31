@@ -7,10 +7,10 @@ import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/preview_he
 class LiveLedgerPreview extends StatefulWidget {
   final String accountCode;
   final String accountType;
+  final String accountTypeCode;
   final String accountSubType;
   final String accountName;
   final String currency;
-  final String postingCode;
   final String financialStatement;
   final double initialBalance;
   final double exchangeRate;
@@ -21,11 +21,11 @@ class LiveLedgerPreview extends StatefulWidget {
     required this.accountCode,
     required this.accountName,
     required this.accountType,
+    required this.accountTypeCode,
     required this.accountSubType,
     required this.initialBalance,
     this.currency = 'KES',
     this.exchangeRate = 129,
-    required this.postingCode,
     required this.financialStatement,
     this.isActive = true,
   });
@@ -80,8 +80,9 @@ class _LiveLedgerPreviewState extends State<LiveLedgerPreview> {
                 const SizedBox(height: 16),
                 AccountingPathCard(
                   accountType: widget.accountType,
+                  accountTypeCode: widget.accountTypeCode,
                   accountSubType: widget.accountSubType,
-                  postingCode: widget.postingCode,
+                  postingCode: widget.accountCode,
                   financialStatement: widget.financialStatement,
                 ),
                 const SizedBox(height: 16,),
