@@ -39,7 +39,8 @@ dependencies:
   drift: ^2.32.1
   drift_dev: ^2.32.1
   drift_flutter: ^0.3.0
-
+  currency_text_input_formatter: ^2.3.2
+  
 dev_dependencies:
   flutter_test:
     sdk: flutter

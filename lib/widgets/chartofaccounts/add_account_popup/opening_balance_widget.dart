@@ -1,3 +1,4 @@
+import 'package:currency_text_input_formatter/currency_text_input_formatter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -21,7 +22,7 @@ class OpeningBalanceWidget extends StatelessWidget {
           builder: (context, provider, child) {
             return SpecificationsTextfield(
               onChange: provider.setOpeningBalanceCents,
-              formatters: [FilteringTextInputFormatter.digitsOnly],
+              formatters: [FilteringTextInputFormatter.digitsOnly, CurrencyTextInputFormatter.currency(decimalDigits: 0, symbol: '',locale: 'en-KE')],
               keyboard: TextInputType.number,
               isRequired: true,
               hintText: "0.00",

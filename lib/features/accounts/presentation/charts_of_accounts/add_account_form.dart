@@ -64,7 +64,8 @@ class AddAccountFormProvider extends ChangeNotifier {
   }
 
   void setOpeningBalanceCents(String value) {
-    openingBalanceCents = int.tryParse(value)!;
+    String cleanedValue = value.replaceAll(RegExp(r'[^\d]'), '');
+    openingBalanceCents = int.parse(cleanedValue);
     notifyListeners();
   }
 
