@@ -69,6 +69,7 @@ class AddAccountPopup extends StatelessWidget {
                                 accountTypeCode: isLoading ? '0000' : accountType.codeStart.toString(),
                                 accountSubType: isLoading ? '' : accountSubtype.name,
                                 initialBalance: isLoading ? 0 : provider.openingBalanceCents.toDouble(),
+                                isActive: provider.isActive,
                                 currency: 'KES',
                                 exchangeRate: 129,
                                 financialStatement: 'Balance Sheet (SOFP)',

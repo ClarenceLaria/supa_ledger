@@ -115,8 +115,7 @@ class AccountSummaryCard extends StatelessWidget {
                   ],
                 ),
               ),
-              if (isActive)
-                SuffixTextContainer(bgColor: const Color(0xFF8CF0C5), textColor: colors.secondary, text: "⬤ Active"),
+              SuffixTextContainer(bgColor: isActive ? const Color(0xFF8CF0C5) : Colors.red.shade200, textColor: isActive ? colors.secondary : Colors.red.shade900, text: isActive ? "⬤ Active" : "⬤ Not Active"),
             ],
           ),
           const SizedBox(height: 3),

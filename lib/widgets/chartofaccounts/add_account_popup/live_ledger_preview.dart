@@ -28,7 +28,7 @@ class LiveLedgerPreview extends StatelessWidget {
     this.currency = 'KES',
     this.exchangeRate = 129,
     required this.financialStatement,
-    this.isActive = true,
+    required this.isActive,
   });
 
   @override
