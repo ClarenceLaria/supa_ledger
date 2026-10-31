@@ -5,7 +5,7 @@ import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/keyboard_t
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/liveledger_active_selector.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/preview_header.dart';
 
-class LiveLedgerPreview extends StatefulWidget {
+class LiveLedgerPreview extends StatelessWidget {
   final String accountCode;
   final String accountType;
   final String accountTypeCode;
@@ -32,18 +32,6 @@ class LiveLedgerPreview extends StatefulWidget {
   });
 
   @override
-  State<LiveLedgerPreview> createState() => _LiveLedgerPreviewState();
-}
-
-class _LiveLedgerPreviewState extends State<LiveLedgerPreview> {
-  late bool _isActive;
-
-  @override
-  void initState() {
-    super.initState();
-    _isActive = widget.isActive;
-  }
-  @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -69,22 +57,22 @@ class _LiveLedgerPreviewState extends State<LiveLedgerPreview> {
                 ),
                 const SizedBox(height: 14),
                 AccountSummaryCard(
-                  accountCode: widget.accountCode,
-                  accountName: widget.accountName,
-                  accountType: widget.accountType,
-                  accountSubType: widget.accountSubType,
-                  initialBalance: widget.initialBalance,
-                  currency: widget.currency,
-                  exchangeRate: widget.exchangeRate,
-                  isActive: widget.isActive,
+                  accountCode: accountCode,
+                  accountName: accountName,
+                  accountType: accountType,
+                  accountSubType: accountSubType,
+                  initialBalance: initialBalance,
+                  currency: currency,
+                  exchangeRate: exchangeRate,
+                  isActive: isActive,
                 ),
                 const SizedBox(height: 16),
                 AccountingPathCard(
-                  accountType: widget.accountType,
-                  accountTypeCode: widget.accountTypeCode,
-                  accountSubType: widget.accountSubType,
-                  postingCode: widget.accountCode,
-                  financialStatement: widget.financialStatement,
+                  accountType: accountType,
+                  accountTypeCode: accountTypeCode,
+                  accountSubType: accountSubType,
+                  postingCode: accountCode,
+                  financialStatement: financialStatement,
                 ),
                 const SizedBox(height: 16,),
                 const Divider(color: Colors.grey,),

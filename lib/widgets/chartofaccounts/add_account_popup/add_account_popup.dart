@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:collection/collection.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/add_account_form.dart';
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/charts_of_accounts.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/account_form.dart';
@@ -52,20 +53,26 @@ class AddAccountPopup extends StatelessWidget {
                           builder: (context, provider, chartprovider, child) {
                             final accountType = chartprovider.accountTypesData.firstWhereOrNull((type) => type.id == provider.accountTypeId,);
                             final accountSubtype = chartprovider.accountSubtypesData.firstWhereOrNull((subtype) => subtype.id == provider.accountSubtypeId,);
-                            if (accountType == null || accountSubtype == null) {
-                              return const Center(child: CircularProgressIndicator(),);
-                            }
+                            final isLoading = accountType == null || accountSubtype == null;
 
-                            return LiveLedgerPreview(
-                              accountCode: provider.accountCode.toString(),
-                              accountName: provider.accountName,
-                              accountType: accountType.name,
-                              accountTypeCode: accountType.codeStart.toString(),
-                              accountSubType: accountSubtype.name,
-                              initialBalance: provider.openingBalanceCents.toDouble(),
-                              currency: 'KES',
-                              exchangeRate: 129,
-                              financialStatement: 'Balance Sheet (SOFP)',
+                            return Skeletonizer(
+                              enabled: isLoading,
+                              effect: ShimmerEffect(
+                                baseColor: Colors.grey.shade300,
+                                highlightColor: Colors.grey.shade100,
+                                duration: const Duration(seconds: 1)
+                              ),
+                              child: LiveLedgerPreview(
+                                accountCode: isLoading ? '0000' : provider.accountCode.toString(),
+                                accountName: isLoading ? '' : provider.accountName,
+                                accountType: isLoading ? '' : accountType.name,
+                                accountTypeCode: isLoading ? '0000' : accountType.codeStart.toString(),
+                                accountSubType: isLoading ? '' : accountSubtype.name,
+                                initialBalance: isLoading ? 0 : provider.openingBalanceCents.toDouble(),
+                                currency: 'KES',
+                                exchangeRate: 129,
+                                financialStatement: 'Balance Sheet (SOFP)',
+                              ),
                             );
                           },
                         ),
