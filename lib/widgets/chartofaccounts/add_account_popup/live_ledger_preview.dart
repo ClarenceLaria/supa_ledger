@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/account_summary_card.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/accounting_path_card.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/keyboard_tip.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/liveledger_active_selector.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/preview_header.dart';
 
 class LiveLedgerPreview extends StatefulWidget {
@@ -87,41 +88,7 @@ class _LiveLedgerPreviewState extends State<LiveLedgerPreview> {
                 ),
                 const SizedBox(height: 16,),
                 const Divider(color: Colors.grey,),
-                 Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'Account Status',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          Text(
-                            _isActive
-                                ? 'Include in active journals'
-                                : 'Excluded from active journals',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: Color(0xFF606672),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Switch(
-                      value: _isActive,
-                      activeTrackColor: const Color(0xFF007A50),
-                      activeThumbColor: Colors.white,
-                      onChanged: (value) {
-                        setState(() => _isActive = value);
-                      },
-                    ),
-                  ],
-                ),
+                LiveledgerActiveSelector(),
               ],
             ),
           ),

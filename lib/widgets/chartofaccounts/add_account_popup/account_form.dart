@@ -16,7 +16,8 @@ class AccountForm extends StatelessWidget {
     'Account Subtype: ${form.accountSubtypeId}'
     'Acount Name: ${form.accountName}'
     'Acount Desc: ${form.description}'
-    'Acount Opening: ${form.openingBalanceCents}');
+    'Acount Opening: ${form.openingBalanceCents}'
+    'Acount Activity: ${form.isActive}');
 
         return Column(
           mainAxisSize: MainAxisSize.min,

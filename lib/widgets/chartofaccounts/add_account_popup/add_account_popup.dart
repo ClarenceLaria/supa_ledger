@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:collection/collection.dart';
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/add_account_form.dart';
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/charts_of_accounts.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/account_form.dart';
@@ -44,23 +45,29 @@ class AddAccountPopup extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Flexible(flex: 3, child: AccountForm()),
-                      const SizedBox(width: 10,),
+                      const SizedBox(width: 10),
                       Flexible(
                         flex: 1,
-                        child: Consumer2<AddAccountFormProvider, ChartsOfAccountsViewModel>(
+                        child: Consumer2<AddAccountFormProvider,ChartsOfAccountsViewModel>(
                           builder: (context, provider, chartprovider, child) {
+                            final accountType = chartprovider.accountTypesData.firstWhereOrNull((type) => type.id == provider.accountTypeId,);
+                            final accountSubtype = chartprovider.accountSubtypesData.firstWhereOrNull((subtype) => subtype.id == provider.accountSubtypeId,);
+                            if (accountType == null || accountSubtype == null) {
+                              return const Center(child: CircularProgressIndicator(),);
+                            }
+
                             return LiveLedgerPreview(
                               accountCode: provider.accountCode.toString(),
                               accountName: provider.accountName,
-                              accountType: chartprovider.accountTypesData.firstWhere((type) => type.id == provider.accountTypeId).name,
-                              accountTypeCode: chartprovider.accountTypesData.firstWhere((type) => type.id == provider.accountTypeId).codeStart.toString(),
-                              accountSubType: chartprovider.accountSubtypesData.firstWhere((subtype) => subtype.id == provider.accountSubtypeId).name,
+                              accountType: accountType.name,
+                              accountTypeCode: accountType.codeStart.toString(),
+                              accountSubType: accountSubtype.name,
                               initialBalance: provider.openingBalanceCents.toDouble(),
                               currency: 'KES',
                               exchangeRate: 129,
                               financialStatement: 'Balance Sheet (SOFP)',
                             );
-                          }
+                          },
                         ),
                       ),
                     ],
