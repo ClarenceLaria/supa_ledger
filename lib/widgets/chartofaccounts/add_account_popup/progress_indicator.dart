@@ -19,11 +19,11 @@ class ProgressIndicatorWidget extends StatelessWidget {
             child: Row(
               spacing: 16,
               children: [
-                LevelIndicatorWidget(level: "1", levelTitle: "Category",),
+                LevelIndicatorWidget(level: "1", levelTitle: "Category", isComplete: provider.currentStep>=1,),
                 Icon(Icons.chevron_right_outlined,size: 16, color: theme.colorScheme.secondary,),
-                LevelIndicatorWidget(level: "2", levelTitle: "Sub-Type",),
+                LevelIndicatorWidget(level: "2", levelTitle: "Sub-Type",isComplete: provider.currentStep==2,),
                 Icon(Icons.chevron_right_outlined,size: 16, color: theme.colorScheme.secondary,),
-                LevelIndicatorWidget(level: "3", levelTitle: "Sub-Type",),
+                LevelIndicatorWidget(level: "3", levelTitle: "Sub-Type", isComplete: provider.accountName.trim().isNotEmpty && provider.openingBalanceCents != 0,),
               ],
             ),
           ),
