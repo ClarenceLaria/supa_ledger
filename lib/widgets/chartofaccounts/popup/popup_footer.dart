@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:supa_ledger/features/accounts/domain/ledger_account.dart';
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/add_account_form.dart';
+import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/charts_of_accounts.dart';
 import 'package:supa_ledger/widgets/buttons.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/popup/custom_checkbox.dart';
+import 'package:supa_ledger/widgets/show_snackbar.dart';
 
 class PopupFooter extends StatelessWidget {
   const PopupFooter({super.key});
@@ -11,8 +14,9 @@ class PopupFooter extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Consumer<AddAccountFormProvider>(
-      builder: (context, provider, child) {
+    return Consumer2<AddAccountFormProvider, ChartsOfAccountsViewModel>(
+      builder: (context, addAccountProvider, chartProvider, child) {
+        LedgerAccount account = LedgerAccount(accountCode: addAccountProvider.accountCode, name: addAccountProvider.accountName, accountSubTypeId: addAccountProvider.accountSubtypeId, openingBalanceCents: addAccountProvider.openingBalanceCents, currentBalanceCents: addAccountProvider.openingBalanceCents, description: addAccountProvider.description, isActive: addAccountProvider.isActive, syncStatus: addAccountProvider.syncStatus);
         return Container(
           color: theme.colorScheme.surface,
           padding: EdgeInsets.all(10),
@@ -22,18 +26,33 @@ class PopupFooter extends StatelessWidget {
             children: [
               CustomCheckbox(label: "Create recurring auto-reversal entry"),
               Spacer(),
-              CustomOutlinedButton(onPressed: (){},btnText: "Save as Draft",),
+              CustomOutlinedButton(onPressed: () {}, btnText: "Save as Draft"),
               SizedBox(width: 10),
-              TextButton(onPressed: provider.resetForm,child: Text("Cancel"),),
+              TextButton(
+                onPressed: () {
+                  addAccountProvider.resetForm();
+                  Navigator.pop(context);
+                },
+                child: Text("Cancel"),
+              ),
               SizedBox(width: 10),
-              CustomElevatedButton(onPressed: () {
-                provider.submit(context);
-              },
-              btnText: "Post and Lock to General Ledger (Ctrl + Enter)", icon: Icons.lock_outline),
+              CustomElevatedButton(
+                onPressed: () {
+                  chartProvider.addAccount(account);
+                  if (chartProvider.errorMessage == null) {
+                    Navigator.pop(context);
+                    showSnackBar(context, isError: false, text: "Account created successfully");
+                  } else {
+                    showSnackBar(context, isError: true, text: chartProvider.errorMessage!);
+                  }
+                },
+                btnText: "Post and Lock to General Ledger (Ctrl + Enter)",
+                icon: Icons.lock_outline,
+              ),
             ],
           ),
         );
-      }
+      },
     );
   }
 }

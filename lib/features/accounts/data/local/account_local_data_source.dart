@@ -47,5 +47,9 @@ class AccountLocalDataSource {
 
   Future<void> insertAccount (AccountsCompanion account) {
     return _database.into(_database.accounts).insert(account);
-  } 
+  }
+
+  Future<void> deleteAccount (int accountId) {
+    return (_database.delete(_database.accounts)..where((account) => account.id.equals(accountId))).go();
+  }
 }

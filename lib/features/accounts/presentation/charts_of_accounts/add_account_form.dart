@@ -1,4 +1,3 @@
-
 import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +5,8 @@ import 'package:supa_ledger/core/database/app_database.dart';
 import 'package:supa_ledger/widgets/show_snackbar.dart';
 
 class AddAccountFormProvider extends ChangeNotifier {
+  final _database = AppDatabase();
+
   int _currentStep = 0;
 
   int get currentStep => _currentStep;
@@ -19,13 +20,12 @@ class AddAccountFormProvider extends ChangeNotifier {
   bool isActive = true;
   String syncStatus = 'local';
   String? selectedSubtypeNormal = '';
-  
+
   String? _errorMessage = '';
   String? get errorMessage => _errorMessage;
 
   final Map<int, bool> _completedSteps = {};
-  Map<int, bool> get completedSteps =>
-      Map.unmodifiable(_completedSteps);
+  Map<int, bool> get completedSteps => Map.unmodifiable(_completedSteps);
 
   // Step 0: Account type
   bool validateStep0() => accountTypeId > 0;
@@ -74,7 +74,7 @@ class AddAccountFormProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setAccountCode (int subtypeId) async {
+  void setAccountCode(int subtypeId) async {
     accountCode = await generateCode(subtypeId);
     notifyListeners();
   }
@@ -98,35 +98,42 @@ class AddAccountFormProvider extends ChangeNotifier {
     }
   }
 
-  Future<int> generateCode(int subtypeId) async{
-    final database = AppDatabase();
+  Future<int> generateCode(int subtypeId) async {
 
-    final query = database.select(database.accountSubtypes).join([
-      leftOuterJoin(database.accounts, database.accounts.accountSubTypeId.equalsExp(database.accountSubtypes.id)),
-    ])..where(database.accountSubtypes.id.equals(subtypeId));
+    final query = _database.select(_database.accountSubtypes).join([
+      leftOuterJoin(
+        _database.accounts,
+        _database.accounts.accountSubTypeId.equalsExp(
+          _database.accountSubtypes.id,
+        ),
+      ),
+    ])..where(_database.accountSubtypes.id.equals(subtypeId));
 
     final rows = await query.get();
-    if(rows.isEmpty){
+    if (rows.isEmpty) {
       throw StateError('Account subtype with ID $subtypeId not found');
     }
 
-    final subtype = rows.first.readTable(database.accountSubtypes);
+    final subtype = rows.first.readTable(_database.accountSubtypes);
     selectedSubtypeNormal = subtype.normalBalance;
     var maxCode = 0;
 
-    for (final row in rows){
-      final account = row.readTableOrNull(database.accounts);
+    for (final row in rows) {
+      final account = row.readTableOrNull(_database.accounts);
 
-      if (account != null && account.accountCode > maxCode) {// checks for the greatest Account code
+      if (account != null && account.accountCode > maxCode) {
+        // checks for the greatest Account code
         maxCode = account.accountCode;
       }
     }
 
     final generatedCode = maxCode == 0 ? subtype.codeStart + 10 : maxCode + 10;
 
-    if(generatedCode > subtype.codeEnd) {
-      throw StateError('No Account codes remaining for subtype ${subtype.name}. '
-      'Allowed range: ${subtype.codeStart}-${subtype.codeEnd}.',);
+    if (generatedCode > subtype.codeEnd) {
+      throw StateError(
+        'No Account codes remaining for subtype ${subtype.name}. '
+        'Allowed range: ${subtype.codeStart}-${subtype.codeEnd}.',
+      );
     }
 
     return generatedCode;
@@ -145,37 +152,51 @@ class AddAccountFormProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> submit (BuildContext context) async {
-    final database = AppDatabase();
+  Future<void> submit(BuildContext context) async {
 
     if (accountName.trim().isEmpty) {
-      showSnackBar(
-        context,
-        isError: true,
-        text: "Account Name is Required",
-      );
+      showSnackBar(context, isError: true, text: "Account Name is Required");
       return;
     }
 
     try {
       final accountEntry = AccountsCompanion.insert(
-      accountCode: accountCode,
-      name: accountName,
-      accountSubTypeId: accountSubtypeId,
-      description: Value(description),
-      isActive: Value(isActive),
-      syncStatus: Value('local'),
-      openingBalanceCents: Value(openingBalanceCents),
-      currentBalanceCents: Value(openingBalanceCents),
-    ); 
+        accountCode: accountCode,
+        name: accountName,
+        accountSubTypeId: accountSubtypeId,
+        description: Value(description),
+        isActive: Value(isActive),
+        syncStatus: Value('local'),
+        openingBalanceCents: Value(openingBalanceCents),
+        currentBalanceCents: Value(openingBalanceCents),
+      );
 
-    await database.into(database.accounts).insert(accountEntry);
+      await _database.into(_database.accounts).insert(accountEntry);
 
-    resetForm();
-    Navigator.pop(context);
-    showSnackBar(context, isError: false, text: "Account Created Successfully");
-  } catch (e) {
-    showSnackBar(context, isError: true, text: "Failed to create Account $e");
+      resetForm();
+      Navigator.pop(context);
+      showSnackBar(
+        context,
+        isError: false,
+        text: "Account Created Successfully",
+      );
+    } catch (e) {
+      showSnackBar(context, isError: true, text: "Failed to create Account $e");
+    }
   }
+
+  Future<void> deleteAccount (int accountId, BuildContext context) async {
+    final existingAccount = await (_database.select(_database.accounts)..where((account) => account.id.equals(accountId))).getSingleOrNull();
+    if(existingAccount == null) {
+      showSnackBar(context, isError: true, text: "Account Does Not Exist");
+      return;
+    }
+
+    try {
+      await (_database.delete(_database.accounts)..where((account) => account.id.equals(accountId)));
+      showSnackBar(context, isError: false, text: "Account Deleted Successfully");
+    } catch (e) {
+      showSnackBar(context, isError: true, text: "Failed to delete Account: $e");
+    }
   }
 }

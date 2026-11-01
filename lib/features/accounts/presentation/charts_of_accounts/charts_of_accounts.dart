@@ -57,6 +57,17 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
     }
   }
 
+  Future<void> deleteAccount (int accountId) async {
+    try{
+      _errorMessage = null;
+      await _repository.deleteAccount(accountId);
+    } catch (error) {
+      _errorMessage = 'Could not delete account: $error';
+      notifyListeners();
+      rethrow;
+    }
+  }
+
   @override
   void dispose() {
     _subscription?.cancel();

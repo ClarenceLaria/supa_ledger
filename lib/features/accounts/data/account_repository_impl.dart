@@ -116,4 +116,9 @@ class AccountRepositoryImpl implements AccountRepository {
       ),
     );
   }
+
+  @override
+  Future<void> deleteAccount(int accountId) async {
+    await _localDataSource.deleteAccount(accountId);
+  }
 }
