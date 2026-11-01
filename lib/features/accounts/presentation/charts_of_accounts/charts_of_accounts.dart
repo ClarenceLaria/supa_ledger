@@ -47,6 +47,11 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
   }
 
   Future<void> addAccount (LedgerAccount account) async {
+    if (account.name.trim().isEmpty || account.openingBalanceCents == 0) {
+      _errorMessage = "Account Name and Opening Balance are Required";
+      return;
+    }
+
     try {
       _errorMessage = null;
       await _repository.addAccount(account);

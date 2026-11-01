@@ -41,6 +41,7 @@ dependencies:
   drift_flutter: ^0.3.0
   currency_text_input_formatter: ^2.3.2
   skeletonizer: ^3.0.0
+  toastification: ^3.2.2
   
 dev_dependencies:
   flutter_test:
