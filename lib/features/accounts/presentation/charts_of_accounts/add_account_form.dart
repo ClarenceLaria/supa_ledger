@@ -166,10 +166,13 @@ class AddAccountFormProvider extends ChangeNotifier {
       isActive: Value(isActive),
       syncStatus: Value('local'),
       openingBalanceCents: Value(openingBalanceCents),
+      currentBalanceCents: Value(openingBalanceCents),
     ); 
 
     await database.into(database.accounts).insert(accountEntry);
 
+    resetForm();
+    Navigator.pop(context);
     showSnackBar(context, isError: false, text: "Account Created Successfully");
   } catch (e) {
     showSnackBar(context, isError: true, text: "Failed to create Account $e");

@@ -42,13 +42,13 @@ class AccountBalanceTable extends StatelessWidget {
             bottom: BorderSide(color: borderColor),
           ),
           columnWidths: const {
-            0: FixedColumnWidth(115),
-            1: FixedColumnWidth(375),
+            0: FixedColumnWidth(95),
+            1: FixedColumnWidth(365),
             2: FixedColumnWidth(235),
             3: FixedColumnWidth(190),
             4: FixedColumnWidth(250),
-            5: FixedColumnWidth(240),
-            6: FixedColumnWidth(95),
+            5: FixedColumnWidth(250),
+            6: FixedColumnWidth(115),
           },
           children: [
             // Table header
@@ -114,7 +114,7 @@ class AccountBalanceTable extends StatelessWidget {
                     ),
                   ),
                   CustomTableCell(child:
-                    BalanceField(initialValue: account.currentBalanceCents.toDouble(),)
+                    BalanceField(initialValue: account.openingBalanceCents.toDouble(),)
                   ),
                   CustomTableCell(child:
                     Center(
@@ -125,14 +125,28 @@ class AccountBalanceTable extends StatelessWidget {
                     ),
                   ),
                   CustomTableCell(child:
-                    IconButton(
-                      tooltip: 'Edit account',
-                      onPressed: () {},
-                      icon: const Icon(
-                        Icons.edit_outlined,
-                        size: 19,
-                        color: Color(0xFF344054),
-                      ),
+                    Row(
+                      children: [
+                        IconButton(
+                          tooltip: 'Edit account',
+                          onPressed: () {},
+                          icon: const Icon(
+                            Icons.edit_outlined,
+                            size: 19,
+                            color: Color(0xFF344054),
+                          ),
+                        ),
+                        const SizedBox(width: 10,),
+                        IconButton(
+                          tooltip: 'Delete account',
+                          onPressed: () {},
+                          icon: const Icon(
+                            Icons.delete_outline,
+                            size: 19,
+                            color: Colors.red,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
