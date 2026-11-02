@@ -5,9 +5,7 @@ import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/ad
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/charts_of_accounts.dart';
 import 'package:supa_ledger/widgets/buttons.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/popup/custom_checkbox.dart';
-import 'package:supa_ledger/widgets/show_snackbar.dart';
 import 'package:supa_ledger/widgets/toast.dart';
-import 'package:toastification/toastification.dart';
 
 class PopupFooter extends StatelessWidget {
   const PopupFooter({super.key});

@@ -40,6 +40,12 @@ class AccountRepositoryImpl implements AccountRepository {
       final subtypeIdsByType = <int, List<int>>{};
       final accountssBySubtype = <int, List<LedgerAccount>>{};
 
+      final openingBalanceByType = <int, int>{};
+      final currentBalanceByType = <int, int>{};
+
+      final openingBalanceBySubtype = <int, int>{};
+      final currentBalanceBySubtype = <int, int>{};
+
       for (final row in rows) {
         final type = row.accountType;
         typeRows.putIfAbsent(type.id, () => type);
@@ -60,6 +66,30 @@ class AccountRepositoryImpl implements AccountRepository {
           accountssBySubtype
               .putIfAbsent(subtype.id, () => <LedgerAccount>[])
               .add(_mapAccount(account));
+
+          openingBalanceBySubtype.update(
+            subtype.id,
+            (total) => total + account.openingBalanceCents,
+            ifAbsent: () => account.openingBalanceCents,
+          );
+
+          currentBalanceBySubtype.update(
+            subtype.id,
+            (total) => total + account.currentBalanceCents,
+            ifAbsent: () => account.currentBalanceCents,
+          );
+
+          openingBalanceByType.update(
+            type.id,
+            (total) => total + account.openingBalanceCents,
+            ifAbsent: () => account.openingBalanceCents,
+          );
+
+          currentBalanceByType.update(
+            type.id,
+            (total) => account.currentBalanceCents,
+            ifAbsent: () => account.currentBalanceCents,
+          );
         }
       }
 
@@ -81,6 +111,8 @@ class AccountRepositoryImpl implements AccountRepository {
             accounts: List.unmodifiable(
               accountssBySubtype[subtype.id] ?? const <LedgerAccount>[],
             ),
+            currentBalanceCents: currentBalanceBySubtype[subtype.id] ?? 0,
+            openingBalanceCents: openingBalanceBySubtype[subtype.id] ?? 0,
           );
         }).toList();
 
@@ -93,12 +125,12 @@ class AccountRepositoryImpl implements AccountRepository {
           description: type.description,
           isActive: type.isActive,
           accountSubtypes: List.unmodifiable(subtypes),
+          currentBalanceCents: currentBalanceByType[type.id] ?? 0,
+          openingBalanceCents: openingBalanceByType[type.id] ?? 0,
         );
       }).toList();
 
-      return FullHierarchy(
-        accountTypes: List.unmodifiable(accountTypes),
-      );
+      return FullHierarchy(accountTypes: List.unmodifiable(accountTypes));
     });
   }
 

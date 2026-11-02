@@ -10,6 +10,8 @@ class AccountTypeModel {
     required this.isActive,
     required this.accountSubtypes,
     this.description,
+    required this.currentBalanceCents,
+    required this.openingBalanceCents,
   });
 
   final int id;
@@ -20,6 +22,8 @@ class AccountTypeModel {
   final String? description;
   final bool isActive;
   final List<AccountSubtypeModel> accountSubtypes;
+  final int openingBalanceCents;
+  final int currentBalanceCents;
 }
 
 class AccountSubtypeModel {
@@ -33,6 +37,8 @@ class AccountSubtypeModel {
     required this.accounts,
     this.description,
     this.normalBalance,
+    required this.currentBalanceCents,
+    required this.openingBalanceCents,
   });
 
   final int id;
@@ -44,4 +50,6 @@ class AccountSubtypeModel {
   final String? description;
   final bool isActive;
   final List<LedgerAccount> accounts;
+  final int openingBalanceCents;
+  final int currentBalanceCents;
 }
