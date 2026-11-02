@@ -26,7 +26,7 @@ class AccountCard extends StatelessWidget {
           children: [
             AccountCardHeader(accountType: accountType,accountNumber: accountNumber,),
             for (final accountSubtype in accountType.accountSubtypes) ...[
-            AccountaccountSubtypeHeader(accountSubtypeTitle: accountSubtype.name, codeEnd: accountSubtype.codeEnd.toString(), codeStart: accountSubtype.codeStart.toString(),normal: accountSubtype.normalBalance!, subTotal: 0,),
+            AccountaccountSubtypeHeader(accountSubtypeTitle: accountSubtype.name, codeEnd: accountSubtype.codeEnd.toString(), codeStart: accountSubtype.codeStart.toString(),normal: accountSubtype.normalBalance!, subTotal: accountSubtype.openingBalanceCents.toDouble(),),
             AccountBalanceTable(accountsData: accountSubtype.accounts,subType: accountSubtype.name,normal: accountType.normalBalance, sixthTitle: 'DARAJA / BANK RAIL')
             ],
           ],

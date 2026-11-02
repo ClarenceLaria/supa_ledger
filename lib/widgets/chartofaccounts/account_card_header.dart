@@ -59,7 +59,7 @@ class AccountCardHeader extends StatelessWidget {
               ),
             ],
           ),
-          CategoryTotalWidget(categoryTotal: 0,normal: normal,),
+          CategoryTotalWidget(categoryTotal: accountType.openingBalanceCents.toDouble(), normal: normal,),
         ],
       ),
     );
