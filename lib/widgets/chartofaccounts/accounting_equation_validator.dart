@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/custom_badge.dart';
 
 class AccountingEquationValidator extends StatelessWidget {
-  const AccountingEquationValidator({super.key});
+  const AccountingEquationValidator({super.key,});
 
   final isSatisfied = true;
 
@@ -27,10 +28,10 @@ class AccountingEquationValidator extends StatelessWidget {
                 height: 40,
                 child: CustomBadge(
                   color: color,
-                  childWidget: const Icon(
+                  childWidget: isSatisfied ? const Icon(
                     Icons.balance_outlined,
                     color: Colors.white,
-                  ),
+                  ) : FaIcon(FontAwesomeIcons.scaleUnbalanced, color: Colors.white,),
                 ),
               ),
               Column(
@@ -40,7 +41,7 @@ class AccountingEquationValidator extends StatelessWidget {
                   SizedBox(
                     width: MediaQuery.sizeOf(context).width * 0.14,
                     child: Text(
-                      "Accounting Equation Satisfied",
+                      isSatisfied ? "Accounting Equation Satisfied" : "Accounting Equation Not Satisfied",
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
