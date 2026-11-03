@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:supa_ledger/core/database/app_database.dart';
+import 'package:supa_ledger/features/accounts/domain/account_type_model.dart';
 import 'package:supa_ledger/features/accounts/domain/charts_of_accounts_model.dart';
 
 class AccountHierarchyRow {
@@ -210,6 +211,35 @@ class AccountLocalDataSource {
     );
   });
 }
+
+  Stream<List<AccountHierarchyRow>> getAccountTypeByName(String searchName){
+    final query = _database.select(_database.accountTypes).join([
+      leftOuterJoin(
+        _database.accountSubtypes,
+        _database.accountSubtypes.accountTypeId.equalsExp(
+          _database.accountTypes.id,
+        ),
+      ),
+      leftOuterJoin(
+        _database.accounts,
+        _database.accounts.accountSubTypeId.equalsExp(
+          _database.accountSubtypes.id,
+        ),
+      ),
+    ]);
+    query.where(_database.accountTypes.name.equals(searchName));
+
+
+    return query.watch().map(
+      (rows) => rows.map((row) {
+        return AccountHierarchyRow(
+          accountType: row.readTable(_database.accountTypes),
+          accountSubtype: row.readTableOrNull(_database.accountSubtypes),
+          account: row.readTableOrNull(_database.accounts),
+        );
+      }).toList(),
+    );
+  }
 
   Future<void> insertAccount(AccountsCompanion account) {
     return _database.into(_database.accounts).insert(account);
