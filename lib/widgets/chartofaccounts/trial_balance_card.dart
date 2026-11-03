@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class TrialBalanceCard extends StatelessWidget {
   final String title;
   final int? totalAccounts;
-  final String amount;
+  final double amount;
   final String? dollarAmount;
   final String? dollarRate;
   final int? totalAllocations;
@@ -46,7 +46,7 @@ class TrialBalanceCard extends StatelessWidget {
               Text(title, style: theme.textTheme.labelLarge),
 
               Text(
-                amount,
+                'KES ${(amount).toStringAsFixed(2)}',
                 style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
               ),
               if (dollarAmount != null && dollarRate != null) ...[

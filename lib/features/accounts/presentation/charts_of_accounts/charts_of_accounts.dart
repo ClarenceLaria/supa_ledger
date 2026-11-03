@@ -53,6 +53,7 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
         notifyListeners();
       },
     );
+    startTrialBalance();
   }
 
   void startTrialBalance() {
@@ -107,6 +108,7 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
   @override
   void dispose() {
     _subscription?.cancel();
+    _trialBalanceSubscription?.cancel();
     super.dispose();
   }
 }

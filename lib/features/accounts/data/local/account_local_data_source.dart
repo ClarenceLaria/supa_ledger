@@ -58,49 +58,158 @@ class AccountLocalDataSource {
   }
 
   Stream<TrialBalance> watchTrialBalance() {
-    final accounts = _database.accounts;
-    final subtypes = _database.accountSubtypes;
-    final types = _database.accountTypes;
+  final query = _database.customSelect(
+    '''
+    SELECT
+      COALESCE(SUM(
+        CASE
+          WHEN COALESCE(
+            account_subtypes.normal_balance,
+            account_types.normal_balance
+          ) = 'Debit'
+          AND accounts.opening_balance_cents >= 0
+            THEN accounts.opening_balance_cents
 
-    final openingDebit = accounts.openingBalanceCents.sum();
-    final openingCredit = accounts.openingBalanceCents.sum();
+          WHEN COALESCE(
+            account_subtypes.normal_balance,
+            account_types.normal_balance
+          ) = 'Credit'
+          AND accounts.opening_balance_cents < 0
+            THEN -accounts.opening_balance_cents
 
-    final closingDebit = accounts.currentBalanceCents.sum();
-    final closingCredit = accounts.currentBalanceCents.sum();
+          ELSE 0
+        END
+      ), 0) AS opening_debit,
 
-    final debitAccountCount = accounts.id.count();
-    final creditAccountCount = accounts.id.count();
+      COALESCE(SUM(
+        CASE
+          WHEN COALESCE(
+            account_subtypes.normal_balance,
+            account_types.normal_balance
+          ) = 'Credit'
+          AND accounts.opening_balance_cents >= 0
+            THEN accounts.opening_balance_cents
 
-    final query =
-        _database.selectOnly(accounts).join([
-          innerJoin(
-            subtypes,
-            accounts.accountSubTypeId.equalsExp(_database.accountSubtypes.id),
-          ),
-          innerJoin(types, subtypes.accountTypeId.equalsExp(types.id)),
-        ])..addColumns([
-          openingCredit,
-          openingDebit,
-          closingCredit,
-          closingDebit,
-          debitAccountCount,
-          creditAccountCount,
-          accounts.id.count(),
-        ]);
+          WHEN COALESCE(
+            account_subtypes.normal_balance,
+            account_types.normal_balance
+          ) = 'Debit'
+          AND accounts.opening_balance_cents < 0
+            THEN -accounts.opening_balance_cents
 
-    return query.watch().map((rows) {
-      final row = rows.single;
-      return TrialBalance(
-        openingDebitBalance: row.read(openingDebit)!,
-        openingCreditBalance: row.read(openingCredit)!,
-        closingCreditBalance: row.read(closingCredit),
-        closingDebitBalance: row.read(closingDebit),
-        creditAccountCount: row.read(creditAccountCount)!,
-        debitAccountCount: row.read(debitAccountCount)!,
-        accountCount: row.read(accounts.id.count())!,
-      );
-    });
-  }
+          ELSE 0
+        END
+      ), 0) AS opening_credit,
+
+      COALESCE(SUM(
+        CASE
+          WHEN COALESCE(
+            account_subtypes.normal_balance,
+            account_types.normal_balance
+          ) = 'Debit'
+          AND accounts.current_balance_cents >= 0
+            THEN accounts.current_balance_cents
+
+          WHEN COALESCE(
+            account_subtypes.normal_balance,
+            account_types.normal_balance
+          ) = 'Credit'
+          AND accounts.current_balance_cents < 0
+            THEN -accounts.current_balance_cents
+
+          ELSE 0
+        END
+      ), 0) AS closing_debit,
+
+      COALESCE(SUM(
+        CASE
+          WHEN COALESCE(
+            account_subtypes.normal_balance,
+            account_types.normal_balance
+          ) = 'Credit'
+          AND accounts.current_balance_cents >= 0
+            THEN accounts.current_balance_cents
+
+          WHEN COALESCE(
+            account_subtypes.normal_balance,
+            account_types.normal_balance
+          ) = 'Debit'
+          AND accounts.current_balance_cents < 0
+            THEN -accounts.current_balance_cents
+
+          ELSE 0
+        END
+      ), 0) AS closing_credit,
+
+      COUNT(
+        CASE
+          WHEN (
+            COALESCE(
+              account_subtypes.normal_balance,
+              account_types.normal_balance
+            ) = 'Debit'
+            AND accounts.current_balance_cents > 0
+          )
+          OR (
+            COALESCE(
+              account_subtypes.normal_balance,
+              account_types.normal_balance
+            ) = 'Credit'
+            AND accounts.current_balance_cents < 0
+          )
+          THEN accounts.id
+        END
+      ) AS debit_accounts,
+
+      COUNT(
+        CASE
+          WHEN (
+            COALESCE(
+              account_subtypes.normal_balance,
+              account_types.normal_balance
+            ) = 'Credit'
+            AND accounts.current_balance_cents > 0
+          )
+          OR (
+            COALESCE(
+              account_subtypes.normal_balance,
+              account_types.normal_balance
+            ) = 'Debit'
+            AND accounts.current_balance_cents < 0
+          )
+          THEN accounts.id
+        END
+      ) AS credit_accounts,
+
+      COUNT(accounts.id) AS account_count
+
+    FROM accounts
+    INNER JOIN account_subtypes
+      ON accounts.account_sub_type_id = account_subtypes.id
+    INNER JOIN account_types
+      ON account_subtypes.account_type_id = account_types.id
+    ''',
+    readsFrom: {
+      _database.accounts,
+      _database.accountSubtypes,
+      _database.accountTypes,
+    },
+  );
+
+  return query.watch().map((rows) {
+    final row = rows.single;
+
+    return TrialBalance(
+      openingDebitBalance: row.read<int>('opening_debit'),
+      openingCreditBalance: row.read<int>('opening_credit'),
+      closingDebitBalance: row.read<int>('closing_debit'),
+      closingCreditBalance: row.read<int>('closing_credit'),
+      debitAccountCount: row.read<int>('debit_accounts'),
+      creditAccountCount: row.read<int>('credit_accounts'),
+      accountCount: row.read<int>('account_count'),
+    );
+  });
+}
 
   Future<void> insertAccount(AccountsCompanion account) {
     return _database.into(_database.accounts).insert(account);

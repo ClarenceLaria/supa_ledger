@@ -14,7 +14,7 @@ class DoubleEntryValidation extends StatelessWidget {
 
         final debitCard = TrialBalanceCard(
           title: 'TOTAL DEBIT (DR)',
-          amount: 'KES 16,820.00',
+          amount: 16820,
           totalAllocations: 2,
           color: Colors.white,
           height: 90,
@@ -23,7 +23,7 @@ class DoubleEntryValidation extends StatelessWidget {
 
         final creditCard = TrialBalanceCard(
           title: 'TOTAL CREDIT (CR)',
-          amount: 'KES 16,820.00',
+          amount: 16820,
           totalAllocations: 1,
           color: Colors.white,
           height: 90,
