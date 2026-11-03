@@ -15,43 +15,69 @@ class OpeningTrialBalance extends StatelessWidget {
     return Consumer<ChartsOfAccountsViewModel>(
       builder: (context, provider, child) {
         final summary = provider.trialBalance;
-        if (provider.isTrialBalanceLoading) {
-          return const CircularProgressIndicator();
+        final isLoading = provider.isTrialBalanceLoading;
+
+        if (provider.trialBalanceError != null) {
+          return ErrorMessage(
+            message: provider.trialBalanceError!,
+            onRetry: provider.startTrialBalance,
+          );
         }
 
-        if(provider.trialBalanceError != null){
-          return ErrorMessage(message: provider.trialBalanceError!, onRetry: provider.startTrialBalance,);
+        if (summary == null && !isLoading) {
+          return ErrorMessage(
+            message: 'No trial balance data available',
+            onRetry: provider.startTrialBalance,
+          );
         }
-        if(summary == null) {
-          return ErrorMessage(message: 'No trial balance data available', onRetry: provider.startTrialBalance,);
-        }
+
         return Skeletonizer(
+          enabled: isLoading,
           effect: ShimmerEffect(
             baseColor: Colors.grey.shade300,
             highlightColor: Colors.grey.shade100,
-            duration: const Duration(seconds: 1)
+            duration: const Duration(seconds: 1),
           ),
-          enabled: provider.isTrialBalanceLoading,
           child: Container(
             decoration: BoxDecoration(
               border: Border.all(color: Colors.grey),
               color: Colors.white,
             ),
-            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 20),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 20,
+            ),
             height: MediaQuery.sizeOf(context).height * 0.25,
             child: Row(
-              // mainAxisAlignment: MainAxisAlignment.spaceBetween,
               spacing: 10,
               children: [
-                TrialBalanceCard(title: "TOTAL DEBIT (DR)", amount: summary.openingDebitBalance.toDouble(), totalAccounts: summary.debitAccountCount, dollarAmount: summary.openingDebitBalance.toStringAsFixed(2), dollarRate: "129",),
-                TrialBalanceCard(title: "TOTAL CREDIT (DR)", amount: summary.openingCreditBalance.toDouble(), totalAccounts: summary.creditAccountCount, dollarAmount: summary.openingCreditBalance.toStringAsFixed(2), dollarRate: "129",),
-                TrialBalanceVarianceCard(title: "TOTAL DEBIT (DR)", debitAmount: summary.openingDebitBalance, creditAmount: summary.openingCreditBalance),
+                TrialBalanceCard(
+                  title: 'TOTAL DEBIT (DR)',
+                  amount: summary?.openingDebitBalance.toDouble() ?? 0,
+                  totalAccounts: summary?.debitAccountCount ?? 0,
+                  dollarAmount:
+                      summary?.openingDebitBalance.toStringAsFixed(2) ?? '0.00',
+                  dollarRate: '129',
+                ),
+                TrialBalanceCard(
+                  title: 'TOTAL CREDIT (CR)',
+                  amount: summary?.openingCreditBalance.toDouble() ?? 0,
+                  totalAccounts: summary?.creditAccountCount ?? 0,
+                  dollarAmount:
+                      summary?.openingCreditBalance.toStringAsFixed(2) ?? '0.00',
+                  dollarRate: '129',
+                ),
+                TrialBalanceVarianceCard(
+                  title: 'TOTAL VARIANCE',
+                  debitAmount: summary?.openingDebitBalance ?? 0,
+                  creditAmount: summary?.openingCreditBalance ?? 0,
+                ),
                 AccountingEquationValidator(),
               ],
             ),
           ),
         );
-      }
+      },
     );
   }
 }
