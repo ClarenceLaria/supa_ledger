@@ -7,6 +7,8 @@ abstract interface class AccountRepository {
 
   Stream<FullHierarchy> watchChartHierarchy();
 
+  Stream<TrialBalance> watchTrialBalance();
+
   Future<void> addAccount(LedgerAccount account);
 
   Future<void> deleteAccount(int accountId);

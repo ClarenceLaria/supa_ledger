@@ -87,7 +87,7 @@ class AccountRepositoryImpl implements AccountRepository {
 
           currentBalanceByType.update(
             type.id,
-            (total) => account.currentBalanceCents,
+            (total) => total + account.currentBalanceCents,
             ifAbsent: () => account.currentBalanceCents,
           );
         }
@@ -132,6 +132,11 @@ class AccountRepositoryImpl implements AccountRepository {
 
       return FullHierarchy(accountTypes: List.unmodifiable(accountTypes));
     });
+  }
+
+  @override
+  Stream<TrialBalance> watchTrialBalance(){
+    return _localDataSource.watchTrialBalance();
   }
 
   @override

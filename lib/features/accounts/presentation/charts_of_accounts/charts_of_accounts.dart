@@ -12,6 +12,15 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
   final AccountRepository _repository;
 
   StreamSubscription<FullHierarchy>? _subscription;
+  
+  StreamSubscription<TrialBalance>? _trialBalanceSubscription;
+  TrialBalance? _trialBalance;
+  bool _isTrialBalanceLoading = true;
+  String? _trialBalanceError;
+
+  TrialBalance? get trialBalance => _trialBalance;
+  bool get isTrialBalanceLoading => _isTrialBalanceLoading;
+  String? get trialBalanceError => _trialBalanceError;
 
   FullHierarchy? _chartData;
   bool _isLoading = true;
@@ -43,6 +52,28 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
         _errorMessage = 'Could not load charts of accounts: $error';
         notifyListeners();
       },
+    );
+  }
+
+  void startTrialBalance() {
+    if (_trialBalanceSubscription != null) return;
+
+    _isTrialBalanceLoading = true;
+    _trialBalanceError = null;
+    notifyListeners();
+
+    _trialBalanceSubscription = _repository.watchTrialBalance().listen(
+      (summary) {
+        _trialBalance = summary;
+        _isTrialBalanceLoading = false;
+        _trialBalanceError = null;
+        notifyListeners();
+      },
+      onError: (Object error) {
+        _isTrialBalanceLoading = false;
+        _trialBalanceError = 'Could not load trial balance: $error';
+        notifyListeners();
+      }
     );
   }
 
