@@ -41,6 +41,7 @@ class PopupFooter extends StatelessWidget {
                   chartProvider.addAccount(account);
                   if (chartProvider.errorMessage == null) {
                     Navigator.pop(context);
+                    addAccountProvider.resetForm();
                     toast(context, isError: false, text: "Account created successfully");
                   } else {
                     toast(context, isError: true, text: chartProvider.errorMessage!);

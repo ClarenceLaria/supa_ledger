@@ -232,7 +232,7 @@ class AccountLocalDataSource {
         accountTypeTable.name.isIn([
           'Assets',
           'Liabilities',
-          'Equity',
+          'Owners Equity',
         ]),
       )
       ..orderBy([

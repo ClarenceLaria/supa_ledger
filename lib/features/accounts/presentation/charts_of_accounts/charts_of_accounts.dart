@@ -44,7 +44,7 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
   String? get accountingEquationError => _accountingEquationError;
   AccountTypeModel? get assetsAccountType => _findAccountingtype('Assets');
   AccountTypeModel? get liabilitiesAccountType => _findAccountingtype('Liabilities');
-  AccountTypeModel? get equityAccountType => _findAccountingtype('Equity');
+  AccountTypeModel? get equityAccountType => _findAccountingtype('Owners Equity');
 
   int get totalAssetsCents => assetsAccountType?.currentBalanceCents ?? 0;
   int get totalLiabilitiesCents => liabilitiesAccountType?.currentBalanceCents ?? 0;
