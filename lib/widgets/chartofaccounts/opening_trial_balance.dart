@@ -16,6 +16,7 @@ class OpeningTrialBalance extends StatelessWidget {
       builder: (context, provider, child) {
         final summary = provider.trialBalance;
         final isLoading = provider.isTrialBalanceLoading;
+        final iseqtnLoading = provider.isTrialBalanceLoading;
 
         if (provider.trialBalanceError != null) {
           return ErrorMessage(
@@ -24,7 +25,7 @@ class OpeningTrialBalance extends StatelessWidget {
           );
         }
 
-        if (summary == null && !isLoading) {
+        if (summary == null && !isLoading && !iseqtnLoading) {
           return ErrorMessage(
             message: 'No trial balance data available',
             onRetry: provider.startTrialBalance,

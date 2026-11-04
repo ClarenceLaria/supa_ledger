@@ -108,7 +108,7 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
   }
 
   void startAccountingEquation() {
-    _accountingEquationSubscription?.cancel();
+    if (_accountingEquationSubscription != null) return;
 
     _isAccountingEquationLoading = true;
     _accountingEquationError = null;
@@ -163,6 +163,7 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
   void dispose() {
     _subscription?.cancel();
     _trialBalanceSubscription?.cancel();
+    _accountingEquationSubscription?.cancel();
     super.dispose();
   }
 }

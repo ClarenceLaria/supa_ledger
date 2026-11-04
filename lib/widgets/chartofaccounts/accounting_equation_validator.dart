@@ -20,7 +20,7 @@ class AccountingEquationValidator extends StatelessWidget {
 
         if(provider.accountingEquationError != null){
           print('Error: ${provider.accountingEquationError!}');
-          return ErrorMessage(message: "Error", onRetry: provider.startAccountingEquation);
+          return ErrorMessage(message: "Error has occured", onRetry: provider.startAccountingEquation);
         }
         
         if(provider.accountingEquation.isEmpty && !isLoading){
