@@ -33,6 +33,35 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
+
+  StreamSubscription<List<AccountTypeModel>>? _accountingEquationSubscription;
+  List<AccountTypeModel> _accountingEquation = [];
+  bool _isAccountingEquationLoading = false;
+  String? _accountingEquationError;
+
+  List<AccountTypeModel> get accountingEquation => List.unmodifiable(_accountingEquation);
+  bool get isAccountingEquationLoading => _isAccountingEquationLoading;
+  String? get accountingEquationError => _accountingEquationError;
+  AccountTypeModel? get assetsAccountType => _findAccountingtype('Assets');
+  AccountTypeModel? get liabilitiesAccountType => _findAccountingtype('Liabilities');
+  AccountTypeModel? get equityAccountType => _findAccountingtype('Equity');
+
+  int get totalAssetsCents => assetsAccountType?.currentBalanceCents ?? 0;
+  int get totalLiabilitiesCents => liabilitiesAccountType?.currentBalanceCents ?? 0;
+  int get totalEquityCents => equityAccountType?.currentBalanceCents ?? 0;
+
+  int get liabilitiesAndEquityCents => totalLiabilitiesCents + totalEquityCents;
+  int get accountingEqtnDifference => totalAssetsCents - liabilitiesAndEquityCents;
+  
+  AccountTypeModel? _findAccountingtype(String name) {
+    for(final accountType in accountingEquation) {
+      if(accountType.name.toLowerCase() == name.toLowerCase()) {
+        return accountType;
+      }
+    }
+    return null;
+  }
+
   void start (){
     if (_subscription != null) return;
 
@@ -104,6 +133,8 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
       rethrow;
     }
   }
+
+
 
   @override
   void dispose() {
