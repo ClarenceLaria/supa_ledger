@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:supa_ledger/core/database/app_database.dart';
 import 'package:supa_ledger/features/accounts/domain/account_type_model.dart';
 import 'package:supa_ledger/features/accounts/domain/charts_of_accounts_model.dart';
+import 'package:supa_ledger/features/accounts/domain/ledger_account.dart';
 
 class AccountHierarchyRow {
   const AccountHierarchyRow({
@@ -212,34 +213,167 @@ class AccountLocalDataSource {
   });
 }
 
-  Stream<List<AccountHierarchyRow>> getAccountTypeByName(String searchName){
-    final query = _database.select(_database.accountTypes).join([
+  Stream<List<AccountTypeModel>> watchAccountingEquation() {
+    final accountTypeTable = _database.accountTypes;
+    final subtypeTable = _database.accountSubtypes;
+    final accountTable = _database.accounts;
+
+    final query = _database.select(accountTypeTable).join([
       leftOuterJoin(
-        _database.accountSubtypes,
-        _database.accountSubtypes.accountTypeId.equalsExp(
-          _database.accountTypes.id,
-        ),
+        subtypeTable,
+        subtypeTable.accountTypeId.equalsExp(accountTypeTable.id),
       ),
       leftOuterJoin(
-        _database.accounts,
-        _database.accounts.accountSubTypeId.equalsExp(
-          _database.accountSubtypes.id,
-        ),
+        accountTable,
+        accountTable.accountSubTypeId.equalsExp(subtypeTable.id),
       ),
-    ]);
-    query.where(_database.accountTypes.name.equals(searchName));
+    ])
+      ..where(
+        accountTypeTable.name.isIn([
+          'Assets',
+          'Liabilities',
+          'Equity',
+        ]),
+      )
+      ..orderBy([
+        OrderingTerm.asc(accountTypeTable.codeStart),
+        OrderingTerm.asc(subtypeTable.codeStart),
+        OrderingTerm.asc(accountTable.accountCode),
+      ]);
 
-
-    return query.watch().map(
-      (rows) => rows.map((row) {
-        return AccountHierarchyRow(
-          accountType: row.readTable(_database.accountTypes),
-          accountSubtype: row.readTableOrNull(_database.accountSubtypes),
-          account: row.readTableOrNull(_database.accounts),
-        );
-      }).toList(),
-    );
+    return query.watch().map(_mapAccountTypeRows);
   }
+
+  List<AccountTypeModel> _mapAccountTypeRows(List<TypedResult> rows) {
+    final accountTypeTable = _database.accountTypes;
+    final subtypeTable = _database.accountSubtypes;
+    final accountTable = _database.accounts;
+
+    final typeRows = <int, AccountType>{};
+    final subtypeRows = <int, AccountSubtype>{};
+
+    final subtypeIdsByType = <int, List<int>>{};
+    final accountsBySubtype = <int, List<LedgerAccount>>{};
+
+    final openingBalanceByType = <int, int>{};
+    final currentBalanceByType = <int, int>{};
+
+    final openingBalanceBySubtype = <int, int>{};
+    final currentBalanceBySubtype = <int, int>{};
+
+    final processedAccountIds = <int>{};
+
+    for (final row in rows) {
+      final accountType = row.readTable(accountTypeTable);
+
+      typeRows.putIfAbsent(accountType.id, () => accountType);
+
+      final subtype = row.readTableOrNull(subtypeTable);
+      if (subtype == null) continue;
+
+      subtypeRows.putIfAbsent(subtype.id, () => subtype);
+
+      final subtypeIds = subtypeIdsByType.putIfAbsent(
+        accountType.id,
+        () => <int>[],
+      );
+
+      if (!subtypeIds.contains(subtype.id)) {
+        subtypeIds.add(subtype.id);
+      }
+
+      final account = row.readTableOrNull(accountTable);
+
+      if (account == null || !processedAccountIds.add(account.id)) {
+        continue;
+      }
+
+      final opening = account.openingBalanceCents;
+      final current = account.currentBalanceCents;
+
+      openingBalanceBySubtype.update(
+        subtype.id,
+        (total) => total + opening,
+        ifAbsent: () => opening,
+      );
+
+      currentBalanceBySubtype.update(
+        subtype.id,
+        (total) => total + current,
+        ifAbsent: () => current,
+      );
+
+      openingBalanceByType.update(
+        accountType.id,
+        (total) => total + opening,
+        ifAbsent: () => opening,
+      );
+
+      currentBalanceByType.update(
+        accountType.id,
+        (total) => total + current,
+        ifAbsent: () => current,
+      );
+
+      accountsBySubtype
+          .putIfAbsent(subtype.id, () => <LedgerAccount>[])
+          .add(
+        LedgerAccount(
+          id: account.id,
+          accountCode: account.accountCode,
+          name: account.name,
+          accountSubTypeId: account.accountSubTypeId,
+          openingBalanceCents: account.openingBalanceCents,
+          currentBalanceCents: account.currentBalanceCents,
+          isActive: account.isActive,
+          syncStatus: account.syncStatus,
+        ),
+      );
+    }
+
+    final result = typeRows.values.map((type) {
+      final subtypeIds =
+          subtypeIdsByType[type.id] ?? const <int>[];
+
+      final subtypes = subtypeIds.map((subtypeId) {
+        final subtype = subtypeRows[subtypeId]!;
+
+        return AccountSubtypeModel(
+          id: subtype.id,
+          accountTypeId: subtype.accountTypeId,
+          name: subtype.name,
+          codeStart: subtype.codeStart,
+          codeEnd: subtype.codeEnd,
+          normalBalance: subtype.normalBalance,
+          description: subtype.description,
+          isActive: subtype.isActive,
+          accounts: List.unmodifiable(
+            accountsBySubtype[subtype.id] ?? const <LedgerAccount>[],
+          ),
+          openingBalanceCents:
+              openingBalanceBySubtype[subtype.id] ?? 0,
+          currentBalanceCents:
+              currentBalanceBySubtype[subtype.id] ?? 0,
+        );
+      }).toList();
+
+      return AccountTypeModel(
+        id: type.id,
+        name: type.name,
+        description: type.description,
+        codeStart: type.codeStart,
+        codeEnd: type.codeEnd,
+        isActive: type.isActive,
+        normalBalance: type.normalBalance,
+        accountSubtypes: List.unmodifiable(subtypes),
+        openingBalanceCents: openingBalanceByType[type.id] ?? 0,
+        currentBalanceCents: currentBalanceByType[type.id] ?? 0,
+      );
+    }).toList();
+
+    return List.unmodifiable(result);
+  }
+
 
   Future<void> insertAccount(AccountsCompanion account) {
     return _database.into(_database.accounts).insert(account);

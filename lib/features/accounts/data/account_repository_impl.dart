@@ -140,6 +140,11 @@ class AccountRepositoryImpl implements AccountRepository {
   }
 
   @override
+  Stream<List<AccountTypeModel>> watchAccountingEquation(){
+    return _localDataSource.watchAccountingEquation();
+  } 
+
+  @override
   Future<void> addAccount(LedgerAccount account) async {
     await _localDataSource.insertAccount(
       AccountsCompanion.insert(
