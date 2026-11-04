@@ -83,6 +83,7 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
       },
     );
     startTrialBalance();
+    startAccountingEquation();
   }
 
   void startTrialBalance() {
