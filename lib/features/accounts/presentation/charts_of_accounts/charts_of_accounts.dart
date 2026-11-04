@@ -107,6 +107,29 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
     );
   }
 
+  void startAccountingEquation() {
+    _accountingEquationSubscription?.cancel();
+
+    _isAccountingEquationLoading = true;
+    _accountingEquationError = null;
+    notifyListeners();
+
+    _accountingEquationSubscription =
+        _repository.watchAccountingEquation().listen(
+      (accountTypes) {
+        _accountingEquation = accountTypes;
+        _isAccountingEquationLoading = false;
+        _accountingEquationError = null;
+        notifyListeners();
+      },
+      onError: (Object error) {
+        _isAccountingEquationLoading = false;
+        _accountingEquationError = 'Could not load accounting equation: $error';
+        notifyListeners();
+      },
+    );
+  }
+
   Future<void> addAccount (LedgerAccount account) async {
     if (account.name.trim().isEmpty || account.openingBalanceCents == 0) {
       _errorMessage = "Account Name and Opening Balance are Required";
