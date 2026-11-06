@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/charts_of_accounts.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/custom_badge.dart';
@@ -27,6 +28,11 @@ class AccountingEquationValidator extends StatelessWidget {
           return ErrorMessage(message: 'Could not fetch Accounting Equation', onRetry: provider.startAccountingEquation);
         }
         print('accounting eqtn: ${provider.accountingEquation}, ${provider.liabilitiesAndEquityCents} - ${provider.totalAssetsCents}');
+        final formatter = NumberFormat.compact();
+
+        final assets = formatter.format(provider.totalAssetsCents);
+        final liabilities = formatter.format(provider.totalLiabilitiesCents);
+        final equity = formatter.format(provider.totalEquityCents);
         return SizedBox(
           width: MediaQuery.sizeOf(context).width * 0.2,
           child: Card(
@@ -68,7 +74,7 @@ class AccountingEquationValidator extends StatelessWidget {
                       SizedBox(
                         width: MediaQuery.sizeOf(context).width * 0.14,
                         child: Text(
-                          "Assets = Liabilities + Equity (KES 3.25M = 980K + 2.27M). Ledger is eligible for lock.",
+                          "Assets = Liabilities + Equity (KES $assets = $liabilities + $equity). Ledger is eligible for lock.",
                           softWrap: true,
                           style: TextStyle(fontSize: 12),
                         ),
