@@ -1,10 +1,14 @@
 
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
 Future<PdfDocument> unlockPDF(String password, String path) async {
-  PdfDocument document = PdfDocument(
-    inputBytes: await _readDocumentData(path),
+  final List<int> pdfBytes = await File(path).readAsBytes();
+
+  final PdfDocument document = PdfDocument(
+    inputBytes: pdfBytes,
     password: password,
   );
 
@@ -13,9 +17,9 @@ Future<PdfDocument> unlockPDF(String password, String path) async {
   security.userPassword = ''; 
   security.permissions.clear();
 
-  List<int> bytes = document.save() as List<int>;
+  List<int> unlockedBytes = await document.save();
   document.dispose();
-  return PdfDocument(inputBytes: bytes);
+  return PdfDocument(inputBytes: unlockedBytes);
 }
 
 Future<List<int>> _readDocumentData(String path) async {

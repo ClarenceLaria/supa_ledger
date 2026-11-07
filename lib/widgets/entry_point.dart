@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/features/mpesa_statement/data/parsers/extract_text.dart';
 import 'package:supa_ledger/screens/charts_of_accounts.dart';
 import 'package:supa_ledger/widgets/drawer/custom_drawer.dart';
 import 'package:supa_ledger/widgets/screen_section_layout.dart';
@@ -12,7 +13,7 @@ class EntryPoint extends StatefulWidget {
 
 class _EntryPointState extends State<EntryPoint> {
   final screens = [
-    Center(child: Text("Screen 1"),),
+    Center(child: PdfProcessorScreen(),),
     ChartsOfAccounts(),
     Center(child: Text("Screen 3"),),
     Center(child: Text("Screen 4"),),
