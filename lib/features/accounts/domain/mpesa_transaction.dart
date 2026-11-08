@@ -5,35 +5,35 @@ class MpesaTransaction {
   final String transactionStatus;
 
   /// All monetary values are stored in cents.
-  final int paidInCents;
-  final int withdrawnCents;
-  final int balanceCents;
+  final double paidInAmount;
+  final double withdrawnAmount;
+  final double balanceAmount;
 
   const MpesaTransaction({
     required this.receiptNumber,
     required this.completionTime,
     required this.details,
     required this.transactionStatus,
-    required this.paidInCents,
-    required this.withdrawnCents,
-    required this.balanceCents,
+    required this.paidInAmount,
+    required this.withdrawnAmount,
+    required this.balanceAmount,
   });
 
-  int get transactionAmountCents =>
-      paidInCents > 0 ? paidInCents : withdrawnCents;
+  double get transactionAmountCents =>
+      paidInAmount > 0 ? paidInAmount : withdrawnAmount;
 
-  bool get isMoneyReceived => paidInCents > 0;
+  bool get isMoneyReceived => paidInAmount > 0;
 
-  bool get isMoneyWithdrawn => withdrawnCents > 0;
+  bool get isMoneyWithdrawn => withdrawnAmount > 0;
 
   @override
   String toString() {
     return 'MpesaTransaction('
         'receipt: $receiptNumber, '
         'details: $details, '
-        'paidIn: $paidInCents, '
-        'withdrawn: $withdrawnCents, '
-        'balance: $balanceCents'
+        'paidIn: $paidInAmount, '
+        'withdrawn: $withdrawnAmount, '
+        'balance: $balanceAmount'
         ')';
   }
 }

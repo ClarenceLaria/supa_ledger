@@ -46,8 +46,7 @@ class MpesaStatementParser {
 
       if (match == null) continue;
 
-      // Receipt/date columns begin around X = 38
-      // in the supplied Safaricom statement.
+      // Receipt/date columns begin around X = 38 in the Safaricom statement.
       if (line.bounds.left > 100) continue;
 
       anchors.add(
@@ -66,8 +65,7 @@ class MpesaStatementParser {
     for (var i = 0; i < anchors.length; i++) {
       final current = anchors[i];
 
-      // The next transaction on the same page
-      // marks the end of the current transaction.
+      // The next transaction on the same page marks the end of the current transaction.
       final next = i + 1 < anchors.length
           ? anchors[i + 1]
           : null;
@@ -112,25 +110,24 @@ class MpesaStatementParser {
     }
 
     String? status;
-    int? signedAmount;
-    int? balance;
+    double? signedAmount;
+    double? balance;
 
     for (final line in lines) {
       final text = line.text.trim();
 
-      // Monetary/status column.
-      // In the supplied statement it begins around X = 282.
+      // Monetary/status column. In the statement it begins around X = 282.
       if (line.bounds.left >= 260) {
         final amountMatch = _amountPattern.firstMatch(text);
 
         if (amountMatch != null) {
           status = 'Completed';
 
-          signedAmount = _parseMoneyToCents(
+          signedAmount = _parseMoney(
             amountMatch.group(1)!,
           );
 
-          balance = _parseMoneyToCents(
+          balance = _parseMoney(
             amountMatch.group(2)!,
           );
         }
@@ -160,11 +157,11 @@ class MpesaStatementParser {
     if (inlineAmountMatch != null) {
       status = 'Completed';
 
-      signedAmount = _parseMoneyToCents(
+      signedAmount = _parseMoney(
         inlineAmountMatch.group(1)!,
       );
 
-      balance = _parseMoneyToCents(
+      balance = _parseMoney(
         inlineAmountMatch.group(2)!,
       );
 
@@ -203,31 +200,41 @@ class MpesaStatementParser {
       details: description,
       transactionStatus: status ?? 'Unknown',
 
-      paidInCents: signedAmount > 0
+      paidInAmount: signedAmount > 0
           ? signedAmount
           : 0,
 
-      withdrawnCents: signedAmount < 0
+      withdrawnAmount: signedAmount < 0
           ? -signedAmount
           : 0,
 
-      balanceCents: balance,
+      balanceAmount: balance,
     );
   }
 
-  /// Converts KES text into integer cents without
+  /// Converts KES text into double KES without
   /// using floating-point arithmetic.
-  int _parseMoneyToCents(String value) {
+  double _parseMoney(String value) {
     final normalized = value.replaceAll(',', '').trim();
 
-    final parts = normalized.split('.');
+    final isNegative = normalized.startsWith('-');
+    final unsignedValue = isNegative
+      ? normalized.substring(1)
+      : normalized;
+
+    final parts = unsignedValue.split('.');
+    if (parts.length != 2 || parts[1].length != 2) {
+    throw FormatException(
+      'Invalid monetary value: $value',
+    );
+  }
 
     final wholeAmount = int.parse(parts[0]);
     final decimalAmount = int.parse(parts[1]);
 
-    final cents = wholeAmount * 100 + decimalAmount;
+    final amount = wholeAmount + decimalAmount/100;
 
-    return normalized.startsWith('-') ? -cents : cents;
+    return isNegative ? -amount : amount;
   }
 }
 
