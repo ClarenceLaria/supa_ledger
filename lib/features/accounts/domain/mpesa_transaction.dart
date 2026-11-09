@@ -3,8 +3,6 @@ class MpesaTransaction {
   final DateTime completionTime;
   final String details;
   final String transactionStatus;
-
-  /// All monetary values are stored in cents.
   final double paidInAmount;
   final double withdrawnAmount;
   final double balanceAmount;
