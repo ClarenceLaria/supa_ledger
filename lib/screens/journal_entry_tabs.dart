@@ -27,6 +27,8 @@ class _JournalEntryTabsState extends State<JournalEntryTabs> {
     return Column(
       children: [
         JournalTabsNavigation(onItemTap: onItemTap, activeTab: _activeTab,),
+        const SizedBox(height: 20,),
+        _tabsPreview[_activeTab],
       ],
     );
   }

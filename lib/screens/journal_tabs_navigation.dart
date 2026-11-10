@@ -41,7 +41,7 @@ class JournalTabsNavigation extends StatelessWidget {
                     style: theme.textTheme.bodySmall?.copyWith(color: isActive ? theme.colorScheme.secondary : Colors.black),
                   ),
                   const SizedBox(width: 10,),
-                  if(isActive) Chip(backgroundColor: theme.colorScheme.secondary, label: Text("Active", style: TextStyle(fontSize: 10),)),
+                  if(isActive) Chip(shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(25)),side: BorderSide(width: 0, color: Colors.transparent,), backgroundColor: theme.colorScheme.secondary, label: Text("Active", style: TextStyle(fontSize: 10, color: Colors.white),)),
                 ],
               ),
             )

@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:supa_ledger/widgets/chartofaccounts/chartofaccounts_header_buttons.dart';
-import 'package:supa_ledger/widgets/chartofaccounts/chartofaccounts_imports.dart';
 import 'package:supa_ledger/widgets/journalentry/statutory_ledger_match.dart';
 
 class JournalEntryHeader extends StatelessWidget {
@@ -21,7 +19,7 @@ class JournalEntryHeader extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border(bottom: BorderSide(color: Colors.grey, width: 1)),
           ),
-          padding: EdgeInsets.only(bottom: 10),
+          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
           width: double.infinity,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -40,10 +38,13 @@ class JournalEntryHeader extends StatelessWidget {
                             borderRadius: BorderRadiusGeometry.circular(2),
                             side: BorderSide(width: 1, color: colors.secondary),
                           ),
-                          child: Text(
-                            'KENYAN TILL & PAYBILL HUB',
-                            style: textTheme.bodySmall?.copyWith(
-                              color: colors.secondary,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4),
+                            child: Text(
+                              'KENYAN TILL & PAYBILL HUB',
+                              style: textTheme.bodySmall?.copyWith(
+                                color: colors.secondary,
+                              ),
                             ),
                           ),
                         ),

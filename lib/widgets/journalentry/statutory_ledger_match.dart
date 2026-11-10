@@ -7,7 +7,7 @@ class StatutoryLedgerMatch extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return SizedBox(
-      width: MediaQuery.sizeOf(context).width * 0.1,
+      width: 200,
       child: Card(
         shape: Border.all(color: Colors.black, width: 0.5),
         child: Padding(
@@ -29,23 +29,17 @@ class StatutoryLedgerMatch extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
-                    width: MediaQuery.sizeOf(context).width * 0.14,
-                    child: Text(
-                      "Statutory Ledger Match",
-                      softWrap: true,
-                      style: TextStyle(fontSize: 12),
-                    ),
+                  Text(
+                    "Statutory Ledger Match",
+                    softWrap: true,
+                    style: TextStyle(fontSize: 12),
                   ),
-                  SizedBox(
-                    width: MediaQuery.sizeOf(context).width * 0.14,
-                    child: Text(
-                      "KES 1,248,000",
-                      softWrap: true,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
+                  Text(
+                    "KES 1,248,000",
+                    softWrap: true,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ],
