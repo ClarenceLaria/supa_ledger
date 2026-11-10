@@ -39,7 +39,7 @@ class StatutoryLedgerMatch extends StatelessWidget {
                     softWrap: true,
                     style: TextStyle(
                       fontSize: 12,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
                 ],

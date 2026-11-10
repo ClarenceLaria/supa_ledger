@@ -16,9 +16,7 @@ class JournalEntryHeader extends StatelessWidget {
         final colors = Theme.of(context).colorScheme;
 
         return Container(
-          decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: Colors.grey, width: 1)),
-          ),
+            color: Colors.white,
           padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
           width: double.infinity,
           child: Row(
