@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/screens/journal_tabs_navigation.dart';
+import 'package:supa_ledger/widgets/journalentry/pdf_extraction_tab.dart';
 
 class JournalEntryTabs extends StatefulWidget {
   const JournalEntryTabs({super.key});
@@ -13,7 +14,7 @@ class _JournalEntryTabsState extends State<JournalEntryTabs> {
 
   final _tabsPreview = [
     Center(child: Text("Manual Entry"),),
-    Center(child: Text("PDF Entry"),),
+    PdfExtractionTab(),
     Center(child: Text("Daraja Entry"),),
   ];
 

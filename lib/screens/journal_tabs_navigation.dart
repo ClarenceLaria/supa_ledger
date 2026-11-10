@@ -70,20 +70,21 @@ class JournalTabsNavigation extends StatelessWidget {
                   ),
                   const SizedBox(width: 10),
                   if (isActive)
-                    SizedBox(
-                      height: 22,
-                      child: Chip(
-                        labelPadding: EdgeInsets.only(bottom: 3.0, left: 4, right: 4), 
-                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        padding: EdgeInsets.only(bottom: 3, left: 2, right: 2),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadiusGeometry.circular(25),
-                        ),
-                        side: BorderSide(width: 0, color: Colors.transparent),
-                        backgroundColor: theme.colorScheme.secondary,
-                        label: Text(
-                          "Active",
-                          style: TextStyle(fontSize: 10, color: Colors.white),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.secondary,
+                        borderRadius: BorderRadius.circular(25),
+                      ),
+                      child: const Text(
+                        'Active',
+                        style: TextStyle(
+                          fontSize: 10,
+                          height: 1,
+                          color: Colors.white,
                         ),
                       ),
                     ),
