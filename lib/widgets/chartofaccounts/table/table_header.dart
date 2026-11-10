@@ -2,28 +2,29 @@ import 'package:flutter/material.dart';
 
 class TableHeader extends StatelessWidget {
   final String text;
-  final int maxLines;
   final TextAlign textAlign;
+  final int maxLines;
 
-  static const Color headerColor = Color(0xFF344054);
-
-  const TableHeader({super.key,required this.text, this.maxLines = 1, this.textAlign=TextAlign.start});
+  const TableHeader({
+    super.key,
+    required this.text,
+    this.textAlign = TextAlign.left,
+    this.maxLines = 1,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 46,
-      alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.symmetric(horizontal: 6),
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 12,
+      ),
       child: Text(
         text,
-        maxLines: maxLines,
         textAlign: textAlign,
-        style: const TextStyle(
-          fontSize: 13,
+        maxLines: maxLines,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
           fontWeight: FontWeight.w700,
-          letterSpacing: 0.3,
-          color: headerColor,
         ),
       ),
     );

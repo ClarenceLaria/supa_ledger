@@ -75,8 +75,8 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                   0: FixedColumnWidth(30),
                   1: FixedColumnWidth(160),
                   2: FixedColumnWidth(130),
-                  3: FixedColumnWidth(100),
-                  4: FixedColumnWidth(150),
+                  3: FixedColumnWidth(150),
+                  4: FixedColumnWidth(100),
                   5: FixedColumnWidth(150),
                   6: FixedColumnWidth(150),
                   7: FixedColumnWidth(150),
@@ -94,16 +94,8 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                       TableHeader(text: 'STATUS'),
                       TableHeader(text: 'PAID IN', textAlign: TextAlign.right),
                       TableHeader(text: 'WITHDRAWN', textAlign: TextAlign.right),
-                      TableHeader(
-                        text: 'RUNNING BALANCE',
-                        maxLines: 2,
-                        textAlign: TextAlign.end,
-                      ),
-                      TableHeader(
-                        text: 'SUGGESTED GL MAPPING',
-                        maxLines: 2,
-                        textAlign: TextAlign.end,
-                      ),
+                      TableHeader(text: 'RUNNING BALANCE',maxLines: 2,textAlign: TextAlign.right,),
+                      TableHeader(text: 'SUGGESTED GL MAPPING',maxLines: 2,textAlign: TextAlign.end,),
                     ],
                   ),
 
@@ -120,7 +112,15 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                       CustomTableCell(
                         child: Row(
                           children: [
-                            Card(
+                            Container(
+                            decoration: BoxDecoration(
+                              color: theme.colorScheme.surface,
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 4,
+                              vertical: 2,
+                            ),
                               child: Text(
                                 "GQKDN6JS8D",
                                 style: theme.textTheme.bodySmall?.copyWith(
@@ -145,9 +145,9 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                       ),
                       CustomTableCell(
                         child: Text(
-                          DateFormat(
+                          '${DateFormat(
                             'yyyy-MM-dd HH:mm:ss v',
-                          ).format(DateTime.now()),
+                          ).format(DateTime.now())} ${DateTime.now().timeZoneName}',
                           style: theme.textTheme.bodySmall,
                         ),
                       ),
@@ -184,6 +184,7 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                           textAlign: TextAlign.right,
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.secondary,
+                            fontWeight: FontWeight.w500
                           ),
                         ),
                       ),
@@ -193,6 +194,7 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                           textAlign: TextAlign.right,
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.error,
+                            fontWeight: FontWeight.w500
                           ),
                         ),
                       ),
@@ -200,7 +202,9 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                         child: Text(
                           "KES 248,310.50",
                           textAlign: TextAlign.right,
-                          style: theme.textTheme.bodySmall,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            fontWeight: FontWeight.w500
+                          ),
                         ),
                       ),
                       Padding(
