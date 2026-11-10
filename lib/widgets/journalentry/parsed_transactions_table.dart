@@ -25,41 +25,41 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20.0),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.vertical,
-        child: Container(
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.grey, width: 0.5),
-            borderRadius: BorderRadius.circular(2),
-          ),
-          width: 1360,
-          child: Column(
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  border: Border(
-                    bottom: BorderSide(width: 1, color: Colors.grey),
-                  ),
-                  color: Colors.white,
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey, width: 0.5),
+          borderRadius: BorderRadius.circular(2),
+        ),
+        width: 1170,
+        child: Column(
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(width: 1, color: Colors.grey),
                 ),
-                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                child: Row(
-                  children: [
-                    Text(
-                      "Stage B: Parsed M-Pesa Review Table",
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-                    ),
-                    const SizedBox(width: 20),
-                    Card(
-                      child: Text(
-                        "Showing 6 of 94",
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ),
-                  ],
-                ),
+                color: Colors.white,
               ),
-              Table(
+              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+              child: Row(
+                children: [
+                  Text(
+                    "Stage B: Parsed M-Pesa Review Table",
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(width: 20),
+                  Card(
+                    child: Text(
+                      "Showing 6 of 94",
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Table(
                 defaultVerticalAlignment: TableCellVerticalAlignment.middle,
                 border: const TableBorder(
                   horizontalInside: BorderSide(
@@ -67,18 +67,20 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                     width: 0.8,
                   ),
                   top: BorderSide(color: ParsedTransactionsTable.borderColor),
-                  bottom: BorderSide(color: ParsedTransactionsTable.borderColor),
+                  bottom: BorderSide(
+                    color: ParsedTransactionsTable.borderColor,
+                  ),
                 ),
                 columnWidths: const {
-                  0: FixedColumnWidth(50),
-                  1: FixedColumnWidth(100),
-                  2: FixedColumnWidth(150),
+                  0: FixedColumnWidth(30),
+                  1: FixedColumnWidth(160),
+                  2: FixedColumnWidth(130),
                   3: FixedColumnWidth(100),
-                  4: FixedColumnWidth(80),
-                  5: FixedColumnWidth(100),
-                  6: FixedColumnWidth(100),
-                  7: FixedColumnWidth(100),
-                  8: FixedColumnWidth(100),
+                  4: FixedColumnWidth(150),
+                  5: FixedColumnWidth(150),
+                  6: FixedColumnWidth(150),
+                  7: FixedColumnWidth(150),
+                  8: FixedColumnWidth(150),
                 },
                 children: [
                   // Table header
@@ -88,21 +90,32 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                       TableCheckbox(isChecked: true),
                       TableHeader(text: 'RECEIPT NUMBER'),
                       TableHeader(text: 'COMPLETION TIME'),
-                      TableHeader(text: 'DETAILS/ NARRATIVE'),
+                      TableHeader(text: 'DETAILS/ NARRATIVE', maxLines: 2),
                       TableHeader(text: 'STATUS'),
-                      TableHeader(text: 'PAID IN'),
-                      TableHeader(text: 'WITHDRAWN'),
-                      TableHeader(text: 'RUNNING BALANCE'),
-                      TableHeader(text: 'SUGGESTED GL MAPPING'),
+                      TableHeader(text: 'PAID IN', textAlign: TextAlign.right),
+                      TableHeader(text: 'WITHDRAWN', textAlign: TextAlign.right),
+                      TableHeader(
+                        text: 'RUNNING BALANCE',
+                        maxLines: 2,
+                        textAlign: TextAlign.end,
+                      ),
+                      TableHeader(
+                        text: 'SUGGESTED GL MAPPING',
+                        maxLines: 2,
+                        textAlign: TextAlign.end,
+                      ),
                     ],
                   ),
-      
+
                   // Account rows
                   TableRow(
                     decoration: const BoxDecoration(color: Colors.white),
                     children: [
                       CustomTableCell(
-                        child: Checkbox(value: false, onChanged: (bool? val) {}),
+                        child: Checkbox(
+                          value: false,
+                          onChanged: (bool? val) {},
+                        ),
                       ),
                       CustomTableCell(
                         child: Row(
@@ -121,7 +134,7 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                                 await Clipboard.setData(
                                   ClipboardData(text: "text"),
                                 );
-      
+
                                 toast(context, text: 'Copied to Clipboard!');
                               },
                               icon: Icon(Icons.copy_outlined, size: 16),
@@ -144,15 +157,20 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                           style: theme.textTheme.bodySmall,
                         ),
                       ),
-                      CustomTableCell(
-                        child: Card(
-                          color: Color.fromARGB(255, 236, 253, 245),
-                          shape: RoundedRectangleBorder(
-                            side: BorderSide(
+                      Align(
+                        alignment: AlignmentGeometry.centerStart,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Color.fromARGB(255, 236, 253, 245),
+                            borderRadius: BorderRadius.circular(2),
+                            border: Border.all(
                               color: theme.colorScheme.secondary,
-                              width: 1,
                             ),
-                            borderRadius: BorderRadiusGeometry.circular(2),
+                          ),
+                          width: 80,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 4,
+                            vertical: 2,
                           ),
                           child: Text(
                             "Completed",
@@ -185,71 +203,88 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                           style: theme.textTheme.bodySmall,
                         ),
                       ),
-                      CustomTableCell(
-                        child: Card(
-                          child: Text("1010", style: theme.textTheme.bodySmall),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                        child: Align(
+                          alignment: AlignmentGeometry.centerEnd,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: theme.colorScheme.surface,
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                            width: 60,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 4,
+                              vertical: 2,
+                            ),
+                            child: Text(
+                              "1010",
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ),
                         ),
                       ),
                     ],
                   ),
                 ],
               ),
-              Container(
-                color: theme.colorScheme.surface,
-                padding: const EdgeInsets.all(8),
-                height: 50,
-                child: Row(
-                  children: [
-                    Text(
-                      "5 rows selected for automated journalizing",
+            ),
+            Container(
+              color: theme.colorScheme.surface,
+              padding: const EdgeInsets.all(8),
+              height: 50,
+              child: Row(
+                children: [
+                  Text(
+                    "5 rows selected for automated journalizing",
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  const SizedBox(width: 10),
+                  VerticalDivider(),
+                  Text.rich(
+                    TextSpan(
+                      text: "Net Batch Volume: ",
+                      children: [
+                        TextSpan(
+                          text: "KES 62,335.00",
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ],
+                    ),
+                    style: theme.textTheme.bodySmall,
+                  ),
+
+                  const Spacer(),
+                  IconButton(
+                    onPressed: () {},
+                    icon: Icon(Icons.chevron_left, size: 16),
+                    style: IconButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadiusGeometry.circular(2),
+                      ),
+                    ),
+                  ),
+                  Card(
+                    color: onSurfaceColor,
+                    child: Text(
+                      "Page 1 of 16",
                       style: theme.textTheme.bodySmall,
                     ),
-                    const SizedBox(width: 10),
-                    VerticalDivider(),
-                    Text.rich(
-                      TextSpan(
-                        text: "Net Batch Volume: ",
-                        children: [
-                          TextSpan(
-                            text: "KES 62,335.00",
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                        ],
-                      ),
-                      style: theme.textTheme.bodySmall,
-                    ),
-      
-                    const Spacer(),
-                    IconButton(
-                      onPressed: () {},
-                      icon: Icon(Icons.chevron_left, size: 16),
-                      style: IconButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadiusGeometry.circular(2),
-                        ),
+                  ),
+                  IconButton(
+                    onPressed: () {},
+                    icon: Icon(Icons.chevron_right, size: 16),
+                    style: IconButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadiusGeometry.circular(2),
                       ),
                     ),
-                    Card(
-                      color: onSurfaceColor,
-                      child: Text(
-                        "Page 1 of 16",
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ),
-                    IconButton(
-                      onPressed: () {},
-                      icon: Icon(Icons.chevron_right, size: 16),
-                      style: IconButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadiusGeometry.circular(2),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
