@@ -24,6 +24,10 @@ class MpesaTransaction {
 
   bool get isMoneyWithdrawn => withdrawnAmount > 0;
 
+  bool get hasMissingDescription =>
+    details.trim().isEmpty ||
+    details == 'Description unavailable';
+    
   @override
   String toString() {
     return 'MpesaTransaction('
