@@ -53,7 +53,15 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                         style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(width: 20),
-                      Card(
+                      Container(
+                        decoration: BoxDecoration(
+                          color: color,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 3,
+                        ),
                         child: Text(
                           "Showing 6 of 94",
                           style: theme.textTheme.bodySmall,
@@ -119,7 +127,7 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                                 children: [
                                   Container(
                                   decoration: BoxDecoration(
-                                    color: theme.colorScheme.surface,
+                                    color: color,
                                     borderRadius: BorderRadius.circular(2),
                                   ),
                                   padding: EdgeInsets.symmetric(
@@ -218,7 +226,7 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                                 alignment: AlignmentGeometry.centerEnd,
                                 child: Container(
                                   decoration: BoxDecoration(
-                                    color: theme.colorScheme.surface,
+                                    color: color,
                                     borderRadius: BorderRadius.circular(2),
                                   ),
                                   width: 60,
@@ -241,7 +249,7 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                   ),
                 ),
                 Container(
-                  color: theme.colorScheme.surface,
+                  color: color,
                   padding: const EdgeInsets.all(8),
                   height: 50,
                   child: Row(
@@ -267,27 +275,34 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
         
                       const Spacer(),
                       IconButton(
+                        tooltip: "Previous Page",
                         onPressed: () {},
                         icon: Icon(Icons.chevron_left, size: 16),
                         style: IconButton.styleFrom(
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadiusGeometry.circular(2),
+                            side: BorderSide(color: Colors.grey)
                           ),
                         ),
                       ),
-                      Card(
+                      const SizedBox(width: 10,),
+                      Container(
                         color: onSurfaceColor,
+                        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         child: Text(
                           "Page 1 of 16",
                           style: theme.textTheme.bodySmall,
                         ),
                       ),
+                      const SizedBox(width: 10,),
                       IconButton(
+                        tooltip: "Next Page",
                         onPressed: () {},
                         icon: Icon(Icons.chevron_right, size: 16),
                         style: IconButton.styleFrom(
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadiusGeometry.circular(2),
+                            side: BorderSide(color: Colors.grey)
                           ),
                         ),
                       ),
