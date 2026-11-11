@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:supa_ledger/features/accounts/domain/mpesa_transaction.dart';
 import 'package:supa_ledger/features/mpesa_statement/data/parsers/mpesa_parser.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
@@ -9,7 +9,7 @@ class MpesaPdfDataSource {
     required this.parser,
   });
 
-  Future<void> extractText(PdfDocument unlockedPdf) async {
+  Future<List<MpesaTransaction>> extractText(PdfDocument unlockedPdf) async {
     try {
       PdfTextExtractor extractor = PdfTextExtractor(unlockedPdf);
 
@@ -17,23 +17,9 @@ class MpesaPdfDataSource {
 
       final transactions = parser.parse(lines);
 
-      print('Total transactions: ${transactions.length}');
-
-      for (final line in lines){
-        debugPrint(
-          'Page: ${line.pageIndex} | '
-          'X: ${line.bounds.left.toStringAsFixed(2)} | '
-          'Y: ${line.bounds.top.toStringAsFixed(2)} | '
-          'Text: ${line.text} | '
-        );
-      }
-
-      for(final transaction in transactions) {
-        debugPrint(transaction.toString());
-      }
-    }  catch (e, stackTrace) {
-      debugPrint('M-Pesa extraction failed: $e');
-      debugPrintStack(stackTrace: stackTrace);
+      return transactions;
+    }  catch (e) {
+      throw Exception('M-Pesa extraction failed: $e');
     } finally {
       unlockedPdf.dispose();
     }
