@@ -37,52 +37,6 @@ Future<void> extractText(PdfDocument unlockedPdf) async {
   }
 }
 
-void _showResult(BuildContext context, String text) {
-  showDialog(
-    context: context,
-    builder: (context) {
-      return Dialog(
-        backgroundColor: Colors.white,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(4),
-          side: const BorderSide(color: Colors.grey),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: SizedBox(
-          width: 500,
-          child: SingleChildScrollView(
-            physics: BouncingScrollPhysics(
-              parent: AlwaysScrollableScrollPhysics(),
-            ),
-            child: Stack(
-              children: [
-                Text(text),
-                Align(
-                  alignment: Alignment.topLeft,
-                  child: IconButton(
-                    onPressed: () async {
-                      await Clipboard.setData(
-                        ClipboardData(text: text),
-                      );
-
-                      // Optional: Show a confirmation toast or snackbar to the user
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Copied to Clipboard!')),
-                      );
-                    },
-                    icon: Icon(Icons.copy_outlined),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-    },
-  );
-}
-
 class PdfProcessorScreen extends StatefulWidget {
   const PdfProcessorScreen({super.key});
 
@@ -133,8 +87,6 @@ class _PdfProcessorScreenState extends State<PdfProcessorScreen> {
       final text = await extractText(unlockedpdf);
 
       if (!mounted) return;
-
-      // _showResult(context, text);
     } catch (e) {
       if (!mounted) return;
 
