@@ -19,6 +19,7 @@ class JournalEntryHeader extends StatelessWidget {
             color: Colors.white,
           padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
           width: double.infinity,
+          height: 125,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [

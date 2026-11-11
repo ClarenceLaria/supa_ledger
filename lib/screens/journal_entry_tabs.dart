@@ -1,16 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:supa_ledger/screens/journal_tabs_navigation.dart';
 import 'package:supa_ledger/widgets/journalentry/pdf_extraction_tab.dart';
 
-class JournalEntryTabs extends StatefulWidget {
-  const JournalEntryTabs({super.key});
+class JournalEntryTabs extends StatelessWidget {
+  final int activeTab;
 
-  @override
-  State<JournalEntryTabs> createState() => _JournalEntryTabsState();
-}
-
-class _JournalEntryTabsState extends State<JournalEntryTabs> {
-  int _activeTab = 0;
+  JournalEntryTabs({super.key, required this.activeTab,});
 
   final _tabsPreview = [
     Center(child: Text("Manual Entry"),),
@@ -18,19 +12,10 @@ class _JournalEntryTabsState extends State<JournalEntryTabs> {
     Center(child: Text("Daraja Entry"),),
   ];
 
-  void onItemTap(int index){
-    setState(() {
-      _activeTab = index;
-    });
-  }
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        JournalTabsNavigation(onItemTap: onItemTap, activeTab: _activeTab,),
-        const SizedBox(height: 20,),
-        _tabsPreview[_activeTab],
-      ],
+    return SingleChildScrollView(
+      child: _tabsPreview[activeTab],
     );
   }
 }
