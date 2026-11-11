@@ -188,12 +188,6 @@ class MpesaStatementParser {
         .replaceAll(RegExp(r'\s+'), ' ')
         .trim();
 
-    // if (description.isEmpty) {
-    //   throw FormatException(
-    //     'Missing description for ${anchor.receiptNumber}.',
-    //   );
-    // }
-
     return MpesaTransaction(
       receiptNumber: anchor.receiptNumber,
       completionTime: anchor.dateTime,
