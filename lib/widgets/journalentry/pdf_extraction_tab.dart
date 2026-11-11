@@ -7,6 +7,7 @@ class PdfExtractionTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
+      scrollDirection: Axis.vertical,
       child: Column(
         children: [
           const ParsedTransactionsTable(),

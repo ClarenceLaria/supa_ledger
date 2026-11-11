@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
+import 'package:supa_ledger/features/mpesa_statement/presentation/view_models/mpesa_import_view_model.dart';
 import 'package:supa_ledger/widgets/chartofaccounts/table/table_header.dart';
 import 'package:supa_ledger/widgets/journalentry/table_checkbox.dart';
 import 'package:supa_ledger/widgets/toast.dart';
@@ -23,274 +25,281 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
     final onSurfaceColor = Color.fromARGB(255, 248, 249, 255);
     final color = ColorScheme.of(context).surface;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20.0),
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border.all(color: Colors.grey, width: 0.5),
-          borderRadius: BorderRadius.circular(2),
-        ),
-        width: 1170,
-        child: Column(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(width: 1, color: Colors.grey),
-                ),
-                color: Colors.white,
-              ),
-              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-              child: Row(
-                children: [
-                  Text(
-                    "Stage B: Parsed M-Pesa Review Table",
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-                  ),
-                  const SizedBox(width: 20),
-                  Card(
-                    child: Text(
-                      "Showing 6 of 94",
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ),
-                ],
-              ),
+    return Consumer<MpesaImportViewModel>(
+      builder: (context, provider, child) {
+        final transactions = provider.transactions;
+        debugPrint("transactions: $transactions");
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border.all(color: Colors.grey, width: 0.5),
+              borderRadius: BorderRadius.circular(2),
             ),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Table(
-                defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-                border: const TableBorder(
-                  horizontalInside: BorderSide(
-                    color: ParsedTransactionsTable.borderColor,
-                    width: 0.8,
+            width: 1170,
+            child: Column(
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    border: Border(
+                      bottom: BorderSide(width: 1, color: Colors.grey),
+                    ),
+                    color: Colors.white,
                   ),
-                  top: BorderSide(color: ParsedTransactionsTable.borderColor),
-                  bottom: BorderSide(
-                    color: ParsedTransactionsTable.borderColor,
-                  ),
-                ),
-                columnWidths: const {
-                  0: FixedColumnWidth(30),
-                  1: FixedColumnWidth(160),
-                  2: FixedColumnWidth(130),
-                  3: FixedColumnWidth(150),
-                  4: FixedColumnWidth(100),
-                  5: FixedColumnWidth(150),
-                  6: FixedColumnWidth(150),
-                  7: FixedColumnWidth(150),
-                  8: FixedColumnWidth(150),
-                },
-                children: [
-                  // Table header
-                  TableRow(
-                    decoration: BoxDecoration(color: color),
+                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                  child: Row(
                     children: [
-                      TableCheckbox(isChecked: true),
-                      TableHeader(text: 'RECEIPT NUMBER'),
-                      TableHeader(text: 'COMPLETION TIME'),
-                      TableHeader(text: 'DETAILS/ NARRATIVE', maxLines: 2),
-                      TableHeader(text: 'STATUS'),
-                      TableHeader(text: 'PAID IN', textAlign: TextAlign.right),
-                      TableHeader(text: 'WITHDRAWN', textAlign: TextAlign.right),
-                      TableHeader(text: 'RUNNING BALANCE',maxLines: 2,textAlign: TextAlign.right,),
-                      TableHeader(text: 'SUGGESTED GL MAPPING',maxLines: 2,textAlign: TextAlign.end,),
-                    ],
-                  ),
-
-                  // Account rows
-                  TableRow(
-                    decoration: const BoxDecoration(color: Colors.white),
-                    children: [
-                      CustomTableCell(
-                        child: Checkbox(
-                          value: false,
-                          onChanged: (bool? val) {},
+                      Text(
+                        "Stage B: Parsed M-Pesa Review Table",
+                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                      ),
+                      const SizedBox(width: 20),
+                      Card(
+                        child: Text(
+                          "Showing 6 of 94",
+                          style: theme.textTheme.bodySmall,
                         ),
                       ),
-                      CustomTableCell(
-                        child: Row(
+                    ],
+                  ),
+                ),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Table(
+                    defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+                    border: const TableBorder(
+                      horizontalInside: BorderSide(
+                        color: ParsedTransactionsTable.borderColor,
+                        width: 0.8,
+                      ),
+                      top: BorderSide(color: ParsedTransactionsTable.borderColor),
+                      bottom: BorderSide(
+                        color: ParsedTransactionsTable.borderColor,
+                      ),
+                    ),
+                    columnWidths: const {
+                      0: FixedColumnWidth(30),
+                      1: FixedColumnWidth(160),
+                      2: FixedColumnWidth(130),
+                      3: FixedColumnWidth(150),
+                      4: FixedColumnWidth(100),
+                      5: FixedColumnWidth(150),
+                      6: FixedColumnWidth(150),
+                      7: FixedColumnWidth(150),
+                      8: FixedColumnWidth(150),
+                    },
+                    children: [
+                      // Table header
+                      TableRow(
+                        decoration: BoxDecoration(color: color),
+                        children: [
+                          TableCheckbox(isChecked: true),
+                          TableHeader(text: 'RECEIPT NUMBER'),
+                          TableHeader(text: 'COMPLETION TIME'),
+                          TableHeader(text: 'DETAILS/ NARRATIVE', maxLines: 2),
+                          TableHeader(text: 'STATUS'),
+                          TableHeader(text: 'PAID IN', textAlign: TextAlign.right),
+                          TableHeader(text: 'WITHDRAWN', textAlign: TextAlign.right),
+                          TableHeader(text: 'RUNNING BALANCE',maxLines: 2,textAlign: TextAlign.right,),
+                          TableHeader(text: 'SUGGESTED GL MAPPING',maxLines: 2,textAlign: TextAlign.end,),
+                        ],
+                      ),
+        
+                      ...transactions.map(
+                        (transaction) => TableRow(
+                          decoration: const BoxDecoration(color: Colors.white),
                           children: [
-                            Container(
-                            decoration: BoxDecoration(
-                              color: theme.colorScheme.surface,
-                              borderRadius: BorderRadius.circular(2),
+                            CustomTableCell(
+                              child: Checkbox(
+                                value: false,
+                                onChanged: (bool? val) {},
+                              ),
                             ),
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 4,
-                              vertical: 2,
+                            CustomTableCell(
+                              child: Row(
+                                children: [
+                                  Container(
+                                  decoration: BoxDecoration(
+                                    color: theme.colorScheme.surface,
+                                    borderRadius: BorderRadius.circular(2),
+                                  ),
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 4,
+                                    vertical: 2,
+                                  ),
+                                    child: Text(
+                                      transaction.receiptNumber,
+                                      style: theme.textTheme.bodySmall?.copyWith(
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 5),
+                                  IconButton(
+                                    onPressed: () async {
+                                      await Clipboard.setData(
+                                        ClipboardData(text: transaction.receiptNumber),
+                                      );
+          
+                                      toast(context, text: 'Copied to Clipboard!');
+                                    },
+                                    icon: Icon(Icons.copy_outlined, size: 16),
+                                    padding: EdgeInsets.zero,
+                                  ),
+                                ],
+                              ),
                             ),
+                            CustomTableCell(
                               child: Text(
-                                "GQKDN6JS8D",
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  fontWeight: FontWeight.w700,
+                                '${DateFormat(
+                                  'yyyy-MM-dd HH:mm:ss v',
+                                ).format(transaction.completionTime)} ${DateTime.now().timeZoneName}',
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ),
+                            CustomTableCell(
+                              child: Text(
+                                transaction.details,
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ),
+                            Align(
+                              alignment: AlignmentGeometry.centerStart,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: Color.fromARGB(255, 236, 253, 245),
+                                  borderRadius: BorderRadius.circular(2),
+                                  border: Border.all(
+                                    color: theme.colorScheme.secondary,
+                                  ),
+                                ),
+                                width: 80,
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 4,
+                                  vertical: 2,
+                                ),
+                                child: Text(
+                                  transaction.transactionStatus,
+                                  style: theme.textTheme.bodySmall,
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 5),
-                            IconButton(
-                              onPressed: () async {
-                                await Clipboard.setData(
-                                  ClipboardData(text: "text"),
-                                );
-
-                                toast(context, text: 'Copied to Clipboard!');
-                              },
-                              icon: Icon(Icons.copy_outlined, size: 16),
-                              padding: EdgeInsets.zero,
+                            CustomTableCell(
+                              child: Text(
+                                transaction.paidInAmount == 0 ? '-' : transaction.paidInAmount.toString(),
+                                textAlign: TextAlign.right,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.secondary,
+                                  fontWeight: FontWeight.w500
+                                ),
+                              ),
+                            ),
+                            CustomTableCell(
+                              child: Text(
+                                transaction.withdrawnAmount == 0 ? "-" : transaction.withdrawnAmount.toString(),
+                                textAlign: TextAlign.right,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.error,
+                                  fontWeight: FontWeight.w500
+                                ),
+                              ),
+                            ),
+                            CustomTableCell(
+                              child: Text(
+                                transaction.balanceAmount.toString(),
+                                textAlign: TextAlign.right,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  fontWeight: FontWeight.w500
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                              child: Align(
+                                alignment: AlignmentGeometry.centerEnd,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: theme.colorScheme.surface,
+                                    borderRadius: BorderRadius.circular(2),
+                                  ),
+                                  width: 60,
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 4,
+                                    vertical: 2,
+                                  ),
+                                  child: Text(
+                                    "1010",
+                                    textAlign: TextAlign.center,
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                ),
+                              ),
                             ),
                           ],
                         ),
+                      )
+                    ],
+                  ),
+                ),
+                Container(
+                  color: theme.colorScheme.surface,
+                  padding: const EdgeInsets.all(8),
+                  height: 50,
+                  child: Row(
+                    children: [
+                      Text(
+                        "5 rows selected for automated journalizing",
+                        style: theme.textTheme.bodySmall,
                       ),
-                      CustomTableCell(
+                      const SizedBox(width: 10),
+                      VerticalDivider(),
+                      Text.rich(
+                        TextSpan(
+                          text: "Net Batch Volume: ",
+                          children: [
+                            TextSpan(
+                              text: "KES 62,335.00",
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                          ],
+                        ),
+                        style: theme.textTheme.bodySmall,
+                      ),
+        
+                      const Spacer(),
+                      IconButton(
+                        onPressed: () {},
+                        icon: Icon(Icons.chevron_left, size: 16),
+                        style: IconButton.styleFrom(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadiusGeometry.circular(2),
+                          ),
+                        ),
+                      ),
+                      Card(
+                        color: onSurfaceColor,
                         child: Text(
-                          '${DateFormat(
-                            'yyyy-MM-dd HH:mm:ss v',
-                          ).format(DateTime.now())} ${DateTime.now().timeZoneName}',
+                          "Page 1 of 16",
                           style: theme.textTheme.bodySmall,
                         ),
                       ),
-                      CustomTableCell(
-                        child: Text(
-                          "Customer transfer from Grace Wambui MSISDN: +254714***",
-                          style: theme.textTheme.bodySmall,
-                        ),
-                      ),
-                      Align(
-                        alignment: AlignmentGeometry.centerStart,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Color.fromARGB(255, 236, 253, 245),
-                            borderRadius: BorderRadius.circular(2),
-                            border: Border.all(
-                              color: theme.colorScheme.secondary,
-                            ),
-                          ),
-                          width: 80,
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 4,
-                            vertical: 2,
-                          ),
-                          child: Text(
-                            "Completed",
-                            style: theme.textTheme.bodySmall,
-                          ),
-                        ),
-                      ),
-                      CustomTableCell(
-                        child: Text(
-                          "KES 18,200.00",
-                          textAlign: TextAlign.right,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: theme.colorScheme.secondary,
-                            fontWeight: FontWeight.w500
-                          ),
-                        ),
-                      ),
-                      CustomTableCell(
-                        child: Text(
-                          "-",
-                          textAlign: TextAlign.right,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: theme.colorScheme.error,
-                            fontWeight: FontWeight.w500
-                          ),
-                        ),
-                      ),
-                      CustomTableCell(
-                        child: Text(
-                          "KES 248,310.50",
-                          textAlign: TextAlign.right,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            fontWeight: FontWeight.w500
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                        child: Align(
-                          alignment: AlignmentGeometry.centerEnd,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: theme.colorScheme.surface,
-                              borderRadius: BorderRadius.circular(2),
-                            ),
-                            width: 60,
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 4,
-                              vertical: 2,
-                            ),
-                            child: Text(
-                              "1010",
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.bodySmall,
-                            ),
+                      IconButton(
+                        onPressed: () {},
+                        icon: Icon(Icons.chevron_right, size: 16),
+                        style: IconButton.styleFrom(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadiusGeometry.circular(2),
                           ),
                         ),
                       ),
                     ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-            Container(
-              color: theme.colorScheme.surface,
-              padding: const EdgeInsets.all(8),
-              height: 50,
-              child: Row(
-                children: [
-                  Text(
-                    "5 rows selected for automated journalizing",
-                    style: theme.textTheme.bodySmall,
-                  ),
-                  const SizedBox(width: 10),
-                  VerticalDivider(),
-                  Text.rich(
-                    TextSpan(
-                      text: "Net Batch Volume: ",
-                      children: [
-                        TextSpan(
-                          text: "KES 62,335.00",
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                      ],
-                    ),
-                    style: theme.textTheme.bodySmall,
-                  ),
-
-                  const Spacer(),
-                  IconButton(
-                    onPressed: () {},
-                    icon: Icon(Icons.chevron_left, size: 16),
-                    style: IconButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadiusGeometry.circular(2),
-                      ),
-                    ),
-                  ),
-                  Card(
-                    color: onSurfaceColor,
-                    child: Text(
-                      "Page 1 of 16",
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ),
-                  IconButton(
-                    onPressed: () {},
-                    icon: Icon(Icons.chevron_right, size: 16),
-                    style: IconButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadiusGeometry.circular(2),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+          ),
+        );
+      }
     );
   }
 }

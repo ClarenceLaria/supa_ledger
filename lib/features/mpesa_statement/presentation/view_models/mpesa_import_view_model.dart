@@ -16,7 +16,7 @@ class MpesaImportViewModel extends ChangeNotifier{
 
   bool get isImporting => _isImporting;
   String? get errorMessage => _errorMessage;
-  List<MpesaTransaction> get transaction => _transactions;
+  List<MpesaTransaction> get transactions => _transactions;
 
   bool get hasTransactions => _transactions.isNotEmpty;
   int get transactionCount => _transactions.length;
