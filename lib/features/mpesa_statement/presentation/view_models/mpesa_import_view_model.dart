@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:supa_ledger/features/accounts/domain/mpesa_transaction.dart';
 import 'package:supa_ledger/features/mpesa_statement/data/parsers/unlock_pdf.dart';
 import 'package:supa_ledger/features/mpesa_statement/domain/repositories/mpesa_import_repository.dart';
+import 'package:file_picker/file_picker.dart';
 
 class MpesaImportViewModel extends ChangeNotifier{
   final MpesaImportRepository repository;
@@ -24,7 +25,19 @@ class MpesaImportViewModel extends ChangeNotifier{
   double get totalPaidIn => _transactions.fold(0.0, (total, transaction) => total + transaction.paidInAmount);
   double get totalWithdrawn => _transactions.fold(0.0, (total, transaction) => total + transaction.withdrawnAmount);
 
-  Future<void> importStatement(String path, String password) async{
+  String? _selectedFileName;
+  String? _selectedFilePath; 
+  String? _selectedFileSize;
+  String? _password; 
+  String? _fileError; 
+
+  String? get selectedFileName => _selectedFileName;
+  String? get selectedFileSize => _selectedFileSize;
+  String? get selectedFilePath => _selectedFilePath;
+  String? get password => _password;
+  String? get fileError => _fileError;
+
+  Future<void> importStatement() async{
     if (_isImporting) return;
     _isImporting = true;
     _errorMessage = null;
@@ -32,7 +45,7 @@ class MpesaImportViewModel extends ChangeNotifier{
     notifyListeners();
 
     try{
-      final unlockedPdf = await unlockPDF(password, path);
+      final unlockedPdf = await unlockPDF(_password!, _selectedFilePath!);
 
       final extractedTransactions = await repository.extractTransactions(unlockedPdf);
 
@@ -54,6 +67,46 @@ class MpesaImportViewModel extends ChangeNotifier{
 
     _transactions = [];
     _errorMessage = null;
+    notifyListeners();
+  }
+
+  Future<void> pickPdfFile() async {
+    if (_selectedFileName != null) clearPath();
+    _selectedFilePath = null;
+    _selectedFileName = null;
+    _selectedFileSize = null;
+    notifyListeners();
+
+    try {
+      final PlatformFile? file = await FilePicker.pickFile(
+        type: FileType.custom,
+        allowedExtensions: ['pdf'],
+      );
+
+      if (file != null) {
+        int bytes = file.lengthSync() ?? await file.length() ?? 0;
+        double sizeInMb = bytes / (1024*1024);
+
+        _selectedFileSize = sizeInMb.toStringAsFixed(2);
+        _selectedFileName = file.name;
+        _selectedFilePath = file.path;
+      }
+    } catch (e) {
+      _fileError = 'Error picking file: $e';
+    } finally {
+      notifyListeners();
+    }
+  }
+
+  void setPassword(String value) {
+    _password = value;
+    notifyListeners();
+  }
+
+  void clearPath() {
+    _selectedFilePath = null;
+    _selectedFileName = null;
+    _selectedFileSize = null;
     notifyListeners();
   }
 }

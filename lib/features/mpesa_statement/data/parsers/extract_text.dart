@@ -167,7 +167,7 @@ class _PdfProcessorScreenState extends State<PdfProcessorScreen> {
                       return;
                     }
 
-                    await provider.importStatement(_selectedFilePath!, _passwordController.text);
+                    // await provider.importStatement(_selectedFilePath!, _passwordController.text);
 
                     if (provider.errorMessage == null) {
                       ScaffoldMessenger.of(context).showSnackBar(
