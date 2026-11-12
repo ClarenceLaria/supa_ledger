@@ -63,7 +63,7 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                           vertical: 3,
                         ),
                         child: Text(
-                          "Showing 6 of 94",
+                          "Showing 6 of ${provider.transactionCount}",
                           style: theme.textTheme.bodySmall,
                         ),
                       ),
