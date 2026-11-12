@@ -16,7 +16,7 @@ class PdfSelectorBox extends StatelessWidget {
         dashPattern: [10, 5],
       ),
       child: Container(
-        height: 230,
+        padding: EdgeInsets.all(10),
         color: theme.colorScheme.surface,
         child: Column(
           children: [
@@ -37,23 +37,28 @@ class PdfSelectorBox extends StatelessWidget {
                 ),
                 const SizedBox(width: 20),
                 Column(
+                  spacing: 5,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Drag & Drop Safaricom M-Pesa Statement (.pdf)",
+                      "Drag & Drop Safaricom M-Pesa\nStatement (.pdf)",
+                      softWrap: true,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     Text(
-                      "Supports Business Paybill, Till & Organization Statements",
+                      "Supports Business Paybill, Till & Organization \nStatements",
                       style: theme.textTheme.bodySmall,
                     ),
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         OutlinedButton(
                           onPressed: () {},
                           child: Text("Browse Device"),
                         ),
+                        const SizedBox(width: 30,),
                         Text("Max 25MB", style: TextStyle(fontSize: 13)),
                       ],
                     ),
@@ -61,13 +66,16 @@ class PdfSelectorBox extends StatelessWidget {
                 ),
               ],
             ),
-            if (isSelected)
+            if (isSelected)...[
+              const SizedBox(height: 10,),
               Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
                   border: Border.all(color: Colors.grey),
                   borderRadius: BorderRadius.circular(2),
                 ),
+                padding: EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+                width: 350,
                 child: Row(
                   spacing: 20,
                   children: [
@@ -83,10 +91,12 @@ class PdfSelectorBox extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
+                    Spacer(),
                     Text("1.4 MB", style: TextStyle(fontSize: 13)),
                   ],
                 ),
               ),
+            ],
           ],
         ),
       ),

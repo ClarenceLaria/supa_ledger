@@ -14,8 +14,6 @@ class JournalEntryTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: _tabsPreview[activeTab],
-    );
+    return _tabsPreview[activeTab];
   }
 }
