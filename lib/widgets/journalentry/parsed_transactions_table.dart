@@ -277,7 +277,7 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                       const Spacer(),
                       IconButton(
                         tooltip: "Previous Page",
-                        onPressed: () {},
+                        onPressed: provider.currentPage - 1 == 0 ? null : provider.previousPage,
                         icon: Icon(Icons.chevron_left, size: 16),
                         style: IconButton.styleFrom(
                           shape: RoundedRectangleBorder(
@@ -291,14 +291,14 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                         color: onSurfaceColor,
                         padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         child: Text(
-                          "Page 1 of 16",
+                          "Page ${provider.currentPage} of ${provider.totalPages}",
                           style: theme.textTheme.bodySmall,
                         ),
                       ),
                       const SizedBox(width: 10,),
                       IconButton(
                         tooltip: "Next Page",
-                        onPressed: () {},
+                        onPressed:provider.currentPage + 1 > provider.totalPages ? null : () {provider.nextPage(provider.currentPage + 1);},
                         icon: Icon(Icons.chevron_right, size: 16),
                         style: IconButton.styleFrom(
                           shape: RoundedRectangleBorder(
