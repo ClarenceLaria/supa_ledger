@@ -111,4 +111,20 @@ class MpesaImportViewModel extends ChangeNotifier{
     _selectedFileSize = null;
     notifyListeners();
   }
+
+  int _currentPage = 1;
+  final int _take = 6;
+  List<MpesaTransaction> _paginatedTransactions  = [];
+  
+  int get take => _take;
+  int get currentPage => _currentPage; 
+  int get totalPages => (_transactions.length/take).ceil();
+  List<MpesaTransaction> get paginatedTransactions => _paginatedTransactions;
+  
+  void nextPage(int page){
+    if(page > totalPages) return;
+    int skip = (page - 1) * take;
+    _currentPage = page;
+    _paginatedTransactions = _transactions.take(take).skip(skip) as List<MpesaTransaction>;
+  }
 }

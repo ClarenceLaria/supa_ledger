@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/view_models/mpesa_import_view_model.dart';
 import 'package:supa_ledger/widgets/journalentry/metric_indicator.dart';
 
@@ -12,15 +13,15 @@ class ExtractionSummary extends StatelessWidget {
     final theme = Theme.of(context);
     return Consumer<MpesaImportViewModel>(
       builder: (context, provider, child) {
-        return Container(
+        return provider.transactions.isNotEmpty ? Container(
           padding: const EdgeInsets.symmetric(
             horizontal: 12,
             vertical: 12,
           ),
           decoration: BoxDecoration(
-            color: const Color(0xFFEEF3FF),
+            color: theme.colorScheme.surface,
             border: Border.all(
-              color: const Color(0xFFC9D0DF),
+              color: Colors.grey,
             ),
             borderRadius: BorderRadius.circular(4),
           ),
@@ -100,7 +101,7 @@ class ExtractionSummary extends StatelessWidget {
               ),
             ],
           ),
-        );
+        ) : SizedBox.shrink();
       }
     );
   }
