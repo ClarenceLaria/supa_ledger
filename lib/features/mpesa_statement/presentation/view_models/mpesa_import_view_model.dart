@@ -52,6 +52,7 @@ class MpesaImportViewModel extends ChangeNotifier{
       final extractedTransactions = await repository.extractTransactions(unlockedPdf);
 
       _transactions = extractedTransactions;
+      _paginatedTransactions = _transactions.take(6).toList();
     } catch (error, stackTrace){
       debugPrint('M-Pesa import failed: $error');
       debugPrintStack(stackTrace: stackTrace);
@@ -121,10 +122,17 @@ class MpesaImportViewModel extends ChangeNotifier{
   int get totalPages => (_transactions.length/take).ceil();
   List<MpesaTransaction> get paginatedTransactions => _paginatedTransactions;
   
+  void previousPage() {
+    if (_currentPage <= 1) return;
+
+    nextPage(_currentPage - 1);
+  }
+
   void nextPage(int page){
     if(page > totalPages) return;
     int skip = (page - 1) * take;
     _currentPage = page;
-    _paginatedTransactions = _transactions.take(take).skip(skip) as List<MpesaTransaction>;
+    _paginatedTransactions = _transactions.skip(skip).take(take).toList();
+    notifyListeners();
   }
 }
