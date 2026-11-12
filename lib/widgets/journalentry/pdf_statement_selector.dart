@@ -33,41 +33,24 @@ class PdfStatementSelector extends StatelessWidget {
 
           const SizedBox(height: 16),
 
-          LayoutBuilder(
-            builder: (context, constraints) {
-              if (constraints.maxWidth < 620) {
-                return Column(
-                  children: [
-                    SizedBox(
-                      height: 190,
-                      child: PdfSelectorBox(),
-                    ),
-                    const SizedBox(height: 16),
-                    PdfPasswordAndAction(),
-                  ],
-                );
-              }
-
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: 2,
-                    child: SizedBox(
-                      height: 190,
-                      child: PdfSelectorBox(),
-                    ),
-                  ),
-
-                  const SizedBox(width: 20),
-
-                  Expanded(
-                    flex: 3,
-                    child: PdfPasswordAndAction(),
-                  ),
-                ],
-              );
-            },
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 2,
+                child: SizedBox(
+                  height: 190,
+                  child: PdfSelectorBox(),
+                ),
+              ),
+          
+              const SizedBox(width: 20),
+          
+              Expanded(
+                flex: 3,
+                child: PdfPasswordAndAction(),
+              ),
+            ],
           ),
 
           const SizedBox(height: 16),

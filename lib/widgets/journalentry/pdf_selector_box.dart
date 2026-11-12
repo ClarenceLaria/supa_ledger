@@ -1,12 +1,45 @@
 import 'package:dotted_border/dotted_border.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
-class PdfSelectorBox extends StatelessWidget {
+class PdfSelectorBox extends StatefulWidget {
   const PdfSelectorBox({super.key});
 
   @override
+  State<PdfSelectorBox> createState() => _PdfSelectorBoxState();
+}
+
+class _PdfSelectorBoxState extends State<PdfSelectorBox> {
+  String? _selectedFileName;
+  String? _selectedFilePath; 
+  String? _selectedFileSize;
+
+  Future<void> _pickPdfFile() async {
+    try {
+      final PlatformFile? file = await FilePicker.pickFile(
+        type: FileType.custom,
+        allowedExtensions: ['pdf'],
+      );
+
+      if (file != null) {
+        int bytes = file.lengthSync() ?? await file.length() ?? 0;
+        double sizeInMb = bytes / (1024*1024);
+
+        setState(() {
+          _selectedFileSize = sizeInMb.toStringAsFixed(2);
+          _selectedFileName = file.name;
+          _selectedFilePath = file.path;
+        });
+      }
+    } catch (e) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Error picking file: $e')));
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final isSelected = true;
     final theme = Theme.of(context);
 
     return DottedBorder(
@@ -55,7 +88,7 @@ class PdfSelectorBox extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         OutlinedButton(
-                          onPressed: () {},
+                          onPressed: _pickPdfFile,
                           child: Text("Browse Device"),
                         ),
                         const SizedBox(width: 30,),
@@ -66,7 +99,7 @@ class PdfSelectorBox extends StatelessWidget {
                 ),
               ],
             ),
-            if (isSelected)...[
+            if (_selectedFilePath != null)...[
               const SizedBox(height: 10,),
               Container(
                 decoration: BoxDecoration(
@@ -84,15 +117,19 @@ class PdfSelectorBox extends StatelessWidget {
                       size: 16,
                       color: theme.colorScheme.secondary,
                     ),
-                    Text(
-                      "PDF_Name",
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
+                    SizedBox(
+                      width: 230,
+                      child: Text(
+                        _selectedFileName!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
-                    Spacer(),
-                    Text("1.4 MB", style: TextStyle(fontSize: 13)),
+                    Text(_selectedFileSize!, style: TextStyle(fontSize: 13)),
                   ],
                 ),
               ),

@@ -24,7 +24,6 @@ class _JournalEntryState extends State<JournalEntry> {
       children: [
         JournalEntryHeader(), 
         JournalTabsNavigation(onItemTap: onItemTap, activeTab: _activeTab,),
-        const SizedBox(height: 20,),
         Expanded(child: JournalEntryTabs(activeTab: _activeTab,)),
     ]);
   }
