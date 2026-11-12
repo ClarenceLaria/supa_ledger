@@ -24,6 +24,8 @@ class MpesaImportViewModel extends ChangeNotifier{
   int get missingDescriptionCount => _transactions.where((transaction) => transaction.details == 'Description unavailable',).length;
   double get totalPaidIn => _transactions.fold(0.0, (total, transaction) => total + transaction.paidInAmount);
   double get totalWithdrawn => _transactions.fold(0.0, (total, transaction) => total + transaction.withdrawnAmount);
+  DateTime get startingDate => _transactions[_transactions.length-1].completionTime;
+  DateTime get endDate => _transactions[0].completionTime;
 
   String? _selectedFileName;
   String? _selectedFilePath; 
