@@ -266,7 +266,7 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
                           text: "Net Batch Volume: ",
                           children: [
                             TextSpan(
-                              text: "KES 62,335.00",
+                              text: provider.totalPaidIn.toStringAsFixed(2),
                               style: TextStyle(fontWeight: FontWeight.bold),
                             ),
                           ],
