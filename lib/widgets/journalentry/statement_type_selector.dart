@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/view_models/mpesa_import_view_model.dart';
 
 class StatementTypeSelector extends StatelessWidget {
@@ -17,7 +18,7 @@ class StatementTypeSelector extends StatelessWidget {
     final theme = Theme.of(context);
     return Consumer<MpesaImportViewModel>(
       builder: (context, provider, child) {
-        final selected = items.where((item) => item.title == provider.statementType,).single;
+        final selected = items.where((item) => item.title == provider.statementType,).firstOrNull;
         return Container(
           decoration:BoxDecoration(
             color: theme.colorScheme.surface,
@@ -37,20 +38,28 @@ class StatementTypeSelector extends StatelessWidget {
                       TextSpan(text: '(Select M-Pesa account clasification)', style: TextStyle(fontSize: 12)),
                     ])
                   ),
-                  Container(
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey, ),
-                        borderRadius: BorderRadius.circular(2),
-                        color: Colors.white,
+                  Skeletonizer(
+                    enabled: selected==null,
+                    effect: ShimmerEffect(
+                      baseColor: Colors.grey.shade300,
+                      highlightColor: Colors.grey.shade100,
+                      duration: const Duration(seconds: 1)
                     ),
-                    padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                    child: Text.rich(
-                      TextSpan(children: [
-                        TextSpan(text: '● ', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: theme.colorScheme.secondary)),
-                        TextSpan(text: 'Selected: ', style: TextStyle(fontSize: 12)),
-                        TextSpan(text: '${selected.title} • ', style: TextStyle(fontSize: 12,fontWeight: FontWeight.w700)),
-                        TextSpan(text: 'Auto-maps to Till Revenue GL 4010', style: TextStyle(fontSize: 12,)),
-                      ])
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(color: Colors.grey, ),
+                          borderRadius: BorderRadius.circular(2),
+                          color: Colors.white,
+                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                      child: Text.rich(
+                        TextSpan(children: [
+                          TextSpan(text: '● ', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: theme.colorScheme.secondary)),
+                          TextSpan(text: 'Selected: ', style: TextStyle(fontSize: 12)),
+                          TextSpan(text: '${selected?.title} • ', style: TextStyle(fontSize: 12,fontWeight: FontWeight.w700)),
+                          TextSpan(text: 'Auto-maps to Till Revenue GL 4010', style: TextStyle(fontSize: 12,)),
+                        ])
+                      ),
                     ),
                   )
                 ],

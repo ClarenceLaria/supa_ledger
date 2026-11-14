@@ -143,8 +143,9 @@ class MpesaImportViewModel extends ChangeNotifier{
     notifyListeners();
   }
 
-    void setStatementType(String value) {
-    _statementType = value;
+  void setStatementType(String value) {
+    if(_statementType == value) {_statementType = null;}
+    else {_statementType = value;}
     notifyListeners();
   }
 
