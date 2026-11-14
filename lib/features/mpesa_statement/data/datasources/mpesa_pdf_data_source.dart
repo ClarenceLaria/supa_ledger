@@ -1,12 +1,15 @@
 import 'package:supa_ledger/features/accounts/domain/mpesa_transaction.dart';
 import 'package:supa_ledger/features/mpesa_statement/data/parsers/mpesa_parser.dart';
+import 'package:supa_ledger/features/mpesa_statement/data/parsers/mpesa_till_statement_parser.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
 class MpesaPdfDataSource {
-  final MpesaStatementParser parser;
+  final MpesaStatementParser? parser;
+  final MpesaTillStatementParser? tillParser;
 
   const MpesaPdfDataSource({
-    required this.parser,
+    this.parser,
+    this.tillParser,
   });
 
   Future<List<MpesaTransaction>> extractText(PdfDocument unlockedPdf) async {
@@ -15,9 +18,9 @@ class MpesaPdfDataSource {
 
       final lines = extractor.extractTextLines();
 
-      final transactions = parser.parse(lines);
+      final transactions = parser?.parse(lines);
 
-      return transactions;
+      return transactions!;
     }  catch (e) {
       throw Exception('M-Pesa extraction failed: $e');
     } finally {
@@ -25,15 +28,15 @@ class MpesaPdfDataSource {
     }
   }
 
-  Future<List<TextLine>> extractTillText(PdfDocument unlockedPdf) async {
+  Future<List<MpesaTillTransaction>> extractTillText(PdfDocument unlockedPdf) async {
     try {
       PdfTextExtractor extractor = PdfTextExtractor(unlockedPdf);
 
       final lines = extractor.extractTextLines();
 
-      // final transactions = parser.parse(lines);
+      final transactions = tillParser?.parse(lines);
 
-      return lines;
+      return transactions!;
     }  catch (e) {
       throw Exception('M-Pesa extraction failed: $e');
     } finally {

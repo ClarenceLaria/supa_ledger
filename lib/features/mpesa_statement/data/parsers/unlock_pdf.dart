@@ -22,7 +22,7 @@ Future<PdfDocument> unlockPDF(String password, String path) async {
   return PdfDocument(inputBytes: unlockedBytes);
 }
 
-Future<List<int>> _readDocumentData(String path) async {
+Future<List<int>> readDocumentData(String path) async {
   final ByteData data = await rootBundle.load(path);
   return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
 }

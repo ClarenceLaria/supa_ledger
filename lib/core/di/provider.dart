@@ -9,6 +9,7 @@ import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/ad
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/charts_of_accounts.dart';
 import 'package:supa_ledger/features/mpesa_statement/data/datasources/mpesa_pdf_data_source.dart';
 import 'package:supa_ledger/features/mpesa_statement/data/parsers/mpesa_parser.dart';
+import 'package:supa_ledger/features/mpesa_statement/data/parsers/mpesa_till_statement_parser.dart';
 import 'package:supa_ledger/features/mpesa_statement/data/repositories/mpesa_import_repository_impl.dart';
 import 'package:supa_ledger/features/mpesa_statement/domain/repositories/mpesa_import_repository.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/view_models/mpesa_import_view_model.dart';
@@ -47,7 +48,9 @@ Widget provideAppDependencies({
 
       //Mpesa statement parser
       Provider(create: (_) => MpesaStatementParser(),),
+      Provider(create: (_) => MpesaTillStatementParser(),),
       ProxyProvider<MpesaStatementParser, MpesaPdfDataSource>(update: (_, parser, _) => MpesaPdfDataSource(parser: parser)),
+      ProxyProvider<MpesaTillStatementParser, MpesaPdfDataSource>(update: (_, tillParser, _) => MpesaPdfDataSource(tillParser: tillParser)),
       ProxyProvider<MpesaPdfDataSource, MpesaImportRepository>(update: (_, datasource, _) => MpesaImportRepositoryImpl(dataSource: datasource)),
       ChangeNotifierProxyProvider<MpesaImportRepository, MpesaImportViewModel>(
         create: (context) => MpesaImportViewModel(repository: context.read<MpesaImportRepository>(),),

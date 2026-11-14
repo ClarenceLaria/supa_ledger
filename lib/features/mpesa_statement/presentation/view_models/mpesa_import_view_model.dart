@@ -77,7 +77,9 @@ class MpesaImportViewModel extends ChangeNotifier{
   }
 
   List<TextLine> _textLines = [];
+  List<MpesaTillTransaction> _tillTxn = [];
   List<TextLine> get textLines => _textLines;
+  List<MpesaTillTransaction> get tillTxn => _tillTxn;
    
   Future<void> importTillStatement() async {
     if (_isImporting) return;
@@ -90,16 +92,22 @@ class MpesaImportViewModel extends ChangeNotifier{
     final pdf = PdfDocument(inputBytes: pdfBytes);
 
     try{
-      final lines = await repository.extractTillTransactions(pdf);
-      _textLines = lines;
-      for (final line in lines) {
-        print(
-          '${line.bounds.top} | '
-          '${line.bounds.left} | '
-          '${line.text} | '
-          '${line.pageIndex}'
-        );
+      final txns = await repository.extractTillTransactions(pdf);
+      // _textLines = lines;
+      // for (final line in lines) {
+      //   print(
+      //     'Page: ${line.pageIndex} | '
+      //     'Y: ${line.bounds.top.toStringAsFixed(2)} | '
+      //     'X: ${line.bounds.left.toStringAsFixed(2)} | '
+      //     'Width: ${line.bounds.width.toStringAsFixed(2)} | '
+      //     'Text: ${line.text}',
+      //   );
+      // }
+
+      for(final txn in txns) {
+        print(txn.toString());
       }
+      _tillTxn = txns;
     }catch (error, stackTrace) {
       debugPrint('M-Pesa import failed: $error');
       debugPrintStack(stackTrace: stackTrace);

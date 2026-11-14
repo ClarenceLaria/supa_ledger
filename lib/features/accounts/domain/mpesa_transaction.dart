@@ -17,7 +17,7 @@ class MpesaTransaction {
     required this.balanceAmount,
   });
 
-  double get transactionAmountCents =>
+  double get transactionAmount =>
       paidInAmount > 0 ? paidInAmount : withdrawnAmount;
 
   bool get isMoneyReceived => paidInAmount > 0;
@@ -63,7 +63,7 @@ class MpesaTillTransaction {
     required this.otherParty,
   });
 
-  double get transactionAmountCents =>
+  double get transactionAmount =>
       paidInAmount > 0 ? paidInAmount : withdrawnAmount;
 
   bool get isMoneyReceived => paidInAmount > 0;
@@ -76,12 +76,14 @@ class MpesaTillTransaction {
     
   @override
   String toString() {
-    return 'MpesaTransaction('
+    return 'MpesaTillTransaction('
         'receipt: $receiptNumber, '
         'details: $details, '
         'paidIn: $paidInAmount, '
         'withdrawn: $withdrawnAmount, '
-        'balance: $balanceAmount'
+        'balance: $balanceAmount, '
+        'balance: $transactionType, '
+        'balance: $otherParty'
         ')';
   }
 }
