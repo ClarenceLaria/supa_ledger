@@ -35,13 +35,14 @@ class MpesaImportViewModel extends ChangeNotifier{
   String? _selectedFileSize;
   String? _password; 
   String? _fileError; 
+  String? _statementType;
 
   String? get selectedFileName => _selectedFileName;
   String? get selectedFileSize => _selectedFileSize;
   String? get selectedFilePath => _selectedFilePath;
   String? get password => _password;
   String? get fileError => _fileError;
-
+  String? get statementType => _statementType;
   Future<void> importStatement() async{
     if (_isImporting) return;
     _isImporting = true;
@@ -93,16 +94,6 @@ class MpesaImportViewModel extends ChangeNotifier{
 
     try{
       final txns = await repository.extractTillTransactions(pdf);
-      // _textLines = lines;
-      // for (final line in lines) {
-      //   print(
-      //     'Page: ${line.pageIndex} | '
-      //     'Y: ${line.bounds.top.toStringAsFixed(2)} | '
-      //     'X: ${line.bounds.left.toStringAsFixed(2)} | '
-      //     'Width: ${line.bounds.width.toStringAsFixed(2)} | '
-      //     'Text: ${line.text}',
-      //   );
-      // }
 
       for(final txn in txns) {
         print(txn.toString());
@@ -149,6 +140,11 @@ class MpesaImportViewModel extends ChangeNotifier{
 
   void setPassword(String value) {
     _password = value;
+    notifyListeners();
+  }
+
+    void setStatementType(String value) {
+    _statementType = value;
     notifyListeners();
   }
 
