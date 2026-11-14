@@ -4,6 +4,7 @@ import 'package:supa_ledger/widgets/journalentry/extraction_summary.dart';
 import 'package:supa_ledger/widgets/journalentry/pdf_password_and_action.dart';
 import 'package:supa_ledger/widgets/journalentry/pdf_selector_box.dart';
 import 'package:supa_ledger/widgets/journalentry/pdf_selector_header.dart';
+import 'package:supa_ledger/widgets/journalentry/statement_type_selector.dart';
 
 class PdfStatementSelector extends StatelessWidget {
   const PdfStatementSelector({super.key});
@@ -31,6 +32,8 @@ class PdfStatementSelector extends StatelessWidget {
             color: Colors.grey.shade300,
           ),
 
+          const SizedBox(height: 16),
+          StatementTypeSelector(),
           const SizedBox(height: 16),
 
           Row(

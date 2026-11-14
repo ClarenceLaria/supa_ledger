@@ -15,7 +15,7 @@ class PdfSelectorBox extends StatelessWidget {
         return DottedBorder(
           options: RoundedRectDottedBorderOptions(
             radius: Radius.circular(10),
-            color: Colors.grey,
+            color: provider.selectedFilePath != null ? Colors.green : Colors.grey,
             dashPattern: [10, 5],
           ),
           child: Container(
