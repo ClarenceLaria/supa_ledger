@@ -1,8 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:supa_ledger/features/accounts/domain/mpesa_transaction.dart';
 import 'package:supa_ledger/features/mpesa_statement/data/parsers/unlock_pdf.dart';
 import 'package:supa_ledger/features/mpesa_statement/domain/repositories/mpesa_import_repository.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:syncfusion_flutter_pdf/pdf.dart';
 
 class MpesaImportViewModel extends ChangeNotifier{
   final MpesaImportRepository repository;
@@ -71,6 +74,41 @@ class MpesaImportViewModel extends ChangeNotifier{
     _transactions = [];
     _errorMessage = null;
     notifyListeners();
+  }
+
+  List<TextLine> _textLines = [];
+  List<TextLine> get textLines => _textLines;
+   
+  Future<void> importTillStatement() async {
+    if (_isImporting) return;
+    _isImporting = true;
+    _errorMessage = null;
+    _transactions = [];
+    notifyListeners();
+
+    final List<int> pdfBytes = await File(_selectedFilePath!).readAsBytes();
+    final pdf = PdfDocument(inputBytes: pdfBytes);
+
+    try{
+      final lines = await repository.extractTillTransactions(pdf);
+      _textLines = lines;
+      for (final line in lines) {
+        print(
+          '${line.bounds.top} | '
+          '${line.bounds.left} | '
+          '${line.text} | '
+          '${line.pageIndex}'
+        );
+      }
+    }catch (error, stackTrace) {
+      debugPrint('M-Pesa import failed: $error');
+      debugPrintStack(stackTrace: stackTrace);
+
+      _errorMessage = 'Error Extracting textlines';
+    } finally{
+      _isImporting = false;
+      notifyListeners();
+    }
   }
 
   Future<void> pickPdfFile() async {

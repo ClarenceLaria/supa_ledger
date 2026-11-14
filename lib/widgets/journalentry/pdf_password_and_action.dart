@@ -46,7 +46,7 @@ class PdfPasswordAndAction extends StatelessWidget {
                 CustomFilledButton(
                   btnText: 'Decrypt & Parse Transactions',
                   icon: Icons.storage_outlined,
-                  onPressed: provider.importStatement,
+                  onPressed: provider.importTillStatement,
                 ),
               ],
             ),

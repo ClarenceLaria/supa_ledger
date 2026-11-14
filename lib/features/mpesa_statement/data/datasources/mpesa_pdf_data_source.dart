@@ -24,4 +24,20 @@ class MpesaPdfDataSource {
       unlockedPdf.dispose();
     }
   }
+
+  Future<List<TextLine>> extractTillText(PdfDocument unlockedPdf) async {
+    try {
+      PdfTextExtractor extractor = PdfTextExtractor(unlockedPdf);
+
+      final lines = extractor.extractTextLines();
+
+      // final transactions = parser.parse(lines);
+
+      return lines;
+    }  catch (e) {
+      throw Exception('M-Pesa extraction failed: $e');
+    } finally {
+      unlockedPdf.dispose();
+    }
+  }
 }

@@ -15,4 +15,9 @@ class MpesaImportRepositoryImpl implements MpesaImportRepository{
   Future<List<MpesaTransaction>> extractTransactions(PdfDocument unlockedPdf) async {
     return await dataSource.extractText(unlockedPdf);
   }
+
+  @override
+  Future<List<TextLine>> extractTillTransactions(PdfDocument statement) async {
+    return await dataSource.extractTillText(statement); 
+  }
 }
