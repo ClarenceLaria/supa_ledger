@@ -39,3 +39,49 @@ class MpesaTransaction {
         ')';
   }
 }
+
+class MpesaTillTransaction {
+  final String receiptNumber;
+  final DateTime completionTime;
+  final String details;
+  final String transactionStatus;
+  final double paidInAmount;
+  final double withdrawnAmount;
+  final double balanceAmount;
+  final String transactionType;
+  final String otherParty;
+
+  const MpesaTillTransaction({
+    required this.receiptNumber,
+    required this.completionTime,
+    required this.details,
+    required this.transactionStatus,
+    required this.paidInAmount,
+    required this.withdrawnAmount,
+    required this.balanceAmount,
+    required this.transactionType,
+    required this.otherParty,
+  });
+
+  double get transactionAmountCents =>
+      paidInAmount > 0 ? paidInAmount : withdrawnAmount;
+
+  bool get isMoneyReceived => paidInAmount > 0;
+
+  bool get isMoneyWithdrawn => withdrawnAmount > 0;
+
+  bool get hasMissingDescription =>
+    details.trim().isEmpty ||
+    details == 'Description unavailable';
+    
+  @override
+  String toString() {
+    return 'MpesaTransaction('
+        'receipt: $receiptNumber, '
+        'details: $details, '
+        'paidIn: $paidInAmount, '
+        'withdrawn: $withdrawnAmount, '
+        'balance: $balanceAmount'
+        ')';
+  }
+}
