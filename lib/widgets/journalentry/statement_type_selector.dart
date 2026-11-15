@@ -18,7 +18,7 @@ class StatementTypeSelector extends StatelessWidget {
     final theme = Theme.of(context);
     return Consumer<MpesaImportViewModel>(
       builder: (context, provider, child) {
-        final selected = items.where((item) => item.title == provider.statementType,).firstOrNull;
+        final selected = items.where((item) => item.value == provider.statementType,).firstOrNull;
         return Container(
           decoration:BoxDecoration(
             color: theme.colorScheme.surface,
@@ -69,9 +69,9 @@ class StatementTypeSelector extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: List.generate(items.length, ((index) {
                   final item = items[index];
-                  final isSelected = provider.statementType == item.title;
+                  final isSelected = provider.statementType == item.value;
                   return GestureDetector(
-                    onTap: (){provider.setStatementType(item.title);},
+                    onTap: (){provider.setStatementType(item.value);},
                     child: Container(
                       width: 215,
                       decoration: BoxDecoration(
