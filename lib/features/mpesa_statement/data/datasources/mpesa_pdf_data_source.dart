@@ -38,7 +38,7 @@ class MpesaPdfDataSource {
 
       return transactions!;
     }  catch (e) {
-      throw Exception('M-Pesa extraction failed: $e');
+      throw Exception('M-Pesa Till extraction failed: $e');
     } finally {
       unlockedPdf.dispose();
     }

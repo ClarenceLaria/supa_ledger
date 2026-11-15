@@ -17,18 +17,18 @@ class PdfPasswordAndAction extends StatelessWidget {
         return Column(
           children: [
             PdfPasswordField(),
-        
+
             const SizedBox(height: 16),
-        
+
             Row(
               children: [
                 Expanded(
                   child: Row(
                     children: [
                       TableCheckbox(isChecked: true),
-        
+
                       const SizedBox(width: 6),
-        
+
                       Expanded(
                         child: Text(
                           'Auto-map narration to Chart of Accounts '
@@ -41,17 +41,17 @@ class PdfPasswordAndAction extends StatelessWidget {
                     ],
                   ),
                 ),
-        
+
                 const SizedBox(width: 12),
-        
+
                 CustomFilledButton(
                   btnText: 'Decrypt & Parse Transactions',
                   icon: Icons.storage_outlined,
                   onPressed: () async {
                     final statementType = provider.statementType?.trim().toLowerCase();
-                    debugPrint('Selected statement type: "$statementType"');
+
                     // 1. Validate statement type.
-                    if (provider.statementType == null || provider.statementType!.isEmpty) {
+                    if (statementType == null || statementType.isEmpty) {
                       toast(
                         context,
                         isError: true,
@@ -59,51 +59,63 @@ class PdfPasswordAndAction extends StatelessWidget {
                       );
                       return;
                     }
+
                     // 2. Validate PDF selection.
                     if (provider.selectedFilePath == null || provider.selectedFilePath!.isEmpty) {
-                      toast( context, isError: true, text: 'Kindly select a PDF statement',);
+                      toast(context,isError: true,text: 'Kindly select a PDF statement',);
                       return;
                     }
-                    
+
                     // 3. Route to the appropriate import method.
-                    switch (provider.statementType) {
+                    switch (statementType) {
                       case 'till':
                         await provider.importTillStatement();
                         break;
 
                       case 'phone':
-                        // Personal M-Pesa statements require a password.
                         if (provider.password == null || provider.password!.trim().isEmpty) {
-                          toast( context, isError: true, text: 'Password is required',);
+                          toast(context,isError: true,text: 'Password is required',);
                           return;
                         }
                         await provider.importStatement();
                         break;
 
-                      case 'pochi':
-                        toast(context,isError: true,text: 'Pochi la Biashara import is not yet supported',);
-                        break;
+                      case 'pochi':toast(context,isError: true,text: 'Pochi la Biashara import is not yet supported',);
+                        return;
 
-                      case 'paybill':
-                        toast(context,isError: true,text: 'Paybill import is not yet supported',);
-                        break;
+                      case 'paybill':toast(context,isError: true,text: 'Paybill import is not yet supported',);
+                        return;
 
-                      default: toast(context,isError: true,text: 'Unsupported statement type',);
+                      default:
+                        debugPrint(
+                          'Unsupported statement type received: "$statementType"',
+                        );
+                        toast(context,isError: true,text: 'Unsupported statement type: $statementType',);
+                        return;
                     }
+
                     if (!context.mounted) return;
 
+                    // 4. Check whether the ViewModel encountered an error.
                     if (provider.errorMessage != null &&
                         provider.errorMessage!.isNotEmpty) {
-                      toast(context,isError: true,text: provider.errorMessage!,);
+                      toast(
+                        context,
+                        isError: true,
+                        text: provider.errorMessage!,
+                      );
+                      return; // Important: do not show success after failure.
                     }
-                    toast(context, text:"Transactions extracted successfully");
+
+                    // 5. Show success only when the import completed without an error.
+                    toast(context, text: 'Transactions extracted successfully');
                   },
                 ),
               ],
             ),
           ],
         );
-      }
+      },
     );
   }
 }

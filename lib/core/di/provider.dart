@@ -49,8 +49,7 @@ Widget provideAppDependencies({
       //Mpesa statement parser
       Provider(create: (_) => MpesaStatementParser(),),
       Provider(create: (_) => MpesaTillStatementParser(),),
-      ProxyProvider<MpesaStatementParser, MpesaPdfDataSource>(update: (_, parser, _) => MpesaPdfDataSource(parser: parser)),
-      ProxyProvider<MpesaTillStatementParser, MpesaPdfDataSource>(update: (_, tillParser, _) => MpesaPdfDataSource(tillParser: tillParser)),
+      ProxyProvider2<MpesaStatementParser, MpesaTillStatementParser, MpesaPdfDataSource>(update: (_, parser, tillParser, _) => MpesaPdfDataSource(parser: parser, tillParser: tillParser)),
       ProxyProvider<MpesaPdfDataSource, MpesaImportRepository>(update: (_, datasource, _) => MpesaImportRepositoryImpl(dataSource: datasource)),
       ChangeNotifierProxyProvider<MpesaImportRepository, MpesaImportViewModel>(
         create: (context) => MpesaImportViewModel(repository: context.read<MpesaImportRepository>(),),
