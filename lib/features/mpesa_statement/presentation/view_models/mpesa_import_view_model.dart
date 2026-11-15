@@ -43,6 +43,7 @@ class MpesaImportViewModel extends ChangeNotifier{
   String? get password => _password;
   String? get fileError => _fileError;
   String? get statementType => _statementType;
+
   Future<void> importStatement() async{
     if (_isImporting) return;
     _isImporting = true;
@@ -63,6 +64,7 @@ class MpesaImportViewModel extends ChangeNotifier{
 
       _errorMessage = 'Unable to extract transactions. '
           'Please check the PDF statement and try again.';
+      notifyListeners();
     } finally {
       _isImporting = false;
       notifyListeners();
@@ -103,7 +105,7 @@ class MpesaImportViewModel extends ChangeNotifier{
       debugPrint('M-Pesa import failed: $error');
       debugPrintStack(stackTrace: stackTrace);
 
-      _errorMessage = 'Error Extracting textlines';
+      _errorMessage = 'Unable to extract transactions.';
     } finally{
       _isImporting = false;
       notifyListeners();
