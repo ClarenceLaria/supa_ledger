@@ -8,7 +8,7 @@ class JournalEntryLines extends Table {
 
   IntColumn get journalEntryId => integer().references(JournalEntries, #id, onDelete: KeyAction.restrict)();
 
-  IntColumn get contactId => integer().references(Contacts, #id, onDelete: KeyAction.restrict)();
+  IntColumn get contactId => integer().nullable().references(Contacts, #id, onDelete: KeyAction.restrict)();
 
   IntColumn get accountId => integer().references(Accounts, #id, onDelete: KeyAction.restrict)();
 
