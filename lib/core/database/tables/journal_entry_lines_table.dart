@@ -1,11 +1,14 @@
 import 'package:drift/drift.dart';
 import 'package:supa_ledger/core/database/tables/account_table.dart';
+import 'package:supa_ledger/core/database/tables/contacts_table.dart';
 import 'package:supa_ledger/core/database/tables/journal_entries_table.dart';
 
 class JournalEntryLines extends Table {
   IntColumn get id => integer().autoIncrement()();
 
   IntColumn get journalEntryId => integer().references(JournalEntries, #id, onDelete: KeyAction.restrict)();
+
+  IntColumn get contactId => integer().references(Contacts, #id, onDelete: KeyAction.restrict)();
 
   IntColumn get accountId => integer().references(Accounts, #id, onDelete: KeyAction.restrict)();
 
