@@ -21,7 +21,11 @@ class JournalEntries extends Table{
 
   DateTimeColumn get postedAt => dateTime().nullable()();
 
-  IntColumn get reversedByEntryId => integer().nullable()();
+  IntColumn get reversesEntryId => integer().nullable()();
+
+  TextColumn get reversalReason => text().nullable()();
+
+  BoolColumn get isReversed => boolean().withDefault(const Constant(false))();
 
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 

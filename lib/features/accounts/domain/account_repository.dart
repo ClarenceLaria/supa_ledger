@@ -15,4 +15,8 @@ abstract interface class AccountRepository {
   Future<void> addAccount(LedgerAccount account);
 
   Future<void> deleteAccount(int accountId);
+
+  // Future<void> recalculateAccountBalance(int accountId);
+
+  // Future<void> recalculateAllAccountBalance();
 }
