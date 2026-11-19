@@ -25,7 +25,7 @@ class PdfPasswordAndAction extends StatelessWidget {
                 Expanded(
                   child: Row(
                     children: [
-                      TableCheckbox(isChecked: true),
+                      TableCheckbox(value: true,onChanged: (val){},),
 
                       const SizedBox(width: 6),
 

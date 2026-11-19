@@ -191,6 +191,7 @@ class MpesaImportViewModel extends ChangeNotifier{
     _selectedFileSize = null;
     _password = null;
     textController.clear();
+    resetPagination();
     notifyListeners();
   }
 

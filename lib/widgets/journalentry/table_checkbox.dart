@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
 class TableCheckbox extends StatelessWidget {
-  final bool isChecked;
+  final bool value;
+  final Function(bool?)? onChanged;
 
   const TableCheckbox({
     super.key,
-    required this.isChecked,
+    required this.value,
+    required this.onChanged,
   });
 
   @override
@@ -14,8 +16,8 @@ class TableCheckbox extends StatelessWidget {
 
     return Checkbox(
       activeColor: theme.secondary,
-      value: isChecked, 
-      onChanged: (bool? value){},
+      value: value, 
+      onChanged: onChanged,
     );
   }
 }
