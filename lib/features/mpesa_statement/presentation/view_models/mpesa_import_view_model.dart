@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_review_item.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_transaction.dart';
 import 'package:supa_ledger/features/mpesa_statement/data/parsers/unlock_pdf.dart';
 import 'package:supa_ledger/features/mpesa_statement/domain/repositories/mpesa_import_repository.dart';
@@ -22,13 +23,51 @@ class MpesaImportViewModel extends ChangeNotifier{
   String? get errorMessage => _errorMessage;
   List<MpesaTransaction> get transactions => _transactions;
 
-  bool get hasTransactions => _transactions.isNotEmpty;
-  int get transactionCount => _transactions.length;
+  //pagination
+  int _currentPage = 1;
+  final int _take = 6;
+  int get take => _take;
+  int get currentPage => _currentPage; 
+
+  int get totalPages => (reviewTransactions.length / _take).ceil();
+  int get transactionCount => reviewTransactions.length;
+  bool get hasTransactions => reviewTransactions.isNotEmpty;
+  double get totalPaidIn => reviewTransactions.fold(
+    0.0,
+    (total, transaction) => total + transaction.paidInAmount,
+  );
+  double get totalWithdrawn => reviewTransactions.fold(
+    0.0,
+    (total, transaction) => total + transaction.withdrawnAmount,
+  );
+  double get totalTransactionValue => reviewTransactions.fold(
+    0.0,
+    (total, transaction) => total + transaction.amount,
+  );
   int get missingDescriptionCount => _transactions.where((transaction) => transaction.details == 'Description unavailable',).length;
-  double get totalPaidIn => _transactions.fold(0.0, (total, transaction) => total + transaction.paidInAmount);
-  double get totalWithdrawn => _transactions.fold(0.0, (total, transaction) => total + transaction.withdrawnAmount);
   DateTime get startingDate => _transactions[_transactions.length-1].completionTime;
   DateTime get endDate => _transactions[0].completionTime;
+
+  List<MpesaReviewItem> get reviewTransactions {
+    if (_statementType == 'till') {
+      return _tillTxn
+          .map(MpesaReviewItem.fromTillTransaction)
+          .toList();
+    }
+
+    return _transactions
+        .map(MpesaReviewItem.fromCustomerTransaction)
+        .toList();
+  }
+
+  List<MpesaReviewItem> get paginatedReviewTransactions {
+    final skip = (_currentPage - 1) * _take;
+
+    return reviewTransactions
+        .skip(skip)
+        .take(_take)
+        .toList();
+  } 
 
   String? _selectedFileName;
   String? _selectedFilePath; 
@@ -57,7 +96,6 @@ class MpesaImportViewModel extends ChangeNotifier{
       final extractedTransactions = await repository.extractTransactions(unlockedPdf);
 
       _transactions = extractedTransactions;
-      _paginatedTransactions = _transactions.take(6).toList();
     } catch (error, stackTrace){
       debugPrint('M-Pesa import failed: $error');
       debugPrintStack(stackTrace: stackTrace);
@@ -101,7 +139,6 @@ class MpesaImportViewModel extends ChangeNotifier{
         print(txn.toString());
       }
       _tillTxn = txns;
-      _paginatedTillTransactions = _tillTxn.take(6).toList();
     }catch (error, stackTrace) {
       debugPrint('M-Pesa import failed: $error');
       debugPrintStack(stackTrace: stackTrace);
@@ -159,28 +196,21 @@ class MpesaImportViewModel extends ChangeNotifier{
     notifyListeners();
   }
 
-  int _currentPage = 1;
-  final int _take = 6;
-  List<MpesaTransaction> _paginatedTransactions  = [];
-  List<MpesaTillTransaction> _paginatedTillTransactions  = [];
-  
-  int get take => _take;
-  int get currentPage => _currentPage; 
-  int get totalPages => (_transactions.length/take).ceil();
-  List<MpesaTransaction> get paginatedTransactions => _paginatedTransactions;
-  List<MpesaTillTransaction> get paginatedTillTransactions => _paginatedTillTransactions;
-
   void previousPage() {
     if (_currentPage <= 1) return;
 
-    nextPage(_currentPage - 1);
+    _currentPage --;
+    notifyListeners();
   }
 
   void nextPage(int page){
-    if(page > totalPages) return;
-    int skip = (page - 1) * take;
+    if(page < 1 || page > totalPages) return;
     _currentPage = page;
-    _paginatedTransactions = _transactions.skip(skip).take(take).toList();
+    notifyListeners();
+  }
+  
+  void resetPagination() {
+    _currentPage = 1;
     notifyListeners();
   }
 }

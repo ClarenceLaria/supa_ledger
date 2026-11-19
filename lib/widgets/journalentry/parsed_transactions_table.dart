@@ -27,7 +27,7 @@ class _ParsedTransactionsTableState extends State<ParsedTransactionsTable> {
 
     return Consumer<MpesaImportViewModel>(
       builder: (context, provider, child) {
-        final transactions = provider.paginatedTransactions;
+        final transactions = provider.paginatedReviewTransactions;
         print(transactions);
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20.0),
