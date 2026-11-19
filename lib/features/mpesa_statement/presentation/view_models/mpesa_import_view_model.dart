@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_review_item.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_transaction.dart';
 import 'package:supa_ledger/features/mpesa_statement/data/parsers/unlock_pdf.dart';
@@ -15,6 +16,7 @@ class MpesaImportViewModel extends ChangeNotifier{
     required this.repository,
   });
 
+  final TextEditingController textController = TextEditingController();
   bool _isImporting = false;
   String? _errorMessage;
   List<MpesaTransaction> _transactions = [];
@@ -101,7 +103,7 @@ class MpesaImportViewModel extends ChangeNotifier{
       debugPrintStack(stackTrace: stackTrace);
 
       _errorMessage = 'Unable to extract transactions. '
-          'Please check the PDF statement and try again.';
+          'Please check the PDF statement/ Password.';
       notifyListeners();
     } finally {
       _isImporting = false;
@@ -117,9 +119,7 @@ class MpesaImportViewModel extends ChangeNotifier{
     notifyListeners();
   }
 
-  List<TextLine> _textLines = [];
   List<MpesaTillTransaction> _tillTxn = [];
-  List<TextLine> get textLines => _textLines;
   List<MpesaTillTransaction> get tillTxn => _tillTxn;
    
   Future<void> importTillStatement() async {
@@ -134,10 +134,6 @@ class MpesaImportViewModel extends ChangeNotifier{
 
     try{
       final txns = await repository.extractTillTransactions(pdf);
-
-      for(final txn in txns) {
-        print(txn.toString());
-      }
       _tillTxn = txns;
     }catch (error, stackTrace) {
       debugPrint('M-Pesa import failed: $error');
@@ -193,6 +189,8 @@ class MpesaImportViewModel extends ChangeNotifier{
     _selectedFilePath = null;
     _selectedFileName = null;
     _selectedFileSize = null;
+    _password = null;
+    textController.clear();
     notifyListeners();
   }
 
@@ -212,5 +210,11 @@ class MpesaImportViewModel extends ChangeNotifier{
   void resetPagination() {
     _currentPage = 1;
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    textController.dispose();
+    super.dispose();
   }
 }

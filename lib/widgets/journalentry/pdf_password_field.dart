@@ -10,15 +10,8 @@ class PdfPasswordField extends StatefulWidget {
 }
 
 class _PdfPasswordFieldState extends State<PdfPasswordField> {
-  final TextEditingController _passwordController = TextEditingController();
-
   bool _isObscured = true;
 
-  @override
-  void dispose() {
-    _passwordController.dispose();
-    super.dispose();
-  }
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -85,7 +78,7 @@ class _PdfPasswordFieldState extends State<PdfPasswordField> {
                 height: 38,
                 child: TextField(
                   onChanged: provider.setPassword,
-                  controller: _passwordController,
+                  controller: provider.textController,
                   obscureText: _isObscured,
                   style: theme.textTheme.bodySmall,
                   decoration: InputDecoration(
