@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:supa_ledger/features/accounts/domain/mpesa_transaction.dart';
+import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_transaction.dart';
 import 'package:supa_ledger/features/mpesa_statement/data/parsers/unlock_pdf.dart';
 import 'package:supa_ledger/features/mpesa_statement/domain/repositories/mpesa_import_repository.dart';
 import 'package:file_picker/file_picker.dart';
@@ -101,6 +101,7 @@ class MpesaImportViewModel extends ChangeNotifier{
         print(txn.toString());
       }
       _tillTxn = txns;
+      _paginatedTillTransactions = _tillTxn.take(6).toList();
     }catch (error, stackTrace) {
       debugPrint('M-Pesa import failed: $error');
       debugPrintStack(stackTrace: stackTrace);
@@ -161,12 +162,14 @@ class MpesaImportViewModel extends ChangeNotifier{
   int _currentPage = 1;
   final int _take = 6;
   List<MpesaTransaction> _paginatedTransactions  = [];
+  List<MpesaTillTransaction> _paginatedTillTransactions  = [];
   
   int get take => _take;
   int get currentPage => _currentPage; 
   int get totalPages => (_transactions.length/take).ceil();
   List<MpesaTransaction> get paginatedTransactions => _paginatedTransactions;
-  
+  List<MpesaTillTransaction> get paginatedTillTransactions => _paginatedTillTransactions;
+
   void previousPage() {
     if (_currentPage <= 1) return;
 

@@ -1,4 +1,4 @@
-import 'package:supa_ledger/features/accounts/domain/mpesa_transaction.dart';
+import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_transaction.dart';
 import 'package:supa_ledger/features/mpesa_statement/data/parsers/mpesa_parser.dart';
 import 'package:supa_ledger/features/mpesa_statement/data/parsers/mpesa_till_statement_parser.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';

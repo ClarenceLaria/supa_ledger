@@ -1,5 +1,5 @@
 
-import 'package:supa_ledger/features/accounts/domain/mpesa_transaction.dart';
+import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_transaction.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
 class MpesaTillStatementParser {
