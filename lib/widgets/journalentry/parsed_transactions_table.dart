@@ -8,6 +8,7 @@ import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_r
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/classification_dropdown.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/double_entry_preview.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/header_cell.dart';
+import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/money_flow_widget.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_details.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_tbl_footer.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_tbl_top_bar.dart';
@@ -293,36 +294,10 @@ class _ParsedTransactionsTableState
         ),
 
         // Inflow
-        _bodyCell(
-          Text(
-            transaction.paidInAmount == 0
-                ? '-'
-                : _formatCurrency(transaction.paidInAmount),
-            textAlign: TextAlign.right,
-            style: TextStyle(
-              color: transaction.paidInAmount > 0
-                  ? Colors.green.shade700
-                  : null,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
+        _bodyCell(MoneyFlowWidget(amount: transaction.paidInAmount, color: Colors.green.shade700),),
 
         // Outflow
-        _bodyCell(
-          Text(
-            transaction.withdrawnAmount == 0
-                ? '-'
-                : _formatCurrency(transaction.withdrawnAmount),
-            textAlign: TextAlign.right,
-            style: TextStyle(
-              color: transaction.withdrawnAmount > 0
-                  ? Colors.red.shade700
-                  : null,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
+        _bodyCell(MoneyFlowWidget(amount: transaction.withdrawnAmount, color: Colors.red.shade700),),
 
         // Accounting intent
         _bodyCell(
@@ -387,12 +362,5 @@ class _ParsedTransactionsTableState
       ),
       child: child,
     );
-  }
-
-  String _formatCurrency(double amount) {
-    return NumberFormat.currency(
-      symbol: 'KES ',
-      decimalDigits: 2,
-    ).format(amount);
   }
 }
