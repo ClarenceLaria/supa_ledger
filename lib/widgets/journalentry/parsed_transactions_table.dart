@@ -7,11 +7,10 @@ import 'package:supa_ledger/features/mpesa_statement/presentation/view_models/mp
 import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_review_item.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/classification_dropdown.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/double_entry_preview.dart';
+import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/header_cell.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_details.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_tbl_footer.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_tbl_top_bar.dart';
-import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/selected_ids_stats_shower.dart';
-import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/showing_counter.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/status_badge.dart';
 import 'package:supa_ledger/widgets/journalentry/table_checkbox.dart';
 
@@ -191,14 +190,14 @@ class _ParsedTransactionsTableState
               }
             });
           },),
-        _headerCell('RECEIPT / TIME'),
-        _headerCell('NARRATIVE / PARTY'),
-        _headerCell('INFLOW (KES)', align: TextAlign.right),
-        _headerCell('OUTFLOW (KES)', align: TextAlign.right),
-        _headerCell('ACCOUNTING INTENT / CLASSIFICATION'),
-        _headerCell('DOUBLE-ENTRY PREVIEW (DR / CR)'),
-        _headerCell('STATUS'),
-        _headerCell('ACTION'),
+        HeaderCell(text: 'RECEIPT / TIME'),
+        HeaderCell(text: 'NARRATIVE / PARTY'),
+        HeaderCell(text: 'INFLOW (KES)', textAlign: TextAlign.right),
+        HeaderCell(text: 'OUTFLOW (KES)', textAlign: TextAlign.right),
+        HeaderCell(text: 'ACCOUNTING INTENT / CLASSIFICATION'),
+        HeaderCell(text: 'DOUBLE-ENTRY PREVIEW (DR / CR)'),
+        HeaderCell(text: 'STATUS'),
+        HeaderCell(text: 'ACTION'),
       ],
     );
   }
@@ -432,33 +431,6 @@ class _ParsedTransactionsTableState
           ),
         ),
       ],
-    );
-  }
-
-  // ---------------------------------------------------------------------------
-  // Helpers
-  // ---------------------------------------------------------------------------
-
-  Widget _headerCell(
-    String text, {
-    TextAlign align = TextAlign.left,
-    Widget? child,
-  }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 8,
-        vertical: 10,
-      ),
-      child: child ??
-          Text(
-            text,
-            textAlign: align,
-            style: const TextStyle(
-              fontSize: 10,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.3,
-            ),
-          ),
     );
   }
 
