@@ -402,7 +402,7 @@ class _ParsedTransactionsTableState
               OutlinedButton(
                 onPressed: widget.onInspect != null
                     ? () => widget.onInspect!(transaction)
-                    : () => _showInspectDialog(transaction),
+                    : () => showInspectDialog(context: context, transaction: transaction),
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10,
@@ -618,62 +618,62 @@ class _ParsedTransactionsTableState
   // Inspect dialog
   // ---------------------------------------------------------------------------
 
-  void _showInspectDialog(MpesaReviewItem transaction) {
-    showDialog<void>(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: const Text('Transaction Details'),
-          content: SizedBox(
-            width: 450,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ParsedTxnDetails(title: 'Receipt', value: transaction.receiptNumber),
-                ParsedTxnDetails(title: 'Date', value: DateFormat('dd MMM yyyy, HH:mm:ss').format(transaction.completionTime)),
-                ParsedTxnDetails(title: 'Description', value: transaction.details),
-                ParsedTxnDetails(title: 'Transaction Type', value: transaction.transactionType ?? 'N/A',),
-                ParsedTxnDetails(title: 'Other Party', value: transaction.otherParty ?? 'N/A'),
-                ParsedTxnDetails(title: 'Inflow', value: _formatCurrency(transaction.paidInAmount)),
-                ParsedTxnDetails(title: 'Outflow', value: _formatCurrency(transaction.withdrawnAmount),),
-                ParsedTxnDetails(title: "Balance", value: _formatCurrency(transaction.balanceAmount),),
-                ParsedTxnDetails(title: "Status", value: transaction.transactionStatus,),
-                ParsedTxnDetails(title: "Statement", value: transaction.isTillTransaction ? 'Till Statement' : 'Customer Statement',),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Close'),
-            ),
-          ],
-        );
-      },
-    );
-  }
+  // void _showInspectDialog(MpesaReviewItem transaction) {
+  //   showDialog<void>(
+  //     context: context,
+  //     builder: (context) {
+  //       return AlertDialog(
+  //         title: const Text('Transaction Details'),
+  //         content: SizedBox(
+  //           width: 450,
+  //           child: Column(
+  //             mainAxisSize: MainAxisSize.min,
+  //             crossAxisAlignment: CrossAxisAlignment.start,
+  //             children: [
+  //               ParsedTxnDetails(title: 'Receipt', value: transaction.receiptNumber),
+  //               ParsedTxnDetails(title: 'Date', value: DateFormat('dd MMM yyyy, HH:mm:ss').format(transaction.completionTime)),
+  //               ParsedTxnDetails(title: 'Description', value: transaction.details),
+  //               ParsedTxnDetails(title: 'Transaction Type', value: transaction.transactionType ?? 'N/A',),
+  //               ParsedTxnDetails(title: 'Other Party', value: transaction.otherParty ?? 'N/A'),
+  //               ParsedTxnDetails(title: 'Inflow', value: _formatCurrency(transaction.paidInAmount)),
+  //               ParsedTxnDetails(title: 'Outflow', value: _formatCurrency(transaction.withdrawnAmount),),
+  //               ParsedTxnDetails(title: "Balance", value: _formatCurrency(transaction.balanceAmount),),
+  //               ParsedTxnDetails(title: "Status", value: transaction.transactionStatus,),
+  //               ParsedTxnDetails(title: "Statement", value: transaction.isTillTransaction ? 'Till Statement' : 'Customer Statement',),
+  //             ],
+  //           ),
+  //         ),
+  //         actions: [
+  //           TextButton(
+  //             onPressed: () => Navigator.pop(context),
+  //             child: const Text('Close'),
+  //           ),
+  //         ],
+  //       );
+  //     },
+  //   );
+  // }
 
-  Widget _detail(String title, String value) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 120,
-            child: Text(
-              title,
-              style: const TextStyle(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          Expanded(child: Text(value)),
-        ],
-      ),
-    );
-  }
+  // Widget _detail(String title, String value) {
+  //   return Padding(
+  //     padding: const EdgeInsets.symmetric(vertical: 4),
+  //     child: Row(
+  //       crossAxisAlignment: CrossAxisAlignment.start,
+  //       children: [
+  //         SizedBox(
+  //           width: 120,
+  //           child: Text(
+  //             title,
+  //             style: const TextStyle(
+  //               fontWeight: FontWeight.w600,
+  //             ),
+  //           ),
+  //         ),
+  //         Expanded(child: Text(value)),
+  //       ],
+  //     ),
+  //   );
+  // }
 
   // ---------------------------------------------------------------------------
   // Helpers
