@@ -5,12 +5,14 @@ class ClassificationDropdown extends StatefulWidget {
   final Map<String, String> classifications;
   final Map<String, String> classificationAccounts;
   final MpesaReviewItem transaction;
+  final Function(String?)? onChanged;
 
   const ClassificationDropdown({
     super.key, 
     required this.classifications,
     required this.classificationAccounts,
     required this.transaction,
+    required this.onChanged,
   });
 
   @override
@@ -50,15 +52,7 @@ class _ClassificationDropdownState extends State<ClassificationDropdown> {
               ),
             );
           }).toList(),
-          onChanged: (value) {
-            setState(() {
-              if (value == null || value == 'Unclassified') {
-                widget.classifications.remove(widget.transaction.id);
-              } else {
-                widget.classifications[widget.transaction.id] = value;
-              }
-            });
-          },
+          onChanged: widget.onChanged
         ),
       ],
     );

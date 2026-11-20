@@ -381,7 +381,18 @@ class _ParsedTransactionsTableState
 
         // Accounting intent
         _bodyCell(
-          ClassificationDropdown(classifications: _classifications, classificationAccounts: _classificationAccounts, transaction: transaction)
+          ClassificationDropdown(classifications: _classifications, classificationAccounts: _classificationAccounts, transaction: transaction, 
+            onChanged:(value) { 
+              setState(() {
+                if (value == null || value == 'Unclassified') {
+                  _classifications.remove(transaction.id);
+                } else {
+                  _classifications[transaction.id] = value;
+                }
+                },
+              );
+            }
+          ),
         ),
 
         // Double-entry preview
