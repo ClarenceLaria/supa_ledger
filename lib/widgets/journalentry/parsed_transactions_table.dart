@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import 'package:supa_ledger/features/mpesa_statement/presentation/view_models/mpesa_import_view_model.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_review_item.dart';
+import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_details.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_tbl_footer.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_tbl_top_bar.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/selected_ids_stats_shower.dart';
@@ -629,43 +630,16 @@ class _ParsedTransactionsTableState
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _detail('Receipt', transaction.receiptNumber),
-                _detail(
-                  'Date',
-                  DateFormat('dd MMM yyyy, HH:mm:ss')
-                      .format(transaction.completionTime),
-                ),
-                _detail('Description', transaction.details),
-                _detail(
-                  'Transaction Type',
-                  transaction.transactionType ?? 'N/A',
-                ),
-                _detail(
-                  'Other Party',
-                  transaction.otherParty ?? 'N/A',
-                ),
-                _detail(
-                  'Inflow',
-                  _formatCurrency(transaction.paidInAmount),
-                ),
-                _detail(
-                  'Outflow',
-                  _formatCurrency(transaction.withdrawnAmount),
-                ),
-                _detail(
-                  'Balance',
-                  _formatCurrency(transaction.balanceAmount),
-                ),
-                _detail(
-                  'Status',
-                  transaction.transactionStatus,
-                ),
-                _detail(
-                  'Statement',
-                  transaction.isTillTransaction
-                      ? 'Till Statement'
-                      : 'Customer Statement',
-                ),
+                ParsedTxnDetails(title: 'Receipt', value: transaction.receiptNumber),
+                ParsedTxnDetails(title: 'Date', value: DateFormat('dd MMM yyyy, HH:mm:ss').format(transaction.completionTime)),
+                ParsedTxnDetails(title: 'Description', value: transaction.details),
+                ParsedTxnDetails(title: 'Transaction Type', value: transaction.transactionType ?? 'N/A',),
+                ParsedTxnDetails(title: 'Other Party', value: transaction.otherParty ?? 'N/A'),
+                ParsedTxnDetails(title: 'Inflow', value: _formatCurrency(transaction.paidInAmount)),
+                ParsedTxnDetails(title: 'Outflow', value: _formatCurrency(transaction.withdrawnAmount),),
+                ParsedTxnDetails(title: "Balance", value: _formatCurrency(transaction.balanceAmount),),
+                ParsedTxnDetails(title: "Status", value: transaction.transactionStatus,),
+                ParsedTxnDetails(title: "Statement", value: transaction.isTillTransaction ? 'Till Statement' : 'Customer Statement',),
               ],
             ),
           ),
