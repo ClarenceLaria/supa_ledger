@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/view_models/mpesa_import_view_model.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_review_item.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/classification_dropdown.dart';
+import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/double_entry_preview.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_details.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_tbl_footer.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_tbl_top_bar.dart';
@@ -385,7 +386,7 @@ class _ParsedTransactionsTableState
 
         // Double-entry preview
         _bodyCell(
-          _buildDoubleEntryPreview(transaction),
+          DoubleEntryPreview(transaction: transaction, classificationAccounts: _classificationAccounts, classifications: _classifications)
         ),
 
         // Status
@@ -416,106 +417,6 @@ class _ParsedTransactionsTableState
                 ),
               ),
             ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  // ---------------------------------------------------------------------------
-  // Double entry preview
-  // ---------------------------------------------------------------------------
-
-  Widget _buildDoubleEntryPreview(MpesaReviewItem transaction) {
-    final classification = _classifications[transaction.id];
-
-    if (classification == null || classification == 'Unclassified') {
-      return Container(
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: Colors.orange.withValues(alpha: 0.06),
-          border: Border.all(color: Colors.orange.shade200),
-          borderRadius: BorderRadius.circular(4),
-        ),
-        child: const Text(
-          'Select a classification to preview the journal entry.',
-          style: TextStyle(
-            fontSize: 11,
-            color: Colors.orange,
-          ),
-        ),
-      );
-    }
-
-    final accountCode = _classificationAccounts[classification]!;
-    final amount = transaction.amount;
-
-    final isInflow = transaction.isMoneyReceived;
-
-    final debitAccount = isInflow
-        ? '1010 M-Pesa Till'
-        : '$accountCode $classification';
-
-    final creditAccount = isInflow
-        ? '$accountCode $classification'
-        : '1010 M-Pesa Till';
-
-    return Container(
-      padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF0F5FF),
-        border: Border.all(
-          color: const Color(0xFFD0DDF8),
-        ),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _previewLine(
-            'DR',
-            debitAccount,
-            amount,
-          ),
-          const SizedBox(height: 5),
-          _previewLine(
-            'CR',
-            creditAccount,
-            amount,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _previewLine(String type, String account, double amount) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          width: 23,
-          child: Text(
-            type,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 10,
-              color: type == 'DR'
-                  ? Colors.green.shade700
-                  : Colors.blue.shade700,
-            ),
-          ),
-        ),
-        Expanded(
-          child: Text(
-            account,
-            style: const TextStyle(fontSize: 10),
-          ),
-        ),
-        Text(
-          _formatCurrency(amount),
-          style: const TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.w600,
           ),
         ),
       ],
