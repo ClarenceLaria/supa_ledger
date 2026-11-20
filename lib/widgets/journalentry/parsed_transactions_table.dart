@@ -5,6 +5,8 @@ import 'package:provider/provider.dart';
 
 import 'package:supa_ledger/features/mpesa_statement/presentation/view_models/mpesa_import_view_model.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_review_item.dart';
+import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_tbl_footer.dart';
+import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_tbl_top_bar.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/selected_ids_stats_shower.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/showing_counter.dart';
 import 'package:supa_ledger/widgets/journalentry/table_checkbox.dart';
@@ -90,11 +92,15 @@ class _ParsedTransactionsTableState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _buildToolbar(
+              ParsedTxnTblTopBar(
                 vm: vm,
                 selectedTransactions: selectedReadyTransactions,
                 readyCount: readyTransactions.length,
                 colors: colors,
+                selectedIds: _selectedIds,
+                classifications: _classifications,
+                onConsolidate: widget.onConsolidate,
+                onSaveReady: widget.onSaveReady,
               ),
 
               const Divider(height: 1),
@@ -139,85 +145,14 @@ class _ParsedTransactionsTableState
 
               const Divider(height: 1),
 
-              _buildFooter(
+              ParsedTxnTblFooter(
                 vm: vm,
-                selectedCount: selectedTransactions.length,
                 readyCount: readyTransactions.length,
-                colors: colors,
               ),
             ],
           ),
         );
       },
-    );
-  }
-
-  // ---------------------------------------------------------------------------
-  // Toolbar
-  // ---------------------------------------------------------------------------
-
-  Widget _buildToolbar({
-    required MpesaImportViewModel vm,
-    required List<MpesaReviewItem> selectedTransactions,
-    required int readyCount,
-    required ColorScheme colors,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.all(12),
-      child: Wrap(
-        spacing: 12,
-        runSpacing: 10,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          const SizedBox(
-            width: 230,
-            child: Text(
-              'Stage B: Review & Reconcile Transactions',
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 14,
-              ),
-            ),
-          ),
-
-          ShowingCounter(text:'Showing ${vm.paginatedReviewTransactions.length} '
-            'of ${vm.transactionCount}',
-          ),
-
-          if (_selectedIds.isNotEmpty)
-            SelectedIdsStatsShower(selectedIdsLength: _selectedIds.length, selectedIdsAmount: _formatCurrency(_selectedIds.fold<double>(
-              0,
-              (total, id) {
-                final transaction = vm.reviewTransactions
-                    .where((t) => t.id == id)
-                    .firstOrNull;
-
-                return total + (transaction?.amount ?? 0);
-              },
-            ))),
-
-          OutlinedButton.icon(
-            onPressed: readyCount == 0 || widget.onSaveReady == null
-                ? null
-                : () => widget.onSaveReady!(vm.reviewTransactions.where(
-                    (transaction) =>
-                        _classifications[transaction.id] != null &&
-                        _classifications[transaction.id] != 'Unclassified',
-                  ).toList()),
-            icon: const Icon(Icons.check_circle_outline, size: 16),
-            label: Text('Save All Ready ($readyCount)'),
-          ),
-
-          FilledButton.icon(
-            onPressed: selectedTransactions.isEmpty ||
-                    widget.onConsolidate == null
-                ? null
-                : () => widget.onConsolidate!(selectedTransactions),
-            icon: const Icon(Icons.link, size: 16),
-            label: const Text('Consolidate Selected'),
-          ),
-        ],
-      ),
     );
   }
 
@@ -761,75 +696,6 @@ class _ParsedTransactionsTableState
             ),
           ),
           Expanded(child: Text(value)),
-        ],
-      ),
-    );
-  }
-
-  // ---------------------------------------------------------------------------
-  // Footer
-  // ---------------------------------------------------------------------------
-
-  Widget _buildFooter({
-    required MpesaImportViewModel vm,
-    required int selectedCount,
-    required int readyCount,
-    required ColorScheme colors,
-  }) {
-    return Container(
-      color: const Color(0xFFF8F9FC),
-      padding: const EdgeInsets.symmetric(
-        horizontal: 12,
-        vertical: 10,
-      ),
-      child: Wrap(
-        spacing: 16,
-        runSpacing: 8,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          Text(
-            '$readyCount transactions classified',
-            style: const TextStyle(fontSize: 11),
-          ),
-          const Text('|'),
-          Text(
-            'Inflow: ${_formatCurrency(vm.totalPaidIn)}',
-            style: const TextStyle(
-              fontSize: 11,
-              color: Colors.green,
-            ),
-          ),
-          Text(
-            'Outflow: ${_formatCurrency(vm.totalWithdrawn)}',
-            style: const TextStyle(
-              fontSize: 11,
-              color: Colors.red,
-            ),
-          ),
-          const Text('|'),
-          Text(
-            'Total transactions: ${vm.transactionCount}',
-            style: const TextStyle(fontSize: 11),
-          ),
-          const SizedBox(width: 10),
-          IconButton(
-            tooltip: 'Previous page',
-            onPressed: vm.currentPage <= 1
-                ? null
-                : vm.previousPage,
-            icon: const Icon(Icons.chevron_left),
-          ),
-          Text(
-            'Page ${vm.currentPage} of ${vm.totalPages}',
-            style: const TextStyle(fontSize: 11),
-          ),
-          IconButton(
-            tooltip: 'Next page',
-            onPressed: vm.currentPage >= vm.totalPages
-                ? null
-                : () => vm.nextPage(vm.currentPage + 1),
-            icon: const Icon(Icons.chevron_right),
-          ),
         ],
       ),
     );
