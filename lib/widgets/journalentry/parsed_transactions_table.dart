@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import 'package:supa_ledger/features/mpesa_statement/presentation/view_models/mpesa_import_view_model.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_review_item.dart';
+import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/classification_dropdown.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_details.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_tbl_footer.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_tbl_top_bar.dart';
@@ -211,8 +212,7 @@ class _ParsedTransactionsTableState
   ) {
     final selected = _selectedIds.contains(transaction.id);
     final classification = _classifications[transaction.id];
-    final ready = classification != null &&
-        classification != 'Unclassified';
+    final ready = classification != null && classification != 'Unclassified';
 
     final missingDescription = transaction.hasMissingDescription;
 
@@ -380,7 +380,7 @@ class _ParsedTransactionsTableState
 
         // Accounting intent
         _bodyCell(
-          _classificationDropdown(transaction),
+          ClassificationDropdown(classifications: _classifications, classificationAccounts: _classificationAccounts, transaction: transaction)
         ),
 
         // Double-entry preview
@@ -405,8 +405,8 @@ class _ParsedTransactionsTableState
                     : () => showInspectDialog(context: context, transaction: transaction),
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
+                    horizontal: 20,
+                    vertical: 15,
                   ),
                   minimumSize: Size.zero,
                 ),
@@ -417,55 +417,6 @@ class _ParsedTransactionsTableState
               ),
             ],
           ),
-        ),
-      ],
-    );
-  }
-
-  // ---------------------------------------------------------------------------
-  // Classification
-  // ---------------------------------------------------------------------------
-
-  Widget _classificationDropdown(MpesaReviewItem transaction) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        DropdownButtonFormField<String>(
-          initialValue: _classifications[transaction.id],
-          isExpanded: true,
-          decoration: InputDecoration(
-            isDense: true,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 8,
-              vertical: 8,
-            ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(4),
-            ),
-          ),
-          hint: const Text(
-            'Select classification',
-            style: TextStyle(fontSize: 11),
-          ),
-          items: _classificationAccounts.keys.map((account) {
-            return DropdownMenuItem(
-              value: account,
-              child: Text(
-                account,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 11),
-              ),
-            );
-          }).toList(),
-          onChanged: (value) {
-            setState(() {
-              if (value == null || value == 'Unclassified') {
-                _classifications.remove(transaction.id);
-              } else {
-                _classifications[transaction.id] = value;
-              }
-            });
-          },
         ),
       ],
     );
@@ -613,67 +564,6 @@ class _ParsedTransactionsTableState
       ),
     );
   }
-
-  // ---------------------------------------------------------------------------
-  // Inspect dialog
-  // ---------------------------------------------------------------------------
-
-  // void _showInspectDialog(MpesaReviewItem transaction) {
-  //   showDialog<void>(
-  //     context: context,
-  //     builder: (context) {
-  //       return AlertDialog(
-  //         title: const Text('Transaction Details'),
-  //         content: SizedBox(
-  //           width: 450,
-  //           child: Column(
-  //             mainAxisSize: MainAxisSize.min,
-  //             crossAxisAlignment: CrossAxisAlignment.start,
-  //             children: [
-  //               ParsedTxnDetails(title: 'Receipt', value: transaction.receiptNumber),
-  //               ParsedTxnDetails(title: 'Date', value: DateFormat('dd MMM yyyy, HH:mm:ss').format(transaction.completionTime)),
-  //               ParsedTxnDetails(title: 'Description', value: transaction.details),
-  //               ParsedTxnDetails(title: 'Transaction Type', value: transaction.transactionType ?? 'N/A',),
-  //               ParsedTxnDetails(title: 'Other Party', value: transaction.otherParty ?? 'N/A'),
-  //               ParsedTxnDetails(title: 'Inflow', value: _formatCurrency(transaction.paidInAmount)),
-  //               ParsedTxnDetails(title: 'Outflow', value: _formatCurrency(transaction.withdrawnAmount),),
-  //               ParsedTxnDetails(title: "Balance", value: _formatCurrency(transaction.balanceAmount),),
-  //               ParsedTxnDetails(title: "Status", value: transaction.transactionStatus,),
-  //               ParsedTxnDetails(title: "Statement", value: transaction.isTillTransaction ? 'Till Statement' : 'Customer Statement',),
-  //             ],
-  //           ),
-  //         ),
-  //         actions: [
-  //           TextButton(
-  //             onPressed: () => Navigator.pop(context),
-  //             child: const Text('Close'),
-  //           ),
-  //         ],
-  //       );
-  //     },
-  //   );
-  // }
-
-  // Widget _detail(String title, String value) {
-  //   return Padding(
-  //     padding: const EdgeInsets.symmetric(vertical: 4),
-  //     child: Row(
-  //       crossAxisAlignment: CrossAxisAlignment.start,
-  //       children: [
-  //         SizedBox(
-  //           width: 120,
-  //           child: Text(
-  //             title,
-  //             style: const TextStyle(
-  //               fontWeight: FontWeight.w600,
-  //             ),
-  //           ),
-  //         ),
-  //         Expanded(child: Text(value)),
-  //       ],
-  //     ),
-  //   );
-  // }
 
   // ---------------------------------------------------------------------------
   // Helpers
