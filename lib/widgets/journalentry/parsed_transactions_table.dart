@@ -12,6 +12,7 @@ import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_t
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_tbl_top_bar.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/selected_ids_stats_shower.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/showing_counter.dart';
+import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/status_badge.dart';
 import 'package:supa_ledger/widgets/journalentry/table_checkbox.dart';
 
 class ParsedTransactionsTable extends StatefulWidget {
@@ -402,7 +403,7 @@ class _ParsedTransactionsTableState
 
         // Status
         _bodyCell(
-          _statusBadge(transaction, ready),
+          StatusBadge(ready: ready, transaction: transaction)
         ),
 
         // Actions
@@ -431,49 +432,6 @@ class _ParsedTransactionsTableState
           ),
         ),
       ],
-    );
-  }
-
-  // ---------------------------------------------------------------------------
-  // Status
-  // ---------------------------------------------------------------------------
-
-  Widget _statusBadge(
-    MpesaReviewItem transaction,
-    bool ready,
-  ) {
-    final missingDescription = transaction.hasMissingDescription;
-
-    final label = ready
-        ? 'Classified'
-        : missingDescription
-            ? 'Review Required'
-            : 'Action Required';
-
-    final color = ready
-        ? Colors.green
-        : missingDescription
-            ? Colors.orange
-            : Colors.orange;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 8,
-        vertical: 5,
-      ),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          fontSize: 10,
-          color: color.shade700,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
     );
   }
 
