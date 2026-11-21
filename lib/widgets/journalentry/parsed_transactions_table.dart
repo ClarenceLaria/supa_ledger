@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-
 import 'package:supa_ledger/features/mpesa_statement/presentation/view_models/mpesa_import_view_model.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_review_item.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/classification_dropdown.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/double_entry_preview.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/header_cell.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/money_flow_widget.dart';
+import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/narrative_n_party.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_details.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_tbl_footer.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/parsed_txn_tbl_top_bar.dart';
@@ -247,51 +245,7 @@ class _ParsedTransactionsTableState
         _bodyCell(ReceiptNDate(transaction: transaction, mounted: mounted)),
 
         // Narrative / party
-        _bodyCell(
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                transaction.details.trim().isEmpty
-                    ? 'Description unavailable'
-                    : transaction.details,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: missingDescription
-                      ? Colors.orange.shade800
-                      : null,
-                  fontWeight: missingDescription
-                      ? FontWeight.w500
-                      : FontWeight.normal,
-                ),
-              ),
-
-              if (transaction.isTillTransaction) ...[
-                if (transaction.otherParty?.isNotEmpty == true)
-                  Text(
-                    'Party: ${transaction.otherParty}',
-                    style: theme.textTheme.bodySmall,
-                  ),
-                if (transaction.transactionType?.isNotEmpty == true)
-                  Text(
-                    transaction.transactionType!,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: colors.primary,
-                    ),
-                  ),
-              ],
-
-              if (missingDescription)
-                const Text(
-                  'Requires review',
-                  style: TextStyle(
-                    color: Colors.orange,
-                    fontSize: 10,
-                  ),
-                ),
-            ],
-          ),
-        ),
+        _bodyCell(NarrativeNParty(transaction: transaction, missingDescription: missingDescription,)),
 
         // Inflow
         _bodyCell(MoneyFlowWidget(amount: transaction.paidInAmount, color: Colors.green.shade700),),
