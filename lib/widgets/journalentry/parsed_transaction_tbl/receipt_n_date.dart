@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_review_item.dart';
+import 'package:supa_ledger/widgets/toast.dart';
 
 class ReceiptNDate extends StatelessWidget {
   final MpesaReviewItem transaction;
@@ -47,11 +48,8 @@ class ReceiptNDate extends StatelessWidget {
                 await Clipboard.setData(
                   ClipboardData(text: transaction.receiptNumber),
                 );
-
                 if (mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Receipt copied')),
-                  );
+                  toast(context, text:"Receipt copied!");
                 }
               },
               icon: const Icon(Icons.copy),

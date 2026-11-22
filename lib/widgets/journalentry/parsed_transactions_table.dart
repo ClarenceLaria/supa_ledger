@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/charts_of_accounts.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/view_models/mpesa_import_view_model.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_review_item.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/classification_dropdown.dart';
@@ -54,8 +55,8 @@ class _ParsedTransactionsTableState
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
-    return Consumer<MpesaImportViewModel>(
-      builder: (context, vm, _) {
+    return Consumer2<MpesaImportViewModel, ChartsOfAccountsViewModel>(
+      builder: (context, vm, accountsVm, _) {
         final transactions = vm.paginatedReviewTransactions;
         final allTransactions = vm.reviewTransactions;
 
@@ -91,6 +92,7 @@ class _ParsedTransactionsTableState
           decoration: BoxDecoration(
             border: Border.all(color: const Color(0xFFD0D5DD)),
             borderRadius: BorderRadius.circular(6),
+            color:Colors.white,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -130,16 +132,11 @@ class _ParsedTransactionsTableState
                         color: Color(0xFFE4E7EC),
                       ),
                     ),
-                    defaultVerticalAlignment:
-                        TableCellVerticalAlignment.middle,
+                    defaultVerticalAlignment:TableCellVerticalAlignment.middle,
                     children: [
                       _buildHeaderRow(allPageSelected),
                       ...transactions.map(
-                        (transaction) => _buildTransactionRow(
-                          transaction,
-                          colors,
-                          theme,
-                        ),
+                        (transaction) => _buildTransactionRow(transaction, colors, theme,),
                       ),
                     ],
                   ),
@@ -174,18 +171,12 @@ class _ParsedTransactionsTableState
           onChanged: (value) {
             setState(() {
               if (value == true) {
-                _selectedIds.addAll(
-                  context
-                      .read<MpesaImportViewModel>()
-                      .paginatedReviewTransactions
-                      .map((transaction) => transaction.id),
+                _selectedIds.addAll(context.read<MpesaImportViewModel>()
+                  .paginatedReviewTransactions.map((transaction) => transaction.id),
                 );
               } else {
-                _selectedIds.removeAll(
-                  context
-                      .read<MpesaImportViewModel>()
-                      .paginatedReviewTransactions
-                      .map((transaction) => transaction.id),
+                _selectedIds.removeAll(context.read<MpesaImportViewModel>()
+                  .paginatedReviewTransactions.map((transaction) => transaction.id),
                 );
               }
             });
@@ -202,10 +193,7 @@ class _ParsedTransactionsTableState
     );
   }
 
-  // ---------------------------------------------------------------------------
   // Transaction row
-  // ---------------------------------------------------------------------------
-
   TableRow _buildTransactionRow(
     MpesaReviewItem transaction,
     ColorScheme colors,
@@ -214,7 +202,6 @@ class _ParsedTransactionsTableState
     final selected = _selectedIds.contains(transaction.id);
     final classification = _classifications[transaction.id];
     final ready = classification != null && classification != 'Unclassified';
-
     final missingDescription = transaction.hasMissingDescription;
 
     return TableRow(

@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
 class ShowingCounter extends StatelessWidget {
   final String text;
@@ -13,7 +13,7 @@ class ShowingCounter extends StatelessWidget {
         vertical: 6,
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFFF2F4F7),
+        color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.55),
         border: Border.all(color: const Color(0xFFD0D5DD)),
         borderRadius: BorderRadius.circular(4),
       ),

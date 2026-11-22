@@ -38,7 +38,6 @@ class DoubleEntryPreview extends StatelessWidget {
 
     final accountCode = classificationAccounts[classification]!;
     final amount = transaction.amount;
-
     final isInflow = transaction.isMoneyReceived;
 
     final debitAccount = isInflow

@@ -61,7 +61,7 @@ class ParsedTxnTblTopBar extends StatelessWidget {
 
                 return total + (transaction?.amount ?? 0);
               },
-            ))),
+            )), selectedTransactions: selectedTransactions,),
 
           OutlinedButton.icon(
             onPressed: readyCount == 0 || onSaveReady == null
@@ -73,15 +73,6 @@ class ParsedTxnTblTopBar extends StatelessWidget {
                   ).toList()),
             icon: const Icon(Icons.check_circle_outline, size: 16),
             label: Text('Save All Ready ($readyCount)'),
-          ),
-
-          FilledButton.icon(
-            onPressed: selectedTransactions.isEmpty ||
-                    onConsolidate == null
-                ? null
-                : () => onConsolidate!(selectedTransactions),
-            icon: const Icon(Icons.link, size: 16),
-            label: const Text('Consolidate Selected'),
           ),
         ],
       ),
