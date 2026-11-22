@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/view_models/mpesa_import_view_model.dart';
+import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/global_account_selector.dart';
 
 class StatementTypeSelector extends StatelessWidget {
   const StatementTypeSelector({super.key});
@@ -113,6 +113,7 @@ class StatementTypeSelector extends StatelessWidget {
                 }),
               ),
               ),
+              GlobalHoldingLedgerAccount(),
             ],
           ),
         );

@@ -71,6 +71,9 @@ class MpesaImportViewModel extends ChangeNotifier{
         .toList();
   } 
 
+  final Set<String> _selectedIds = {};
+  Set<String> get selectedIds => Set.unmodifiable(_selectedIds);
+
   String? _selectedFileName;
   String? _selectedFilePath; 
   String? _selectedFileSize;
@@ -217,5 +220,14 @@ class MpesaImportViewModel extends ChangeNotifier{
   void dispose() {
     textController.dispose();
     super.dispose();
+  }
+
+  void toggleTransaction(String id, bool? isChecked){
+    if(isChecked == true) {
+      _selectedIds.add(id);
+    } else {
+      _selectedIds.remove(id);
+    }
+    notifyListeners();
   }
 }

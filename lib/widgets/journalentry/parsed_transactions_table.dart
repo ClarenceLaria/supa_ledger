@@ -56,9 +56,9 @@ class _ParsedTransactionsTableState
     final colors = theme.colorScheme;
 
     return Consumer2<MpesaImportViewModel, ChartsOfAccountsViewModel>(
-      builder: (context, vm, accountsVm, _) {
-        final transactions = vm.paginatedReviewTransactions;
-        final allTransactions = vm.reviewTransactions;
+      builder: (context, mpesaVm, accountsmpesaVm, _) {
+        final transactions = mpesaVm.paginatedReviewTransactions;
+        final allTransactions = mpesaVm.reviewTransactions;
 
         if (allTransactions.isEmpty) {
           return const Center(
@@ -98,7 +98,7 @@ class _ParsedTransactionsTableState
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ParsedTxnTblTopBar(
-                vm: vm,
+                vm: mpesaVm,
                 selectedTransactions: selectedReadyTransactions,
                 readyCount: readyTransactions.length,
                 colors: colors,
@@ -134,9 +134,9 @@ class _ParsedTransactionsTableState
                     ),
                     defaultVerticalAlignment:TableCellVerticalAlignment.middle,
                     children: [
-                      _buildHeaderRow(allPageSelected),
+                      _buildHeaderRow(allPageSelected, mpesaVm),
                       ...transactions.map(
-                        (transaction) => _buildTransactionRow(transaction, colors, theme,),
+                        (transaction) => _buildTransactionRow(transaction, colors, theme, mpesaVm),
                       ),
                     ],
                   ),
@@ -146,7 +146,7 @@ class _ParsedTransactionsTableState
               const Divider(height: 1),
 
               ParsedTxnTblFooter(
-                vm: vm,
+                vm: mpesaVm,
                 readyCount: readyTransactions.length,
               ),
             ],
@@ -156,11 +156,8 @@ class _ParsedTransactionsTableState
     );
   }
 
-  // ---------------------------------------------------------------------------
   // Table header
-  // ---------------------------------------------------------------------------
-
-  TableRow _buildHeaderRow(bool allSelected) {
+  TableRow _buildHeaderRow(bool allSelected, MpesaImportViewModel mpesaVm) {
     return TableRow(
       decoration: const BoxDecoration(
         color: Color(0xFFF5F7FA),
@@ -170,6 +167,7 @@ class _ParsedTransactionsTableState
           value: allSelected, 
           onChanged: (value) {
             setState(() {
+              mpesaVm.toggleTransaction(mpesaVm.paginatedReviewTransactions.map((transaction) => transaction.id).toString(), value);
               if (value == true) {
                 _selectedIds.addAll(context.read<MpesaImportViewModel>()
                   .paginatedReviewTransactions.map((transaction) => transaction.id),
@@ -198,6 +196,7 @@ class _ParsedTransactionsTableState
     MpesaReviewItem transaction,
     ColorScheme colors,
     ThemeData theme,
+    MpesaImportViewModel mpesaVm,
   ) {
     final selected = _selectedIds.contains(transaction.id);
     final classification = _classifications[transaction.id];
@@ -218,6 +217,7 @@ class _ParsedTransactionsTableState
             value: selected,
             onChanged: (value) {
               setState(() {
+                mpesaVm.toggleTransaction(transaction.id, value);
                 if (value == true) {
                   _selectedIds.add(transaction.id);
                 } else {
