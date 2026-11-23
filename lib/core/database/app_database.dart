@@ -16,5 +16,26 @@ class AppDatabase extends _$AppDatabase{
   AppDatabase() : super(driftDatabase(name: 'supa_ledger'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) async {
+      await m.createAll();
+    },
+
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        // Your original version 1 -> 2 migration
+      }
+
+      if (from < 2) {
+        // Your new version 1 -> 2 migration
+        await m.addColumn(
+          accounts,
+          accounts.postingStatus,
+        );
+      }
+    },
+  );
 }

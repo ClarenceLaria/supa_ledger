@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:supa_ledger/core/database/app_database.dart';
+import 'package:supa_ledger/core/database/tables/account_table.dart';
 import 'package:supa_ledger/features/accounts/data/local/account_local_data_source.dart';
 import 'package:supa_ledger/features/accounts/domain/account_repository.dart';
 import 'package:supa_ledger/features/accounts/domain/account_type_model.dart';
@@ -156,6 +157,7 @@ class AccountRepositoryImpl implements AccountRepository {
         currentBalanceCents: Value(account.currentBalanceCents),
         isActive: Value(account.isActive),
         syncStatus: Value(account.syncStatus),
+        postingStatus: Value(PostingStatus.posted),
       ),
     );
   }
