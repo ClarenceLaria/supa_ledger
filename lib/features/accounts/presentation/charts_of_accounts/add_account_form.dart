@@ -1,8 +1,8 @@
 import 'package:drift/drift.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/core/database/app_database.dart';
-import 'package:supa_ledger/widgets/show_snackbar.dart';
+import 'package:supa_ledger/core/database/tables/account_table.dart';
+import 'package:supa_ledger/widgets/toast.dart';
 
 class AddAccountFormProvider extends ChangeNotifier {
   final _database = AppDatabase();
@@ -19,6 +19,7 @@ class AddAccountFormProvider extends ChangeNotifier {
   int openingBalanceCents = 0;
   bool isActive = true;
   String syncStatus = 'local';
+  String postingStatus = 'draft';
   String? selectedSubtypeNormal = '';
 
   String? _errorMessage = '';
@@ -155,7 +156,7 @@ class AddAccountFormProvider extends ChangeNotifier {
   Future<void> submit(BuildContext context) async {
 
     if (accountName.trim().isEmpty) {
-      showSnackBar(context, isError: true, text: "Account Name is Required");
+      toast(context, isError: true, text: "Account Name is Required");
       return;
     }
 
@@ -167,6 +168,7 @@ class AddAccountFormProvider extends ChangeNotifier {
         description: Value(description),
         isActive: Value(isActive),
         syncStatus: Value('local'),
+        postingStatus: Value(PostingStatus.posted),
         openingBalanceCents: Value(openingBalanceCents),
         currentBalanceCents: Value(openingBalanceCents),
       );
@@ -175,28 +177,24 @@ class AddAccountFormProvider extends ChangeNotifier {
 
       resetForm();
       Navigator.pop(context);
-      showSnackBar(
-        context,
-        isError: false,
-        text: "Account Created Successfully",
-      );
+      toast(context,text: "Account Created Successfully");
     } catch (e) {
-      showSnackBar(context, isError: true, text: "Failed to create Account $e");
+      toast(context, isError: true, text: "Failed to create Account $e");
     }
   }
 
   Future<void> deleteAccount (int accountId, BuildContext context) async {
     final existingAccount = await (_database.select(_database.accounts)..where((account) => account.id.equals(accountId))).getSingleOrNull();
     if(existingAccount == null) {
-      showSnackBar(context, isError: true, text: "Account Does Not Exist");
+      toast(context, isError: true, text: "Account Does Not Exist");
       return;
     }
 
     try {
       await (_database.delete(_database.accounts)..where((account) => account.id.equals(accountId)));
-      showSnackBar(context, isError: false, text: "Account Deleted Successfully");
+      toast(context, isError: false, text: "Account Deleted Successfully");
     } catch (e) {
-      showSnackBar(context, isError: true, text: "Failed to delete Account: $e");
+      toast(context, isError: true, text: "Failed to delete Account: $e");
     }
   }
 }

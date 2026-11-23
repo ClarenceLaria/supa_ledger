@@ -1,3 +1,5 @@
+import 'package:supa_ledger/core/database/tables/account_table.dart';
+
 class LedgerAccount {
   const LedgerAccount({
     this.id,
@@ -9,6 +11,7 @@ class LedgerAccount {
     this.openingBalanceCents = 0,
     this.isActive = true,
     this.syncStatus = 'local',
+    required this.postingStatus,
   });
 
   final int? id;
@@ -20,4 +23,5 @@ class LedgerAccount {
   final int currentBalanceCents;
   final bool isActive;
   final String syncStatus;
+  final PostingStatus postingStatus;
 }

@@ -327,6 +327,7 @@ class AccountLocalDataSource {
           currentBalanceCents: account.currentBalanceCents,
           isActive: account.isActive,
           syncStatus: account.syncStatus,
+          postingStatus: account.postingStatus,
         ),
       );
     }

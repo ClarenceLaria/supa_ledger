@@ -21,6 +21,7 @@ class AccountRepositoryImpl implements AccountRepository {
       currentBalanceCents: row.currentBalanceCents,
       isActive: row.isActive,
       syncStatus: row.syncStatus,
+      postingStatus: row.postingStatus,
     );
   }
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:supa_ledger/core/database/tables/account_table.dart';
 import 'package:supa_ledger/features/accounts/domain/ledger_account.dart';
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/add_account_form.dart';
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/charts_of_accounts.dart';
@@ -16,7 +17,7 @@ class PopupFooter extends StatelessWidget {
 
     return Consumer2<AddAccountFormProvider, ChartsOfAccountsViewModel>(
       builder: (context, addAccountProvider, chartProvider, child) {
-        LedgerAccount account = LedgerAccount(accountCode: addAccountProvider.accountCode, name: addAccountProvider.accountName, accountSubTypeId: addAccountProvider.accountSubtypeId, openingBalanceCents: addAccountProvider.openingBalanceCents, currentBalanceCents: addAccountProvider.openingBalanceCents, description: addAccountProvider.description, isActive: addAccountProvider.isActive, syncStatus: addAccountProvider.syncStatus);
+        LedgerAccount account = LedgerAccount(accountCode: addAccountProvider.accountCode, name: addAccountProvider.accountName, accountSubTypeId: addAccountProvider.accountSubtypeId, openingBalanceCents: addAccountProvider.openingBalanceCents, currentBalanceCents: addAccountProvider.openingBalanceCents, description: addAccountProvider.description, isActive: addAccountProvider.isActive, syncStatus: addAccountProvider.syncStatus, postingStatus: PostingStatus.posted);
         return Container(
           color: theme.colorScheme.surface,
           padding: EdgeInsets.all(10),
