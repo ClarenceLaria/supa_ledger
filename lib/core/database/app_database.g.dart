@@ -1106,6 +1106,16 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
     requiredDuringInsert: false,
     defaultValue: const Constant('local'),
   );
+  @override
+  late final GeneratedColumnWithTypeConverter<PostingStatus, String>
+  postingStatus = GeneratedColumn<String>(
+    'posting_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: () => PostingStatus.draft.name,
+  ).withConverter<PostingStatus>($AccountsTable.$converterpostingStatus);
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -1141,6 +1151,7 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
     currentBalanceCents,
     isActive,
     syncStatus,
+    postingStatus,
     createdAt,
     updatedAt,
   ];
@@ -1289,6 +1300,12 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
         DriftSqlType.string,
         data['${effectivePrefix}sync_status'],
       )!,
+      postingStatus: $AccountsTable.$converterpostingStatus.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}posting_status'],
+        )!,
+      ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -1304,6 +1321,11 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, Account> {
   $AccountsTable createAlias(String alias) {
     return $AccountsTable(attachedDatabase, alias);
   }
+
+  static JsonTypeConverter2<PostingStatus, String, String>
+  $converterpostingStatus = const EnumNameConverter<PostingStatus>(
+    PostingStatus.values,
+  );
 }
 
 class Account extends DataClass implements Insertable<Account> {
@@ -1316,6 +1338,7 @@ class Account extends DataClass implements Insertable<Account> {
   final int currentBalanceCents;
   final bool isActive;
   final String syncStatus;
+  final PostingStatus postingStatus;
   final DateTime createdAt;
   final DateTime updatedAt;
   const Account({
@@ -1328,6 +1351,7 @@ class Account extends DataClass implements Insertable<Account> {
     required this.currentBalanceCents,
     required this.isActive,
     required this.syncStatus,
+    required this.postingStatus,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -1345,6 +1369,11 @@ class Account extends DataClass implements Insertable<Account> {
     map['current_balance_cents'] = Variable<int>(currentBalanceCents);
     map['is_active'] = Variable<bool>(isActive);
     map['sync_status'] = Variable<String>(syncStatus);
+    {
+      map['posting_status'] = Variable<String>(
+        $AccountsTable.$converterpostingStatus.toSql(postingStatus),
+      );
+    }
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
@@ -1363,6 +1392,7 @@ class Account extends DataClass implements Insertable<Account> {
       currentBalanceCents: Value(currentBalanceCents),
       isActive: Value(isActive),
       syncStatus: Value(syncStatus),
+      postingStatus: Value(postingStatus),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
     );
@@ -1387,6 +1417,9 @@ class Account extends DataClass implements Insertable<Account> {
       ),
       isActive: serializer.fromJson<bool>(json['isActive']),
       syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      postingStatus: $AccountsTable.$converterpostingStatus.fromJson(
+        serializer.fromJson<String>(json['postingStatus']),
+      ),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -1404,6 +1437,9 @@ class Account extends DataClass implements Insertable<Account> {
       'currentBalanceCents': serializer.toJson<int>(currentBalanceCents),
       'isActive': serializer.toJson<bool>(isActive),
       'syncStatus': serializer.toJson<String>(syncStatus),
+      'postingStatus': serializer.toJson<String>(
+        $AccountsTable.$converterpostingStatus.toJson(postingStatus),
+      ),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -1419,6 +1455,7 @@ class Account extends DataClass implements Insertable<Account> {
     int? currentBalanceCents,
     bool? isActive,
     String? syncStatus,
+    PostingStatus? postingStatus,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) => Account(
@@ -1431,6 +1468,7 @@ class Account extends DataClass implements Insertable<Account> {
     currentBalanceCents: currentBalanceCents ?? this.currentBalanceCents,
     isActive: isActive ?? this.isActive,
     syncStatus: syncStatus ?? this.syncStatus,
+    postingStatus: postingStatus ?? this.postingStatus,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -1457,6 +1495,9 @@ class Account extends DataClass implements Insertable<Account> {
       syncStatus: data.syncStatus.present
           ? data.syncStatus.value
           : this.syncStatus,
+      postingStatus: data.postingStatus.present
+          ? data.postingStatus.value
+          : this.postingStatus,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -1474,6 +1515,7 @@ class Account extends DataClass implements Insertable<Account> {
           ..write('currentBalanceCents: $currentBalanceCents, ')
           ..write('isActive: $isActive, ')
           ..write('syncStatus: $syncStatus, ')
+          ..write('postingStatus: $postingStatus, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -1491,6 +1533,7 @@ class Account extends DataClass implements Insertable<Account> {
     currentBalanceCents,
     isActive,
     syncStatus,
+    postingStatus,
     createdAt,
     updatedAt,
   );
@@ -1507,6 +1550,7 @@ class Account extends DataClass implements Insertable<Account> {
           other.currentBalanceCents == this.currentBalanceCents &&
           other.isActive == this.isActive &&
           other.syncStatus == this.syncStatus &&
+          other.postingStatus == this.postingStatus &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -1521,6 +1565,7 @@ class AccountsCompanion extends UpdateCompanion<Account> {
   final Value<int> currentBalanceCents;
   final Value<bool> isActive;
   final Value<String> syncStatus;
+  final Value<PostingStatus> postingStatus;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   const AccountsCompanion({
@@ -1533,6 +1578,7 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     this.currentBalanceCents = const Value.absent(),
     this.isActive = const Value.absent(),
     this.syncStatus = const Value.absent(),
+    this.postingStatus = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
   });
@@ -1546,6 +1592,7 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     this.currentBalanceCents = const Value.absent(),
     this.isActive = const Value.absent(),
     this.syncStatus = const Value.absent(),
+    this.postingStatus = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
   }) : accountCode = Value(accountCode),
@@ -1561,6 +1608,7 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     Expression<int>? currentBalanceCents,
     Expression<bool>? isActive,
     Expression<String>? syncStatus,
+    Expression<String>? postingStatus,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
   }) {
@@ -1576,6 +1624,7 @@ class AccountsCompanion extends UpdateCompanion<Account> {
         'current_balance_cents': currentBalanceCents,
       if (isActive != null) 'is_active': isActive,
       if (syncStatus != null) 'sync_status': syncStatus,
+      if (postingStatus != null) 'posting_status': postingStatus,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
     });
@@ -1591,6 +1640,7 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     Value<int>? currentBalanceCents,
     Value<bool>? isActive,
     Value<String>? syncStatus,
+    Value<PostingStatus>? postingStatus,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
   }) {
@@ -1604,6 +1654,7 @@ class AccountsCompanion extends UpdateCompanion<Account> {
       currentBalanceCents: currentBalanceCents ?? this.currentBalanceCents,
       isActive: isActive ?? this.isActive,
       syncStatus: syncStatus ?? this.syncStatus,
+      postingStatus: postingStatus ?? this.postingStatus,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
@@ -1639,6 +1690,11 @@ class AccountsCompanion extends UpdateCompanion<Account> {
     if (syncStatus.present) {
       map['sync_status'] = Variable<String>(syncStatus.value);
     }
+    if (postingStatus.present) {
+      map['posting_status'] = Variable<String>(
+        $AccountsTable.$converterpostingStatus.toSql(postingStatus.value),
+      );
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -1660,6 +1716,7 @@ class AccountsCompanion extends UpdateCompanion<Account> {
           ..write('currentBalanceCents: $currentBalanceCents, ')
           ..write('isActive: $isActive, ')
           ..write('syncStatus: $syncStatus, ')
+          ..write('postingStatus: $postingStatus, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -2514,6 +2571,7 @@ typedef $$AccountsTableCreateCompanionBuilder =
       Value<int> currentBalanceCents,
       Value<bool> isActive,
       Value<String> syncStatus,
+      Value<PostingStatus> postingStatus,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
     });
@@ -2528,6 +2586,7 @@ typedef $$AccountsTableUpdateCompanionBuilder =
       Value<int> currentBalanceCents,
       Value<bool> isActive,
       Value<String> syncStatus,
+      Value<PostingStatus> postingStatus,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
     });
@@ -2602,6 +2661,12 @@ class $$AccountsTableFilterComposer
   ColumnFilters<String> get syncStatus => $composableBuilder(
     column: $table.syncStatus,
     builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<PostingStatus, PostingStatus, String>
+  get postingStatus => $composableBuilder(
+    column: $table.postingStatus,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
@@ -2687,6 +2752,11 @@ class $$AccountsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get postingStatus => $composableBuilder(
+    column: $table.postingStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -2764,6 +2834,12 @@ class $$AccountsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumnWithTypeConverter<PostingStatus, String> get postingStatus =>
+      $composableBuilder(
+        column: $table.postingStatus,
+        builder: (column) => column,
+      );
+
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
@@ -2831,6 +2907,7 @@ class $$AccountsTableTableManager
                 Value<int> currentBalanceCents = const Value.absent(),
                 Value<bool> isActive = const Value.absent(),
                 Value<String> syncStatus = const Value.absent(),
+                Value<PostingStatus> postingStatus = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
               }) => AccountsCompanion(
@@ -2843,6 +2920,7 @@ class $$AccountsTableTableManager
                 currentBalanceCents: currentBalanceCents,
                 isActive: isActive,
                 syncStatus: syncStatus,
+                postingStatus: postingStatus,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
               ),
@@ -2857,6 +2935,7 @@ class $$AccountsTableTableManager
                 Value<int> currentBalanceCents = const Value.absent(),
                 Value<bool> isActive = const Value.absent(),
                 Value<String> syncStatus = const Value.absent(),
+                Value<PostingStatus> postingStatus = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
               }) => AccountsCompanion.insert(
@@ -2869,6 +2948,7 @@ class $$AccountsTableTableManager
                 currentBalanceCents: currentBalanceCents,
                 isActive: isActive,
                 syncStatus: syncStatus,
+                postingStatus: postingStatus,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
               ),

@@ -20,6 +20,8 @@ class Accounts extends Table {
   BoolColumn get isActive => boolean().withDefault(const Constant(true))();
 
   TextColumn get syncStatus => text().withDefault(const Constant('local'))();
+  
+  TextColumn get postingStatus => textEnum<PostingStatus>().clientDefault(() => PostingStatus.draft.name)();
 
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 
@@ -30,3 +32,5 @@ class Accounts extends Table {
     {accountCode},
   ];
 }
+
+enum PostingStatus {draft, posted, locked}

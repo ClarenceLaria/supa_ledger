@@ -56,9 +56,13 @@ class _ParsedTransactionsTableState
     final colors = theme.colorScheme;
 
     return Consumer2<MpesaImportViewModel, ChartsOfAccountsViewModel>(
-      builder: (context, mpesaVm, accountsmpesaVm, _) {
+      builder: (context, mpesaVm, accountsVm, _) {
         final transactions = mpesaVm.paginatedReviewTransactions;
         final allTransactions = mpesaVm.reviewTransactions;
+        final accounts = accountsVm.accounts;
+        for(final account in accounts){
+          print("Account ${account.name}");
+        }
 
         if (allTransactions.isEmpty) {
           return const Center(
