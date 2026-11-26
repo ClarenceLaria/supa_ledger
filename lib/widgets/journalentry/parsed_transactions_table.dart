@@ -36,7 +36,6 @@ class ParsedTransactionsTable extends StatefulWidget {
 class _ParsedTransactionsTableState
     extends State<ParsedTransactionsTable> {
   final Set<String> _selectedIds = {};
-  final Map<String, int> _selectedAccounts = {};
 
   static const double _tableWidth = 1500;
 
@@ -51,6 +50,7 @@ class _ParsedTransactionsTableState
         final transactions = mpesaVm.paginatedReviewTransactions;
         final allTransactions = mpesaVm.reviewTransactions;
         final accounts = accountsVm.accounts;
+        final selectedAccounts = mpesaVm.selectedAccounts;
 
         if (allTransactions.isEmpty) {
           return const Center(
@@ -60,8 +60,7 @@ class _ParsedTransactionsTableState
 
         final readyTransactions = allTransactions.where(
           (transaction) =>
-              _selectedAccounts[transaction.id] != null &&
-              _selectedAccounts[transaction.id] != 'Unclassified',
+              selectedAccounts[transaction.id] != null,
         ).toList();
 
         final selectedTransactions = allTransactions.where(
@@ -70,8 +69,7 @@ class _ParsedTransactionsTableState
 
         final selectedReadyTransactions = selectedTransactions.where(
           (transaction) =>
-              _selectedAccounts[transaction.id] != null &&
-              _selectedAccounts[transaction.id] != 'Unclassified',
+              selectedAccounts[transaction.id] != null,
         ).toList();
 
         final allPageSelected = transactions.isNotEmpty &&
@@ -95,7 +93,7 @@ class _ParsedTransactionsTableState
                 readyCount: readyTransactions.length,
                 colors: colors,
                 selectedIds: _selectedIds,
-                selectedAccounts: _selectedAccounts,
+                selectedAccounts: selectedAccounts,
                 onConsolidate: widget.onConsolidate,
                 onSaveReady: widget.onSaveReady,
               ),
@@ -128,7 +126,7 @@ class _ParsedTransactionsTableState
                     children: [
                       _buildHeaderRow(allPageSelected, mpesaVm),
                       ...transactions.map(
-                        (transaction) => _buildTransactionRow(transaction, colors, theme, mpesaVm, accounts),
+                        (transaction) => _buildTransactionRow(transaction, colors, theme, mpesaVm, accounts, selectedAccounts),
                       ),
                     ],
                   ),
@@ -190,10 +188,11 @@ class _ParsedTransactionsTableState
     ThemeData theme,
     MpesaImportViewModel mpesaVm,
     List<LedgerAccount> accounts,
+    Map<String, int?> selectedAccounts,
   ) {
     final selected = _selectedIds.contains(transaction.id);
-    final classification = _selectedAccounts[transaction.id];
-    final ready = classification != null && classification != 'Unclassified';
+    final classification = selectedAccounts[transaction.id];
+    final ready = classification != null;
     final missingDescription = transaction.hasMissingDescription;
 
     return TableRow(
@@ -235,16 +234,14 @@ class _ParsedTransactionsTableState
 
         // Accounting intent
         _bodyCell(
-          ClassificationDropdown(selectedAccounts: _selectedAccounts, accounts: accounts, transaction: transaction, 
-            onChanged: (transactionId, accountId) {
-              mpesaVm.selectAccountForTransaction(transactionId!, accountId);
-            }
+          ClassificationDropdown(selectedAccounts: selectedAccounts, accounts: accounts, transaction: transaction, 
+            onChanged: mpesaVm.selectAccountForTransaction,
           ),
         ),
 
         // Double-entry preview
         _bodyCell(
-          DoubleEntryPreview(transaction: transaction, accounts: accounts, selectedAccounts: _selectedAccounts)
+          DoubleEntryPreview(transaction: transaction, accounts: accounts, selectedAccounts: selectedAccounts)
         ),
 
         // Status

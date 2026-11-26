@@ -234,10 +234,10 @@ class MpesaImportViewModel extends ChangeNotifier{
   }
 
   void selectAccountForTransaction(
-    String transactionId,
+    String? transactionId,
     int? accountId,
   ) {
-    selectedAccounts[transactionId] = accountId;
+    selectedAccounts[transactionId!] = accountId;
     notifyListeners();
   }
 }

@@ -5,7 +5,7 @@ import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_r
 
 class DoubleEntryPreview extends StatelessWidget {
   final MpesaReviewItem transaction;
-  final Map<String, int> selectedAccounts;
+  final Map<String, int?> selectedAccounts;
   final List<LedgerAccount> accounts;
 
   const DoubleEntryPreview({
@@ -18,8 +18,9 @@ class DoubleEntryPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final classification = selectedAccounts[transaction.id];
+    print("Account: $classification \n Transaction: $transaction \n Selected Accounts: $selectedAccounts");
 
-    if (classification == null || classification == 'Unclassified') {
+    if (classification == null) {
       return Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(

@@ -13,7 +13,7 @@ class ParsedTxnTblTopBar extends StatelessWidget {
   final Set<String> selectedIds;
   final Future<void> Function(List<MpesaReviewItem>)? onSaveReady;
   final Future<void> Function(List<MpesaReviewItem>)? onConsolidate;
-  final Map<String, int>? selectedAccounts;
+  final Map<String, int?> selectedAccounts;
 
   const ParsedTxnTblTopBar({
     super.key,
@@ -24,7 +24,7 @@ class ParsedTxnTblTopBar extends StatelessWidget {
     required this.selectedIds,
     this.onSaveReady,
     this.onConsolidate,
-    this.selectedAccounts
+    required this.selectedAccounts
   });
 
   @override
