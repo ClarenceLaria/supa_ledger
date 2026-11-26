@@ -18,7 +18,6 @@ class DoubleEntryPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final classification = selectedAccounts[transaction.id];
-    print("Account: $classification \n Transaction: $transaction \n Selected Accounts: $selectedAccounts");
 
     if (classification == null) {
       return Container(
@@ -38,18 +37,18 @@ class DoubleEntryPreview extends StatelessWidget {
       );
     }
 
-    final accountCode = accounts.where((acc) => acc.id == classification);
+    final account = accounts.where((acc) => acc.id == classification).first;
     final amount = transaction.amount;
     final isInflow = transaction.isMoneyReceived;
 
     final debitAccount = isInflow
         ? '1010 M-Pesa Till'
-        : '$accountCode $classification';
+        : '${account.accountCode} ${account.name}';
 
     final creditAccount = isInflow
-        ? '$accountCode $classification'
+        ? '${account.accountCode} ${account.name}'
         : '1010 M-Pesa Till';
-
+    print("IsInflow: $isInflow \nDebit Account: $debitAccount \nCredit Account: $creditAccount");
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
