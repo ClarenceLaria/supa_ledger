@@ -48,7 +48,6 @@ class DoubleEntryPreview extends StatelessWidget {
     final creditAccount = isInflow
         ? '${account.accountCode} ${account.name}'
         : '1010 M-Pesa Till';
-    print("IsInflow: $isInflow \nDebit Account: $debitAccount \nCredit Account: $creditAccount");
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(

@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:supa_ledger/features/accounts/domain/ledger_account.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_review_item.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_transaction.dart';
 import 'package:supa_ledger/features/mpesa_statement/data/parsers/unlock_pdf.dart';
@@ -89,6 +89,7 @@ class MpesaImportViewModel extends ChangeNotifier{
   String? get statementType => _statementType;
 
   final Map<String, int?> selectedAccounts = {};
+  LedgerAccount? globalExtractionAccount;
   
   Future<void> importStatement() async{
     if (_isImporting) return;

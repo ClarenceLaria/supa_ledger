@@ -1,22 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:supa_ledger/features/accounts/domain/ledger_account.dart';
+import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/charts_of_accounts.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/view_models/mpesa_import_view_model.dart';
-
-class LedgerAccountOption {
-  final String id;
-  final String code;
-  final String name;
-  final String accountType;
-
-  const LedgerAccountOption({
-    required this.id,
-    required this.code,
-    required this.name,
-    required this.accountType,
-  });
-
-  String get displayName => '$code - $name ($accountType)';
-}
 
 class GlobalHoldingLedgerAccount extends StatelessWidget {
   const GlobalHoldingLedgerAccount({super.key});
@@ -29,8 +15,8 @@ class GlobalHoldingLedgerAccount extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Consumer<MpesaImportViewModel>(
-      builder: (context, vm, child) {
+    return Consumer2<MpesaImportViewModel, ChartsOfAccountsViewModel>(
+      builder: (context, mpesaVm, accountVm, child) {
         return Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(
@@ -56,21 +42,10 @@ class GlobalHoldingLedgerAccount extends StatelessWidget {
                   _icon(),
         
                   const SizedBox(width: 12),
-        
-                  // Expanded(
-                  //   child: _accountDescription(theme),
-                  // ),
-        
-                  const SizedBox(width: 16),
-        
-                  // SizedBox(
-                  //   width: 310,
-                  //   child: _accountSelector(context),
-                  // ),
-        
-                  // const SizedBox(width: 8),
-        
-                  // _editButton(),
+          
+                  Expanded(
+                    child: _accountDescription(theme, context, mpesaVm, accountVm),
+                  ),
                 ],
               );
             },
@@ -97,7 +72,7 @@ class GlobalHoldingLedgerAccount extends StatelessWidget {
     );
   }
 
-  Widget _accountDescription(ThemeData theme, MpesaImportViewModel vm) {
+  Widget _accountDescription(ThemeData theme, BuildContext context, MpesaImportViewModel mpesaVm, ChartsOfAccountsViewModel accountVm) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -115,24 +90,39 @@ class GlobalHoldingLedgerAccount extends StatelessWidget {
                 color: Color(0xFF344054),
               ),
             ),
-            _activeBadge(),
+            _activeBadge(mpesaVm.transactionCount.toString()),
           ],
         ),
         const SizedBox(height: 4),
-        Text(
-          // '${vm.linkedTransactions} extracted transactions will post their '
-          'primary cash leg (DR for Inflows / CR for Outflows) '
-          'to this single account.',
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: const Color(0xFF667085),
-            fontSize: 11,
-          ),
+        Row(
+          children: [
+            Flexible(
+              child: Text(
+                '${mpesaVm.transactionCount} extracted transactions will post their '
+                'primary cash leg (DR for Inflows / CR for Outflows) '
+                'to this single account.',
+                softWrap: true,
+                
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: const Color(0xFF667085),
+                  fontSize: 11,
+                ),
+              ),
+            ),
+            SizedBox(
+              width: 310,
+              child: _accountSelector(context, mpesaVm, accountVm),
+            ),
+            const SizedBox(width: 8),
+  
+            _editButton(),
+          ],
         ),
       ],
     );
   }
 
-  Widget _activeBadge() {
+  Widget _activeBadge(String transactionCount) {
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: 7,
@@ -140,7 +130,7 @@ class GlobalHoldingLedgerAccount extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: _greenBackground,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(2),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -152,8 +142,8 @@ class GlobalHoldingLedgerAccount extends StatelessWidget {
           ),
           const SizedBox(width: 5),
           Text(
-            'Unified Holding Account Active · ',
-            // '$linkedTransactions Transactions Linked',
+            'Unified Holding Account Active · '
+            '$transactionCount Transactions Linked',
             style: const TextStyle(
               color: Color(0xFF047857),
               fontSize: 10,
@@ -165,82 +155,82 @@ class GlobalHoldingLedgerAccount extends StatelessWidget {
     );
   }
 
-  // Widget _accountSelector(BuildContext context) {
-  //   return DropdownButtonFormField<LedgerAccountOption>(
-  //     initialValue: selectedAccount,
-  //     isExpanded: true,
-  //     icon: const Icon(Icons.keyboard_arrow_down, size: 18),
-  //     decoration: InputDecoration(
-  //       isDense: true,
-  //       filled: true,
-  //       fillColor: const Color(0xFFF9FAFB),
-  //       contentPadding: const EdgeInsets.symmetric(
-  //         horizontal: 10,
-  //         vertical: 10,
-  //       ),
-  //       border: OutlineInputBorder(
-  //         borderRadius: BorderRadius.circular(4),
-  //       ),
-  //       enabledBorder: OutlineInputBorder(
-  //         borderRadius: BorderRadius.circular(4),
-  //         borderSide: const BorderSide(
-  //           color: Color(0xFFD0D5DD),
-  //         ),
-  //       ),
-  //     ),
-  //     hint: const Text(
-  //       'Select holding account',
-  //       style: TextStyle(fontSize: 11),
-  //     ),
-  //     selectedItemBuilder: (context) {
-  //       return accounts.map((account) {
-  //         return Align(
-  //           alignment: Alignment.centerLeft,
-  //           child: Text(
-  //             account.displayName,
-  //             maxLines: 1,
-  //             overflow: TextOverflow.ellipsis,
-  //             style: const TextStyle(
-  //               fontSize: 11,
-  //               fontWeight: FontWeight.w600,
-  //             ),
-  //           ),
-  //         );
-  //       }).toList();
-  //     },
-  //     items: accounts.map((account) {
-  //       return DropdownMenuItem<LedgerAccountOption>(
-  //         value: account,
-  //         child: Text(
-  //           account.displayName,
-  //           overflow: TextOverflow.ellipsis,
-  //           style: const TextStyle(fontSize: 11),
-  //         ),
-  //       );
-  //     }).toList(),
-  //     onChanged: onAccountChanged,
-  //   );
-  // }
+  Widget _accountSelector(BuildContext context, MpesaImportViewModel mpesaVm, ChartsOfAccountsViewModel accountVm) {
+    return DropdownButtonFormField<LedgerAccount>(
+      initialValue: mpesaVm.globalExtractionAccount,
+      isExpanded: true,
+      icon: const Icon(Icons.keyboard_arrow_down, size: 18),
+      decoration: InputDecoration(
+        isDense: true,
+        filled: true,
+        fillColor: const Color(0xFFF9FAFB),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 10,
+          vertical: 10,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(4),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(4),
+          borderSide: const BorderSide(
+            color: Color(0xFFD0D5DD),
+          ),
+        ),
+      ),
+      hint: const Text(
+        'Select holding account',
+        style: TextStyle(fontSize: 11),
+      ),
+      selectedItemBuilder: (context) {
+        return accountVm.accounts.map((account) {
+          return Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              account.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          );
+        }).toList();
+      },
+      items: accountVm.accounts.map((account) {
+        return DropdownMenuItem<LedgerAccount>(
+          value: account,
+          child: Text(
+            account.name,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 11),
+          ),
+        );
+      }).toList(),
+      onChanged: (value){},
+    );
+  }
 
-  // Widget _editButton() {
-  //   return OutlinedButton(
-  //     onPressed: onEditLedger,
-  //     style: OutlinedButton.styleFrom(
-  //       padding: const EdgeInsets.symmetric(
-  //         horizontal: 12,
-  //         vertical: 10,
-  //       ),
-  //       minimumSize: Size.zero,
-  //       shape: RoundedRectangleBorder(
-  //         borderRadius: BorderRadius.circular(4),
-  //       ),
-  //     ),
-  //     child: const Text(
-  //       'Edit GL',
-  //       style: TextStyle(fontSize: 11),
-  //     ),
-  //   );
-  // }
+  Widget _editButton() {
+    return OutlinedButton(
+      onPressed: (){},
+      style: OutlinedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 10,
+        ),
+        minimumSize: Size.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(4),
+        ),
+      ),
+      child: const Text(
+        'Edit GL',
+        style: TextStyle(fontSize: 11),
+      ),
+    );
+  }
 
   Widget _buildCompactLayout(BuildContext context) {
     return Column(

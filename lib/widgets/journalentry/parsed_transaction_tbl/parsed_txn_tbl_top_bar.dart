@@ -67,7 +67,7 @@ class ParsedTxnTblTopBar extends StatelessWidget {
             onPressed: readyCount == 0 || onSaveReady == null
                 ? null
                 : () => onSaveReady!(vm.reviewTransactions.where(
-                    (transaction) => selectedAccounts![transaction.id] != null 
+                    (transaction) => selectedAccounts[transaction.id] != null 
                   ).toList()),
             icon: const Icon(Icons.check_circle_outline, size: 16),
             label: Text('Save All Ready ($readyCount)'),
