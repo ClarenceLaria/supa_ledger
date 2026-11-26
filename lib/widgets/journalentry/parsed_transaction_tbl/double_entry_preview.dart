@@ -1,22 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:supa_ledger/features/accounts/domain/ledger_account.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_review_item.dart';
 
 class DoubleEntryPreview extends StatelessWidget {
   final MpesaReviewItem transaction;
-  final Map<String, String> classifications;
-  final Map<String, String> classificationAccounts;
+  final Map<String, int> selectedAccounts;
+  final List<LedgerAccount> accounts;
 
   const DoubleEntryPreview({
     super.key,
     required this.transaction,
-    required this.classificationAccounts,
-    required this.classifications,    
+    required this.accounts,
+    required this.selectedAccounts,    
   });
 
   @override
   Widget build(BuildContext context) {
-    final classification = classifications[transaction.id];
+    final classification = selectedAccounts[transaction.id];
 
     if (classification == null || classification == 'Unclassified') {
       return Container(
@@ -36,7 +37,7 @@ class DoubleEntryPreview extends StatelessWidget {
       );
     }
 
-    final accountCode = classificationAccounts[classification]!;
+    final accountCode = accounts.where((acc) => acc.id == classification);
     final amount = transaction.amount;
     final isInflow = transaction.isMoneyReceived;
 

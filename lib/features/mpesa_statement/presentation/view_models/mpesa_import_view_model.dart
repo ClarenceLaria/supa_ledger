@@ -88,6 +88,8 @@ class MpesaImportViewModel extends ChangeNotifier{
   String? get fileError => _fileError;
   String? get statementType => _statementType;
 
+  final Map<String, int?> selectedAccounts = {};
+  
   Future<void> importStatement() async{
     if (_isImporting) return;
     _isImporting = true;
@@ -228,6 +230,14 @@ class MpesaImportViewModel extends ChangeNotifier{
     } else {
       _selectedIds.remove(id);
     }
+    notifyListeners();
+  }
+
+  void selectAccountForTransaction(
+    String transactionId,
+    int? accountId,
+  ) {
+    selectedAccounts[transactionId] = accountId;
     notifyListeners();
   }
 }

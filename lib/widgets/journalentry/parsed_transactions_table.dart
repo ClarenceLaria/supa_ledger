@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:supa_ledger/features/accounts/domain/ledger_account.dart';
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/charts_of_accounts.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/view_models/mpesa_import_view_model.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_review_item.dart';
@@ -35,20 +36,10 @@ class ParsedTransactionsTable extends StatefulWidget {
 class _ParsedTransactionsTableState
     extends State<ParsedTransactionsTable> {
   final Set<String> _selectedIds = {};
-  final Map<String, String> _classifications = {};
+  final Map<String, int> _selectedAccounts = {};
 
   static const double _tableWidth = 1500;
 
-  static const Map<String, String> _classificationAccounts = {
-    'Sales Revenue (4010)': '4010',
-    'Supplier / Stock Purchases': '5010',
-    'Operating Expenses': '6010',
-    'Owner\'s Drawings (3020)': '3020',
-    'Inter-Account Transfer': '1020',
-    'Customer Refunds': '4020',
-    'Other Income': '4090',
-    'Unclassified': '',
-  };
 
   @override
   Widget build(BuildContext context) {
@@ -60,9 +51,6 @@ class _ParsedTransactionsTableState
         final transactions = mpesaVm.paginatedReviewTransactions;
         final allTransactions = mpesaVm.reviewTransactions;
         final accounts = accountsVm.accounts;
-        for(final account in accounts){
-          print("Account ${account.name}");
-        }
 
         if (allTransactions.isEmpty) {
           return const Center(
@@ -72,8 +60,8 @@ class _ParsedTransactionsTableState
 
         final readyTransactions = allTransactions.where(
           (transaction) =>
-              _classifications[transaction.id] != null &&
-              _classifications[transaction.id] != 'Unclassified',
+              _selectedAccounts[transaction.id] != null &&
+              _selectedAccounts[transaction.id] != 'Unclassified',
         ).toList();
 
         final selectedTransactions = allTransactions.where(
@@ -82,8 +70,8 @@ class _ParsedTransactionsTableState
 
         final selectedReadyTransactions = selectedTransactions.where(
           (transaction) =>
-              _classifications[transaction.id] != null &&
-              _classifications[transaction.id] != 'Unclassified',
+              _selectedAccounts[transaction.id] != null &&
+              _selectedAccounts[transaction.id] != 'Unclassified',
         ).toList();
 
         final allPageSelected = transactions.isNotEmpty &&
@@ -107,7 +95,7 @@ class _ParsedTransactionsTableState
                 readyCount: readyTransactions.length,
                 colors: colors,
                 selectedIds: _selectedIds,
-                classifications: _classifications,
+                selectedAccounts: _selectedAccounts,
                 onConsolidate: widget.onConsolidate,
                 onSaveReady: widget.onSaveReady,
               ),
@@ -140,7 +128,7 @@ class _ParsedTransactionsTableState
                     children: [
                       _buildHeaderRow(allPageSelected, mpesaVm),
                       ...transactions.map(
-                        (transaction) => _buildTransactionRow(transaction, colors, theme, mpesaVm),
+                        (transaction) => _buildTransactionRow(transaction, colors, theme, mpesaVm, accounts),
                       ),
                     ],
                   ),
@@ -201,9 +189,10 @@ class _ParsedTransactionsTableState
     ColorScheme colors,
     ThemeData theme,
     MpesaImportViewModel mpesaVm,
+    List<LedgerAccount> accounts,
   ) {
     final selected = _selectedIds.contains(transaction.id);
-    final classification = _classifications[transaction.id];
+    final classification = _selectedAccounts[transaction.id];
     final ready = classification != null && classification != 'Unclassified';
     final missingDescription = transaction.hasMissingDescription;
 
@@ -246,23 +235,16 @@ class _ParsedTransactionsTableState
 
         // Accounting intent
         _bodyCell(
-          ClassificationDropdown(classifications: _classifications, classificationAccounts: _classificationAccounts, transaction: transaction, 
-            onChanged:(value) { 
-              setState(() {
-                if (value == null || value == 'Unclassified') {
-                  _classifications.remove(transaction.id);
-                } else {
-                  _classifications[transaction.id] = value;
-                }
-                },
-              );
+          ClassificationDropdown(selectedAccounts: _selectedAccounts, accounts: accounts, transaction: transaction, 
+            onChanged: (transactionId, accountId) {
+              mpesaVm.selectAccountForTransaction(transactionId!, accountId);
             }
           ),
         ),
 
         // Double-entry preview
         _bodyCell(
-          DoubleEntryPreview(transaction: transaction, classificationAccounts: _classificationAccounts, classifications: _classifications)
+          DoubleEntryPreview(transaction: transaction, accounts: accounts, selectedAccounts: _selectedAccounts)
         ),
 
         // Status

@@ -1,32 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/features/accounts/domain/ledger_account.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/models/mpesa_review_item.dart';
 
-class ClassificationDropdown extends StatefulWidget {
-  final Map<String, String> classifications;
-  final Map<String, String> classificationAccounts;
+class ClassificationDropdown extends StatelessWidget {
+  final List<LedgerAccount> accounts;
+  final Map<String, int?> selectedAccounts;
   final MpesaReviewItem transaction;
-  final Function(String?)? onChanged;
+  final Function(String? transactionId, int? accountId)? onChanged;
 
   const ClassificationDropdown({
     super.key, 
-    required this.classifications,
-    required this.classificationAccounts,
+    required this.selectedAccounts,
     required this.transaction,
     required this.onChanged,
+    required this.accounts,
   });
 
-  @override
-  State<ClassificationDropdown> createState() => _ClassificationDropdownState();
-}
-
-class _ClassificationDropdownState extends State<ClassificationDropdown> {
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        DropdownButtonFormField<String>(
-          initialValue: widget.classifications[widget.transaction.id],
+        DropdownButtonFormField<int>(
+          initialValue: selectedAccounts[transaction.id],
           isExpanded: true,
           decoration: InputDecoration(
             isDense: true,
@@ -42,17 +38,19 @@ class _ClassificationDropdownState extends State<ClassificationDropdown> {
             'Select classification',
             style: TextStyle(fontSize: 11),
           ),
-          items: widget.classificationAccounts.keys.map((account) {
-            return DropdownMenuItem(
-              value: account,
+          items: accounts.map((account) {
+            return DropdownMenuItem<int>(
+              value: account.id,
               child: Text(
-                account,
+                '${account.accountCode} - ${account.name}',
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(fontSize: 11),
               ),
             );
           }).toList(),
-          onChanged: widget.onChanged
+          onChanged: (accountId) {
+            onChanged?.call(transaction.id, accountId);
+          },
         ),
       ],
     );

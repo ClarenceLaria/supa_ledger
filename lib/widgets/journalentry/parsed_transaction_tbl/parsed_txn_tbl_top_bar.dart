@@ -13,7 +13,7 @@ class ParsedTxnTblTopBar extends StatelessWidget {
   final Set<String> selectedIds;
   final Future<void> Function(List<MpesaReviewItem>)? onSaveReady;
   final Future<void> Function(List<MpesaReviewItem>)? onConsolidate;
-  final Map<String, String>? classifications;
+  final Map<String, int>? selectedAccounts;
 
   const ParsedTxnTblTopBar({
     super.key,
@@ -24,7 +24,7 @@ class ParsedTxnTblTopBar extends StatelessWidget {
     required this.selectedIds,
     this.onSaveReady,
     this.onConsolidate,
-    this.classifications,
+    this.selectedAccounts
   });
 
   @override
@@ -67,9 +67,7 @@ class ParsedTxnTblTopBar extends StatelessWidget {
             onPressed: readyCount == 0 || onSaveReady == null
                 ? null
                 : () => onSaveReady!(vm.reviewTransactions.where(
-                    (transaction) =>
-                        classifications![transaction.id] != null &&
-                        classifications![transaction.id] != 'Unclassified',
+                    (transaction) => selectedAccounts![transaction.id] != null 
                   ).toList()),
             icon: const Icon(Icons.check_circle_outline, size: 16),
             label: Text('Save All Ready ($readyCount)'),
