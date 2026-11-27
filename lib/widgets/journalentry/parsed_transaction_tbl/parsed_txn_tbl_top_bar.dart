@@ -64,7 +64,7 @@ class ParsedTxnTblTopBar extends StatelessWidget {
             )), selectedTransactions: selectedTransactions,),
 
           OutlinedButton.icon(
-            onPressed: readyCount == 0 || onSaveReady == null
+            onPressed: readyCount == 0 || onSaveReady == null || vm.globalExtractionAccount == null
                 ? null
                 : () => onSaveReady!(vm.reviewTransactions.where(
                     (transaction) => selectedAccounts[transaction.id] != null 

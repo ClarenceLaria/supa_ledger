@@ -93,7 +93,7 @@ class GlobalHoldingLedgerAccount extends StatelessWidget {
             _activeBadge(mpesaVm.transactionCount.toString()),
           ],
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 8),
         Row(
           children: [
             Flexible(
@@ -109,6 +109,7 @@ class GlobalHoldingLedgerAccount extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(width: 10),
             SizedBox(
               width: 310,
               child: _accountSelector(context, mpesaVm, accountVm),
@@ -220,9 +221,8 @@ class GlobalHoldingLedgerAccount extends StatelessWidget {
           horizontal: 12,
           vertical: 10,
         ),
-        minimumSize: Size.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(4),
+          borderRadius: BorderRadius.circular(2),
         ),
       ),
       child: const Text(
