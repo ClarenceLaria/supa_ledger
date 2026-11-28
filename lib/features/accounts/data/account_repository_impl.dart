@@ -157,7 +157,7 @@ class AccountRepositoryImpl implements AccountRepository {
         currentBalanceCents: Value(account.currentBalanceCents),
         isActive: Value(account.isActive),
         syncStatus: Value(account.syncStatus),
-        postingStatus: Value(PostingStatus.posted),
+        postingStatus: Value(account.postingStatus),
       ),
     );
   }

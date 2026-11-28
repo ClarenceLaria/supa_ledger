@@ -57,7 +57,7 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
   List<LedgerAccount>? _glAccounts;
   String? _glAccountsError;
   bool? _isGlAccountsLoading;
-  
+
   List<LedgerAccount>? get glAccounts => _glAccounts;
   String? get glAccountsError => _glAccountsError;
   bool? get isGlAccountsLoading => _isGlAccountsLoading;
@@ -165,8 +165,8 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
   }
 
   Future<void> addAccount (LedgerAccount account) async {
-    if (account.name.trim().isEmpty || account.openingBalanceCents == 0) {
-      _errorMessage = "Account Name and Opening Balance are Required";
+    if (account.name.trim().isEmpty) {
+      _errorMessage = "Account Name is Required";
       return;
     }
 

@@ -18,6 +18,7 @@ class PopupFooter extends StatelessWidget {
     return Consumer2<AddAccountFormProvider, ChartsOfAccountsViewModel>(
       builder: (context, addAccountProvider, chartProvider, child) {
         LedgerAccount account = LedgerAccount(accountCode: addAccountProvider.accountCode, name: addAccountProvider.accountName, accountSubTypeId: addAccountProvider.accountSubtypeId, openingBalanceCents: addAccountProvider.openingBalanceCents, currentBalanceCents: addAccountProvider.openingBalanceCents, description: addAccountProvider.description, isActive: addAccountProvider.isActive, syncStatus: addAccountProvider.syncStatus, postingStatus: PostingStatus.posted);
+        LedgerAccount draftAccount = LedgerAccount(accountCode: addAccountProvider.accountCode, name: addAccountProvider.accountName, accountSubTypeId: addAccountProvider.accountSubtypeId, openingBalanceCents: 0, currentBalanceCents: 0, description: addAccountProvider.description, isActive: addAccountProvider.isActive, syncStatus: addAccountProvider.syncStatus, postingStatus: PostingStatus.draft);
         return Container(
           color: theme.colorScheme.surface,
           padding: EdgeInsets.all(10),
@@ -27,7 +28,17 @@ class PopupFooter extends StatelessWidget {
             children: [
               CustomCheckbox(label: "Create recurring auto-reversal entry"),
               Spacer(),
-              CustomOutlinedButton(onPressed: () {}, btnText: "Save as Draft"),
+              CustomOutlinedButton(onPressed: () {
+                if(addAccountProvider.accountName.isEmpty) {toast(context, isError: true, text: "An Account Type, Subtype and Name are required");return;}
+                chartProvider.addAccount(draftAccount);
+                if(chartProvider.errorMessage == null){
+                  Navigator.pop(context);
+                  addAccountProvider.resetForm();
+                  toast(context, text: "Draft saved Successfully");
+                } else {
+                  toast(context, isError: true, text: chartProvider.errorMessage);
+                }
+              }, btnText: "Save as Draft"),
               SizedBox(width: 10),
               TextButton(
                 onPressed: () {
