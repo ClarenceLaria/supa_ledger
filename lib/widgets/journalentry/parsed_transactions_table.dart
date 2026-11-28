@@ -49,7 +49,7 @@ class _ParsedTransactionsTableState
       builder: (context, mpesaVm, accountsVm, _) {
         final transactions = mpesaVm.paginatedReviewTransactions;
         final allTransactions = mpesaVm.reviewTransactions;
-        final accounts = accountsVm.accounts;
+        final accounts = accountsVm.glAccounts;
         final selectedAccounts = mpesaVm.selectedAccounts;
 
         if (allTransactions.isEmpty) {
@@ -126,7 +126,7 @@ class _ParsedTransactionsTableState
                     children: [
                       _buildHeaderRow(allPageSelected, mpesaVm),
                       ...transactions.map(
-                        (transaction) => _buildTransactionRow(transaction, colors, theme, mpesaVm, accounts, selectedAccounts),
+                        (transaction) => _buildTransactionRow(transaction, colors, theme, mpesaVm, accounts!, selectedAccounts),
                       ),
                     ],
                   ),

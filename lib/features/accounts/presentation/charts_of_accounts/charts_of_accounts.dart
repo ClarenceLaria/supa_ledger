@@ -53,6 +53,38 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
   int get liabilitiesAndEquityCents => totalLiabilitiesCents + totalEquityCents;
   int get accountingEqtnDifference => totalAssetsCents - liabilitiesAndEquityCents;
   
+  StreamSubscription<List<LedgerAccount>>? _glAccountsSubscription;
+  List<LedgerAccount>? _glAccounts;
+  String? _glAccountsError;
+  bool? _isGlAccountsLoading;
+  
+  List<LedgerAccount>? get glAccounts => _glAccounts;
+  String? get glAccountsError => _glAccountsError;
+  bool? get isGlAccountsLoading => _isGlAccountsLoading;
+
+  void fetchGLAccounts() async {
+    if(_glAccountsSubscription != null) return;
+
+    _isGlAccountsLoading = true;
+    _glAccountsError = null;
+    notifyListeners();
+
+    _glAccountsSubscription = _repository.watchAccounts().listen(
+      (acc){
+        _glAccounts = acc;
+        _isGlAccountsLoading = false;
+        _glAccountsError = null;
+      notifyListeners();
+        notifyListeners();
+      },
+      onError: (Object error) {
+        _isGlAccountsLoading = false;
+        _glAccountsError = 'Failed to fetch General Ledger Accounts $error';
+        notifyListeners();
+      },
+    );
+  }
+
   AccountTypeModel? _findAccountingtype(String name) {
     for(final accountType in accountingEquation) {
       if(accountType.name.toLowerCase() == name.toLowerCase()) {
@@ -84,6 +116,7 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
     );
     startTrialBalance();
     startAccountingEquation();
+    fetchGLAccounts();
   }
 
   void startTrialBalance() {

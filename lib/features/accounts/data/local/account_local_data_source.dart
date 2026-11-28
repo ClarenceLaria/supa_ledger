@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:supa_ledger/core/database/app_database.dart';
+import 'package:supa_ledger/core/database/tables/account_table.dart';
 import 'package:supa_ledger/features/accounts/domain/account_type_model.dart';
 import 'package:supa_ledger/features/accounts/domain/charts_of_accounts_model.dart';
 import 'package:supa_ledger/features/accounts/domain/ledger_account.dart';
@@ -24,7 +25,7 @@ class AccountLocalDataSource {
   Stream<List<Account>> watchAccounts() {
     return (_database.select(
       _database.accounts,
-    )..orderBy([(account) => OrderingTerm.asc(account.accountCode)])).watch();
+    )..where((acc) => acc.isActive.equals(true) & acc.postingStatus.equals(PostingStatus.posted.name))..orderBy([(account) => OrderingTerm.asc(account.accountCode)])).watch();
   }
 
   Stream<List<AccountHierarchyRow>> watchChartHierarchy() {
