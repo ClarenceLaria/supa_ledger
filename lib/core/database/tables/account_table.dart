@@ -33,4 +33,4 @@ class Accounts extends Table {
   ];
 }
 
-enum PostingStatus {draft, posted, locked}
+enum PostingStatus {draft, posted}

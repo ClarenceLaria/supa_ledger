@@ -11,7 +11,11 @@ class AccountingPeriods extends Table {
 
   TextColumn get status => textEnum<AccountingPeriodStatus>().clientDefault(() => AccountingPeriodStatus.open.name)();
 
+  BoolColumn get isOpeningPeriod => boolean()();
+
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  
+  DateTimeColumn get lockedAt => dateTime().nullable()();
 }
 
 enum AccountingPeriodStatus {open, closed}
