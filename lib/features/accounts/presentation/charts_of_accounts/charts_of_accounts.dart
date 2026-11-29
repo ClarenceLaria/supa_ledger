@@ -58,7 +58,7 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
   String? _glAccountsError;
   bool? _isGlAccountsLoading;
 
-  List<LedgerAccount>? get glAccounts => _glAccounts;
+  List<LedgerAccount> get glAccounts => _glAccounts!;
   String? get glAccountsError => _glAccountsError;
   bool? get isGlAccountsLoading => _isGlAccountsLoading;
 

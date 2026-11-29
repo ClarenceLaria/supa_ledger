@@ -23,9 +23,16 @@ class AccountLocalDataSource {
   final AppDatabase _database;
 
   Stream<List<Account>> watchAccounts() {
-    return (_database.select(
-      _database.accounts,
-    )..where((acc) => acc.isActive.equals(true) & acc.postingStatus.equals(PostingStatus.posted.name))..orderBy([(account) => OrderingTerm.asc(account.accountCode)])).watch();
+    return (_database.select(_database.accounts)
+      ..where(
+        (acc) =>
+            acc.isActive.equals(true) &
+            acc.postingStatus.equals(PostingStatus.posted.name),
+      )
+      ..orderBy([
+        (account) => OrderingTerm.asc(account.accountCode),
+      ]))
+    .watch();
   }
 
   Stream<List<AccountHierarchyRow>> watchChartHierarchy() {
