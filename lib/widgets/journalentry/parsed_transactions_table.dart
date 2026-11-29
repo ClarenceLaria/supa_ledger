@@ -126,7 +126,7 @@ class _ParsedTransactionsTableState
                     children: [
                       _buildHeaderRow(allPageSelected, mpesaVm),
                       ...transactions.map(
-                        (transaction) => _buildTransactionRow(transaction, colors, theme, mpesaVm, accounts!, selectedAccounts),
+                        (transaction) => _buildTransactionRow(transaction, colors, theme, mpesaVm, accounts, selectedAccounts),
                       ),
                     ],
                   ),
