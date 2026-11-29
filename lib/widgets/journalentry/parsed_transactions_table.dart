@@ -241,7 +241,7 @@ class _ParsedTransactionsTableState
 
         // Double-entry preview
         _bodyCell(
-          DoubleEntryPreview(transaction: transaction, accounts: accounts, selectedAccounts: selectedAccounts)
+          DoubleEntryPreview(transaction: transaction, accounts: accounts, selectedAccounts: selectedAccounts, globalAccount: mpesaVm.globalExtractionAccount!,)
         ),
 
         // Status

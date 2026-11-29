@@ -7,12 +7,14 @@ class DoubleEntryPreview extends StatelessWidget {
   final MpesaReviewItem transaction;
   final Map<String, int?> selectedAccounts;
   final List<LedgerAccount> accounts;
+  final LedgerAccount globalAccount;
 
   const DoubleEntryPreview({
     super.key,
     required this.transaction,
     required this.accounts,
     required this.selectedAccounts,    
+    required this.globalAccount,    
   });
 
   @override
@@ -42,12 +44,12 @@ class DoubleEntryPreview extends StatelessWidget {
     final isInflow = transaction.isMoneyReceived;
 
     final debitAccount = isInflow
-        ? '1010 M-Pesa Till'
+        ? '${globalAccount.accountCode} ${globalAccount.name}'
         : '${account.accountCode} ${account.name}';
 
     final creditAccount = isInflow
         ? '${account.accountCode} ${account.name}'
-        : '1010 M-Pesa Till';
+        : '${globalAccount.accountCode} ${globalAccount.name}';
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(

@@ -67,7 +67,9 @@ class GlobalAccountDropdown extends StatelessWidget {
           ),
         );
       }).toList(),
-      onChanged: (value){},
+      onChanged: (value){
+        mpesaVm.setGlobalAccount(value!);
+      },
     );
   }
 }

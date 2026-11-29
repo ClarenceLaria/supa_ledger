@@ -89,7 +89,8 @@ class MpesaImportViewModel extends ChangeNotifier{
   String? get statementType => _statementType;
 
   final Map<String, int?> selectedAccounts = {};
-  LedgerAccount? globalExtractionAccount;
+  LedgerAccount? _globalExtractionAccount;
+  LedgerAccount? get globalExtractionAccount => _globalExtractionAccount;
   
   Future<void> importStatement() async{
     if (_isImporting) return;
@@ -239,6 +240,11 @@ class MpesaImportViewModel extends ChangeNotifier{
     int? accountId,
   ) {
     selectedAccounts[transactionId!] = accountId;
+    notifyListeners();
+  }
+
+  void setGlobalAccount(LedgerAccount value){
+    _globalExtractionAccount = value;
     notifyListeners();
   }
 }
