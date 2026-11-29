@@ -49,7 +49,8 @@ class _ParsedTransactionsTableState
       builder: (context, mpesaVm, accountsVm, child) {
         final transactions = mpesaVm.paginatedReviewTransactions;
         final allTransactions = mpesaVm.reviewTransactions;
-        final accounts = accountsVm.glAccounts ?? [];
+        final globalAccountId = mpesaVm.globalExtractionAccount?.id;
+        final accounts = (accountsVm.glAccounts ?? []).where((acc) => globalAccountId == null || acc.id != globalAccountId).toList();
         final selectedAccounts = mpesaVm.selectedAccounts;
 
         if (allTransactions.isEmpty) {

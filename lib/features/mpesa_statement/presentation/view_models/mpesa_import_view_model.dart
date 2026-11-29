@@ -240,14 +240,14 @@ class MpesaImportViewModel extends ChangeNotifier{
     String? transactionId,
     int? accountId,
   ) {
-    if(accountId == globalExtractionAccount?.id) return;
-    
     selectedAccounts[transactionId!] = accountId;
     notifyListeners();
   }
 
-  void setGlobalAccount(LedgerAccount value){
-    _globalExtractionAccount = value;
+  void setGlobalAccount(LedgerAccount account){
+    _globalExtractionAccount = account;
+
+    selectedAccounts.removeWhere((txnId, accountId) => accountId == account.id);
     notifyListeners();
   }
 }
