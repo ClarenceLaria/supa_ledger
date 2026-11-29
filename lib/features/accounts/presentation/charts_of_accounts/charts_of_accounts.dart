@@ -56,11 +56,11 @@ class ChartsOfAccountsViewModel extends ChangeNotifier {
   StreamSubscription<List<LedgerAccount>>? _glAccountsSubscription;
   List<LedgerAccount>? _glAccounts;
   String? _glAccountsError;
-  bool? _isGlAccountsLoading;
+  bool _isGlAccountsLoading = false;
 
-  List<LedgerAccount> get glAccounts => _glAccounts!;
+  List<LedgerAccount>? get glAccounts => _glAccounts;
   String? get glAccountsError => _glAccountsError;
-  bool? get isGlAccountsLoading => _isGlAccountsLoading;
+  bool get isGlAccountsLoading => _isGlAccountsLoading;
 
   void fetchGLAccounts() async {
     if(_glAccountsSubscription != null) return;

@@ -57,7 +57,7 @@ class StatementTypeSelector extends StatelessWidget {
                           TextSpan(text: '● ', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: theme.colorScheme.secondary)),
                           TextSpan(text: 'Selected: ', style: TextStyle(fontSize: 12)),
                           TextSpan(text: '${selected?.title} • ', style: TextStyle(fontSize: 12,fontWeight: FontWeight.w700)),
-                          TextSpan(text: 'Auto-maps to ${provider.globalExtractionAccount?.name}', style: TextStyle(fontSize: 12,)),
+                          if(provider.globalExtractionAccount != null) TextSpan(text: 'Auto-maps to ${provider.globalExtractionAccount?.name}', style: TextStyle(fontSize: 12,)),
                         ])
                       ),
                     ),
