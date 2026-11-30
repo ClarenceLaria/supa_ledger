@@ -49,14 +49,12 @@ class PdfPasswordAndAction extends StatelessWidget {
                   icon: Icons.storage_outlined,
                   onPressed: () async {
                     final statementType = provider.statementType?.trim().toLowerCase();
-
+                    if(provider.globalExtractionAccount == null){
+                      toast(context, isError: true, text: 'Kindly select the Global $statementType Account',);
+                    }
                     // 1. Validate statement type.
                     if (statementType == null || statementType.isEmpty) {
-                      toast(
-                        context,
-                        isError: true,
-                        text: 'Kindly select a statement type',
-                      );
+                      toast( context, isError: true, text: 'Kindly select a statement type',                      );
                       return;
                     }
 
