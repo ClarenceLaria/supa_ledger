@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/widgets/accounting_period_popup/accounting_period_popup_header.dart';
+import 'package:supa_ledger/widgets/accounting_period_popup/accounting_period_summary.dart';
 
 class AccountingPeriodPopup extends StatelessWidget {
   const AccountingPeriodPopup({super.key});
@@ -10,7 +11,7 @@ class AccountingPeriodPopup extends StatelessWidget {
 
     return Dialog(
       backgroundColor: Colors.white,
-      insetPadding: EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+      insetPadding: EdgeInsets.symmetric(vertical: 24),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadiusGeometry.circular(2),
         side: const BorderSide(color: Colors.grey),
@@ -23,7 +24,7 @@ class AccountingPeriodPopup extends StatelessWidget {
           child: Column(
             children: [
               AccountingPeriodPopupHeader(),
-              
+              AccountingPeriodSummary(),
             ],
           ),
         ),
