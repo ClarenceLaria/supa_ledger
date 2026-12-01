@@ -1,14 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/widgets/accounting_period_popup/accounting_period_popup_header.dart';
 import 'package:supa_ledger/widgets/accounting_period_popup/accounting_period_summary.dart';
+import 'package:supa_ledger/widgets/accounting_period_popup/accounting_period_tabs.dart';
 
-class AccountingPeriodPopup extends StatelessWidget {
+class AccountingPeriodPopup extends StatefulWidget {
   const AccountingPeriodPopup({super.key});
+
+  @override
+  State<AccountingPeriodPopup> createState() => _AccountingPeriodPopupState();
+}
+
+class _AccountingPeriodPopupState extends State<AccountingPeriodPopup> {
+  int selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     final screen = MediaQuery.sizeOf(context);
-
+    
+    final List<AccountingTabItem> items = [
+      AccountingTabItem(icon: Icons.calendar_view_month_outlined, title: "All Periods (FY2026)"),
+      AccountingTabItem(icon: Icons.add_circle_outline, title: "New Fiscal Period / Month"),
+      AccountingTabItem(icon: Icons.tune, title: "Fiscal Rules & Grace Days"),
+      AccountingTabItem(icon: Icons.fact_check_outlined, title: "Closing Checklist"),
+    ];
     return Dialog(
       backgroundColor: Colors.white,
       insetPadding: EdgeInsets.symmetric(vertical: 24),
@@ -24,7 +38,10 @@ class AccountingPeriodPopup extends StatelessWidget {
           child: Column(
             children: [
               AccountingPeriodPopupHeader(),
+              const SizedBox(height: 20,),
               AccountingPeriodSummary(),
+              const SizedBox(height: 20,),
+              AccountingPeriodTabs(selectedIndex: selectedIndex, items: items)
             ],
           ),
         ),
