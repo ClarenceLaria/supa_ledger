@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:supa_ledger/features/accounts/presentation/charts_of_accounts/charts_of_accounts.dart';
 import 'package:supa_ledger/features/mpesa_statement/presentation/view_models/mpesa_import_view_model.dart';
+import 'package:supa_ledger/widgets/icon_container.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/global_account_active_badge.dart';
 import 'package:supa_ledger/widgets/journalentry/parsed_transaction_tbl/global_account_dropdown.dart';
 
@@ -50,20 +51,7 @@ class GlobalHoldingLedgerAccount extends StatelessWidget {
   }
 
   Widget _icon() {
-    return Container(
-      height: 38,
-      width: 38,
-      decoration: BoxDecoration(
-        color: const Color(0xFFECFDF3),
-        border: Border.all(color: const Color(0xFFA7F3D0)),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: const Icon(
-        Icons.account_balance_outlined,
-        color: _green,
-        size: 20,
-      ),
-    );
+    return IconContainer(iconColor: _green, bgColor: const Color(0xFFECFDF3), borderColor: const Color(0xFFA7F3D0), icon: Icons.account_balance_outlined);
   }
 
   Widget _accountDescription(ThemeData theme, BuildContext context, MpesaImportViewModel mpesaVm, ChartsOfAccountsViewModel accountVm) {

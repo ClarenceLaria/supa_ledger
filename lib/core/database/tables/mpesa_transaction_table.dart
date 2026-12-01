@@ -22,6 +22,8 @@ class MpesaTransactions extends Table {
   TextColumn get otherParty => text().nullable()();
 
   TextColumn get source => textEnum<MpesaTransactionSource>()();
+
+  DateTimeColumn get savedAt => dateTime().withDefault(currentDateAndTime)();
 }
 
 enum MpesaTransactionSource {till, paybill, pochi, phone}
