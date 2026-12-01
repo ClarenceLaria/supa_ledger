@@ -13,16 +13,17 @@ class AccountingPeriodPopup extends StatefulWidget {
 class _AccountingPeriodPopupState extends State<AccountingPeriodPopup> {
   int selectedIndex = 0;
 
+  final List<AccountingTabItem> items = [
+    AccountingTabItem(icon: Icons.calendar_view_month_outlined, title: "All Periods (FY2026)"),
+    AccountingTabItem(icon: Icons.add_circle_outline, title: "New Fiscal Period / Month"),
+    AccountingTabItem(icon: Icons.tune, title: "Fiscal Rules & Grace Days"),
+    AccountingTabItem(icon: Icons.fact_check_outlined, title: "Closing Checklist"),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final screen = MediaQuery.sizeOf(context);
     
-    final List<AccountingTabItem> items = [
-      AccountingTabItem(icon: Icons.calendar_view_month_outlined, title: "All Periods (FY2026)"),
-      AccountingTabItem(icon: Icons.add_circle_outline, title: "New Fiscal Period / Month"),
-      AccountingTabItem(icon: Icons.tune, title: "Fiscal Rules & Grace Days"),
-      AccountingTabItem(icon: Icons.fact_check_outlined, title: "Closing Checklist"),
-    ];
     return Dialog(
       backgroundColor: Colors.white,
       insetPadding: EdgeInsets.symmetric(vertical: 24),
@@ -41,7 +42,9 @@ class _AccountingPeriodPopupState extends State<AccountingPeriodPopup> {
               const SizedBox(height: 20,),
               AccountingPeriodSummary(),
               const SizedBox(height: 20,),
-              AccountingPeriodTabs(selectedIndex: selectedIndex, items: items)
+              AccountingPeriodTabs(selectedIndex: selectedIndex, items: items, onTap: (value) {setState(() {
+                selectedIndex = value;
+              });},),
             ],
           ),
         ),
