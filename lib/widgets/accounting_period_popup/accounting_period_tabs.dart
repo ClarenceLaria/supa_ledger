@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class AccountingPeriodTabs extends StatelessWidget {
   final List<AccountingTabItem> items;
   final int selectedIndex;
-  final Function(int) onTap;
+  final ValueChanged<int> onTap;
 
   const AccountingPeriodTabs({
     super.key,
@@ -24,10 +24,11 @@ class AccountingPeriodTabs extends StatelessWidget {
           final item = items[index];
           final isSelected = index == selectedIndex;
           return GestureDetector(
-            onTap: onTap(index),
+            onTap: () {onTap(index);},
             child: Container(
               width:280,
               decoration: BoxDecoration(
+                border: isSelected ? null : Border.all(width: 1,color: Colors.grey, ),
                 borderRadius: BorderRadius.circular(2),
                 color: isSelected ?  theme.colorScheme.surface : Colors.white,
               ),
