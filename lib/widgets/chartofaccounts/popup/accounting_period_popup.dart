@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supa_ledger/widgets/accounting_period_popup/accounting_period_popup_header.dart';
 import 'package:supa_ledger/widgets/accounting_period_popup/accounting_period_summary.dart';
 import 'package:supa_ledger/widgets/accounting_period_popup/accounting_period_tabs.dart';
+import 'package:supa_ledger/widgets/accounting_period_popup/new_period_tab.dart';
 
 class AccountingPeriodPopup extends StatefulWidget {
   const AccountingPeriodPopup({super.key});
@@ -22,7 +23,7 @@ class _AccountingPeriodPopupState extends State<AccountingPeriodPopup> {
 
   final List<Widget> tabs = [
     Center(child: Text("Tab 1")),
-    Center(child: Text("Tab 2")),
+    const Center(child: NewPeriodTab()),
     Center(child: Text("Tab 3")),
     Center(child: Text("Tab 4")),
   ];
@@ -46,13 +47,18 @@ class _AccountingPeriodPopupState extends State<AccountingPeriodPopup> {
           child: Column(
             children: [
               AccountingPeriodPopupHeader(),
-              const SizedBox(height: 20,),
+              const SizedBox(height: 5,),
               AccountingPeriodSummary(),
-              const SizedBox(height: 20,),
+              const SizedBox(height: 5,),
               AccountingPeriodTabs(selectedIndex: selectedIndex, items: items, onTap: (value) {setState(() {
                 selectedIndex = value;
               });},),
-              tabs[selectedIndex],
+              SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+                  child: tabs[selectedIndex],
+                ),
+              ),
             ],
           ),
         ),
