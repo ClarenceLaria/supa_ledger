@@ -16,41 +16,44 @@ class AccountingPeriodTabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Row(
-      children: List.generate(items.length,((index) {
-        final item = items[index];
-        final isSelected = index == selectedIndex;
-        return GestureDetector(
-          onTap: onTap(index),
-          child: Container(
-            width: 215,
-            decoration: BoxDecoration(
-              border: Border.all(width: isSelected ? 2 : 1,color: isSelected ? theme.colorScheme.secondary : Colors.grey, ),
-              borderRadius: BorderRadius.circular(2),
-              color: Colors.white,
-            ),
-            padding: EdgeInsets.all(10),
-            child: Row(
-              children: [
-                SizedBox(
-                  height: 40,
-                  width: 40,
-                  child: Center(
-                    child: Icon(
-                      item.icon,
-                      size: 22,
-                      color: Colors.black54,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24,),
+      child: Row(
+        spacing: 10,
+        children: List.generate(items.length,((index) {
+          final item = items[index];
+          final isSelected = index == selectedIndex;
+          return GestureDetector(
+            onTap: onTap(index),
+            child: Container(
+              width:280,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(2),
+                color: isSelected ?  theme.colorScheme.surface : Colors.white,
+              ),
+              padding: EdgeInsets.all(10),
+              child: Row(
+                children: [
+                  SizedBox(
+                    height: 40,
+                    width: 40,
+                    child: Center(
+                      child: Icon(
+                        item.icon,
+                        size: 22,
+                        color: Colors.black54,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 10,),
-                Text(item.title, style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),),
-              ],
+                  const SizedBox(width: 10,),
+                  Text(item.title, style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w700),),
+                ],
+              ),
             ),
-          ),
-        );
-      }
-      ),
+          );
+        }
+        ),
+        ),
       ),
     );
   }
