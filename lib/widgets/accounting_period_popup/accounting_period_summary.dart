@@ -11,9 +11,9 @@ class AccountingPeriodSummary extends StatelessWidget {
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 24),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           SummaryContainer(title: "ACTIVE PERIOD", subTitle: "FY2026/M11",),
           SummaryContainer(title: "FISCAL CALENDAR YEAR", subTitle: "Calendar FY2026", description: "01 Jan 2026 - 31 Dec 2026",),

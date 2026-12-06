@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/widgets/appbar/avatar_widget.dart';
 import 'package:supa_ledger/widgets/appbar/entry_options_buttons.dart';
+import 'package:supa_ledger/widgets/chartofaccounts/popup/accounting_period_popup.dart';
 import 'package:supa_ledger/widgets/text_field_widget.dart';
 
 class CustomAppbar extends StatelessWidget {
@@ -38,20 +39,31 @@ class CustomAppbar extends StatelessWidget {
                   fieldHeight: 30,
                 ),
               ),
-              Container(
-                decoration: BoxDecoration(
-                  border: Border(
-                    bottom: BorderSide(
-                      color: Theme.of(context).colorScheme.tertiary,
-                      width: 2,
+              GestureDetector(
+                onTap: (){
+                  showDialog(
+                    context: context,
+                    barrierDismissible: true,
+                    builder: (dialogContext) {
+                      return AccountingPeriodPopup();
+                    },
+                  );
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    border: Border(
+                      bottom: BorderSide(
+                        color: Theme.of(context).colorScheme.tertiary,
+                        width: 2,
+                      ),
                     ),
                   ),
-                ),
-                child: Text(
-                  "FY2024/M11",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: textTheme.bodyMedium?.fontSize,
+                  child: Text(
+                    "FY2026/M11",
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: textTheme.bodyMedium?.fontSize,
+                    ),
                   ),
                 ),
               ),

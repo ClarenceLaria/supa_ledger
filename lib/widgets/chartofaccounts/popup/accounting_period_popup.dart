@@ -20,6 +20,13 @@ class _AccountingPeriodPopupState extends State<AccountingPeriodPopup> {
     AccountingTabItem(icon: Icons.fact_check_outlined, title: "Closing Checklist"),
   ];
 
+  final List<Widget> tabs = [
+    Center(child: Text("Tab 1")),
+    Center(child: Text("Tab 2")),
+    Center(child: Text("Tab 3")),
+    Center(child: Text("Tab 4")),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final screen = MediaQuery.sizeOf(context);
@@ -45,6 +52,7 @@ class _AccountingPeriodPopupState extends State<AccountingPeriodPopup> {
               AccountingPeriodTabs(selectedIndex: selectedIndex, items: items, onTap: (value) {setState(() {
                 selectedIndex = value;
               });},),
+              tabs[selectedIndex],
             ],
           ),
         ),
