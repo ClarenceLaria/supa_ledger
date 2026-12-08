@@ -18,35 +18,39 @@ class _NewPeriodTabState extends State<NewPeriodTab> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 450,
-      width: MediaQuery.widthOf(context) * 0.9,
+      width: double.infinity,
+      height: 480,
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(2),
       ),
-      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+      padding: const EdgeInsets.symmetric(vertical: 20,),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Icon(Icons.calendar_month_outlined, size: 20, color: Colors.green,),
-              const SizedBox(width: 5,),
-              Text("Provision New Accounting Period/ Sub-Period", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),),
-              const Spacer(),
-              Text("East Africa Financial Period Format", style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: Colors.grey),),
-            ],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20.0),
+            child: Row(
+              children: [
+                Icon(Icons.calendar_month_outlined, size: 20, color: Colors.green,),
+                const SizedBox(width: 5,),
+                Text("Provision New Accounting Period/ Sub-Period", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),),
+                const Spacer(),
+                Text("East Africa Financial Period Format", style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: Colors.grey),),
+              ],
+            ),
           ),
           const SizedBox(height: 10,),
           Expanded(
-            child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Column(
                 children: [
                   GridView.count(
                     mainAxisExtent: 80,
                     crossAxisCount: 3,
                     crossAxisSpacing: 10,
-                    mainAxisSpacing: 10,
+                    mainAxisSpacing: 0,
                     childAspectRatio: 1,
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
@@ -75,7 +79,7 @@ class _NewPeriodTabState extends State<NewPeriodTab> {
                   ),
                   itemBuilder: (context, index) {
                     final setting = accountingPeriodSettings[index];
-
+              
                     return Container(
                       height: 80,
                       decoration: BoxDecoration(
