@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supa_ledger/widgets/accounting_period_popup/accounting_period_popup_footer.dart';
 import 'package:supa_ledger/widgets/accounting_period_popup/accounting_period_popup_header.dart';
 import 'package:supa_ledger/widgets/accounting_period_popup/accounting_period_summary.dart';
 import 'package:supa_ledger/widgets/accounting_period_popup/accounting_period_tabs.dart';
@@ -71,6 +72,7 @@ class _AccountingPeriodPopupState extends State<AccountingPeriodPopup> {
                   ),
                 ),
               ),
+              const AccountingPeriodPopupFooter(),
             ],
           ),
         ),
