@@ -105,7 +105,7 @@ class _BooleanDropdownState extends State<BooleanDropdown> {
       children: [
         if (widget.labelText != null) ...[
           Text(
-            widget.labelText!,
+            widget.labelText!.toUpperCase(),
             style: theme.textTheme.bodySmall?.copyWith(
               fontWeight: FontWeight.w500,
             ),

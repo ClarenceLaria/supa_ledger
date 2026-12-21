@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:supa_ledger/data/new_period_settings.dart';
-import 'package:supa_ledger/widgets/accounting_period_popup/grace_window_field.dart';
 import 'package:supa_ledger/widgets/boolean_dropdown.dart';
 import 'package:supa_ledger/widgets/date_selector.dart';
 import 'package:supa_ledger/widgets/journalentry/table_checkbox.dart';
@@ -59,7 +58,6 @@ class _NewPeriodTabState extends State<NewPeriodTab> {
                       TextFieldWidget(hintText: "December 2026 - Year End Closing", labelText: "PERIOD TITLE & DESCRIPTION",),
                       TextFieldWidget(hintText: "FY2026-M12", labelText: "STANDARD LEDGER PERIOD CODE",),
                       BooleanDropdown(labelText: "Is Opening Period",),
-                      // TextFieldWidget(hintText: "FY2024 (01 JAN 2026 - 31 DEC 2026)", labelText: "ASSOCIATED FISCAL YEAR",),
                       DateSelector(label: "PERIOD START DATE", selectedDate: selectedDate, onDateChanged: (value){}),
                       DateSelector(label: "PERIOD END DATE", selectedDate: selectedDate, onDateChanged: (value){}),
                       // GraceWindowField(),
