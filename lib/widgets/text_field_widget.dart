@@ -14,7 +14,7 @@ class TextFieldWidget extends StatefulWidget {
     this.labelText,
     required this.hintText,
     this.icon,
-    this.align = TextAlign.center,
+    this.align = TextAlign.start,
     this.color = Colors.white,
     this.expandToParentHeight = false,
     this.fieldHeight,

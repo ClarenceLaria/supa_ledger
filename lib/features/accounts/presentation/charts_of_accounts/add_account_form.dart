@@ -22,7 +22,7 @@ class AddAccountFormProvider extends ChangeNotifier {
   String postingStatus = 'draft';
   String? selectedSubtypeNormal = '';
 
-  String? _errorMessage = '';
+  final String? _errorMessage = '';
   String? get errorMessage => _errorMessage;
 
   final Map<int, bool> _completedSteps = {};
@@ -191,7 +191,7 @@ class AddAccountFormProvider extends ChangeNotifier {
     }
 
     try {
-      await (_database.delete(_database.accounts)..where((account) => account.id.equals(accountId)));
+      (_database.delete(_database.accounts)..where((account) => account.id.equals(accountId)));
       toast(context, isError: false, text: "Account Deleted Successfully");
     } catch (e) {
       toast(context, isError: true, text: "Failed to delete Account: $e");

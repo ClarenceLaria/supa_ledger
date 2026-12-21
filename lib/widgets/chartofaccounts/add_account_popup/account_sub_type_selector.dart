@@ -8,6 +8,7 @@ import 'package:supa_ledger/widgets/chartofaccounts/add_account_popup/account_su
 class AccountSubTypeSelector extends StatelessWidget {
   const AccountSubTypeSelector({super.key});
 
+  @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return Consumer2<AddAccountFormProvider, ChartsOfAccountsViewModel>(
