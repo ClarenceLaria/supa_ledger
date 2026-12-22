@@ -1,7 +1,7 @@
 import 'package:supa_ledger/features/accounting_period/domain/accounting_period.dart';
 
 abstract interface class AccPeriodRepository {
-  Stream<List<AccountingPeriod>> watchAccPeriods();
+  Stream<List<AccountingPeriodTable>> watchAccPeriods();
   
   Future<void> addAccPeriod();
 }

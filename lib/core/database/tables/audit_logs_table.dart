@@ -1,5 +1,4 @@
 import 'package:drift/drift.dart';
-import 'package:supa_ledger/core/database/app_database.dart';
 
 class AuditLogs extends Table {
   IntColumn get id => integer().autoIncrement()();
@@ -14,7 +13,7 @@ class AuditLogs extends Table {
 
   TextColumn get newValue => text().nullable()();
   
-  IntColumn get performedBy => integer().nullable().references(Account, #id, onDelete: KeyAction.restrict)();
+  // IntColumn get performedBy => integer().nullable().references(Account, #id, onDelete: KeyAction.restrict)();
 
   DateTimeColumn get performedAt => dateTime().withDefault(currentDateAndTime)();
 }

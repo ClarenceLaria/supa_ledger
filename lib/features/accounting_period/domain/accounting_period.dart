@@ -1,7 +1,7 @@
 import 'package:supa_ledger/core/database/tables/accounting_period.dart';
 
-class AccountingPeriod {
-  final int? id;
+class AccountingPeriodTable {
+  final int id;
   final String title;
   final DateTime startDate;
   final DateTime endDate;
@@ -10,8 +10,8 @@ class AccountingPeriod {
   final AccountingPeriodStatus status;
   final bool isOpeningPeriod;
 
-  const AccountingPeriod({
-    this.id,
+  const AccountingPeriodTable({
+    required this.id,
     required this.title,
     required this.status,
     required this.isOpeningPeriod,
