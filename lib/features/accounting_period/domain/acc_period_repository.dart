@@ -3,5 +3,5 @@ import 'package:supa_ledger/features/accounting_period/domain/accounting_period.
 abstract interface class AccPeriodRepository {
   Stream<List<AccountingPeriodTable>> watchAccPeriods();
   
-  Future<void> addAccPeriod();
+  Future<void> addAccPeriod(AccountingPeriodTable period);
 }
