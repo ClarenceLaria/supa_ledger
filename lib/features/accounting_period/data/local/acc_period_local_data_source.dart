@@ -12,17 +12,19 @@ class AccPeriodLocalDataSource {
       (period) => OrderingTerm.asc(period.startDate),
     ])).watch();
 
-    return periods.map((period) {
-      AccountingPeriodTable(
-        id: period.id,
-        title: title,
-        status: status, 
-        isOpeningPeriod: isOpeningPeriod, 
-        startDate: startDate, 
-        endDate: endDate, 
-        createdAt: createdAt,
-        lockedAt: lockedAt
-      );
+    return periods.map((periods) {
+      return periods.map((period){
+        return AccountingPeriodTable(
+          id: period.id,
+          title: period.name,
+          status: period.status, 
+          isOpeningPeriod: period.isOpeningPeriod, 
+          startDate: period.startDate, 
+          endDate: period.endDate, 
+          createdAt: period.createdAt,
+          lockedAt: period.lockedAt!,
+        );
+      }).toList();
     });
   }
 }
