@@ -8,11 +8,11 @@ class AccPeriodLocalDataSource {
   final AppDatabase _database;
 
   Stream<List<AccountingPeriodTable>> watchAccPeriods () {
-    final periods = (_database.select(_database.accountingPeriods)..orderBy([
+    final periodsQuery = (_database.select(_database.accountingPeriods)..orderBy([
       (period) => OrderingTerm.asc(period.startDate),
     ])).watch();
 
-    return periods.map((periods) {
+    return periodsQuery.map((periods) {
       return periods.map((period){
         return AccountingPeriodTable(
           id: period.id,
@@ -26,5 +26,9 @@ class AccPeriodLocalDataSource {
         );
       }).toList();
     });
+  }
+
+  Future<void> addAccPeriod(AccountingPeriodsCompanion period){
+    return _database.into(_database.accountingPeriods).insert(period);
   }
 }
