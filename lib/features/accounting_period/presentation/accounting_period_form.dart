@@ -18,6 +18,9 @@ class AccountingPeriodViewModel extends ChangeNotifier{
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
+  // Accounting Period Form Variables
+  String? _title;
+
   void start () {
     if(_periodSubscription != null) return;
 

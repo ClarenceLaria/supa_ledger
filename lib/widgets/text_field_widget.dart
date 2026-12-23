@@ -8,6 +8,7 @@ class TextFieldWidget extends StatefulWidget {
   final Color color;
   final bool expandToParentHeight;
   final double? fieldHeight;
+  final ValueChanged<String>? onChanged;
 
   const TextFieldWidget({
     super.key,
@@ -18,6 +19,7 @@ class TextFieldWidget extends StatefulWidget {
     this.color = Colors.white,
     this.expandToParentHeight = false,
     this.fieldHeight,
+    this.onChanged,
   });
 
   @override
@@ -41,6 +43,7 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
       height: widget.fieldHeight,
       child: 
       TextField(
+        onChanged: widget.onChanged,
         controller: _textController,
         textAlign: widget.align,
         textAlignVertical: TextAlignVertical.center,

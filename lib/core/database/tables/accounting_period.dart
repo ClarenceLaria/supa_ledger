@@ -18,4 +18,4 @@ class AccountingPeriods extends Table {
   DateTimeColumn get lockedAt => dateTime().nullable()();
 }
 
-enum AccountingPeriodStatus {open, closed}
+enum AccountingPeriodStatus {open, planned, closed}
