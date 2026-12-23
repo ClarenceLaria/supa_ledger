@@ -2,6 +2,10 @@
 import 'package:provider/provider.dart';
 import 'package:flutter/widgets.dart';
 import 'package:supa_ledger/core/database/app_database.dart';
+import 'package:supa_ledger/features/accounting_period/data/acc_period_repository_impl.dart';
+import 'package:supa_ledger/features/accounting_period/data/local/acc_period_local_data_source.dart';
+import 'package:supa_ledger/features/accounting_period/domain/acc_period_repository.dart';
+import 'package:supa_ledger/features/accounting_period/presentation/accounting_period_form.dart';
 import 'package:supa_ledger/features/accounts/data/account_repository_impl.dart';
 import 'package:supa_ledger/features/accounts/data/local/account_local_data_source.dart';
 import 'package:supa_ledger/features/accounts/domain/account_repository.dart';
@@ -55,6 +59,11 @@ Widget provideAppDependencies({
         create: (context) => MpesaImportViewModel(repository: context.read<MpesaImportRepository>(),),
         update: (context, repository, viewModel) => viewModel ?? MpesaImportViewModel(repository: repository),
       ),
+
+      //Accounting Period
+      ProxyProvider<AppDatabase, AccPeriodLocalDataSource>(update: (context, value, previous) => AccPeriodLocalDataSource(database),),
+      ProxyProvider<AccPeriodLocalDataSource, AccPeriodRepository>(update: (context, localDataSource, previous) => AccPeriodRepositoryImpl(localDataSource),),
+      ChangeNotifierProvider<AccountingPeriodViewModel>(create: (context) => AccountingPeriodViewModel(context.read<AccPeriodRepository>())..start(),)
     ],
     child: child,
   );

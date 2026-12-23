@@ -4,8 +4,8 @@ import 'package:flutter/widgets.dart';
 import 'package:supa_ledger/features/accounting_period/domain/acc_period_repository.dart';
 import 'package:supa_ledger/features/accounting_period/domain/accounting_period.dart';
 
-class AccountingPeriodForm extends ChangeNotifier{
-  AccountingPeriodForm(this._repository);
+class AccountingPeriodViewModel extends ChangeNotifier{
+  AccountingPeriodViewModel(this._repository);
 
   final AccPeriodRepository _repository;
 
