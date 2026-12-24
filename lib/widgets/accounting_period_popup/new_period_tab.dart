@@ -12,7 +12,7 @@ class NewPeriodTab extends StatelessWidget {
     
     return Container(
       width: double.infinity,
-      height: 480,
+      height: 550,
       padding: const EdgeInsets.symmetric(vertical: 10,),
       child: DefaultTabController(
         length: 2,

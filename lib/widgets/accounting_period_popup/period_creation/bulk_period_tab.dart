@@ -142,7 +142,11 @@ class _BulkFiscalPeriodTabState
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= 850;
 
-        final form = Card(
+        final form = Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surface,
+            borderRadius: BorderRadius.circular(2),
+          ),
           child: Column(
             children: [
               FiscalYearDetails(
@@ -158,7 +162,7 @@ class _BulkFiscalPeriodTabState
                     setState(() => frequency = value),
               ),
               if (frequency == PeriodFrequency.customDateSpan) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: 4),
                 CustomDateRange(
                   startDate: customStart,
                   endDate: customEnd,
