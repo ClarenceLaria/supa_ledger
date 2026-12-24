@@ -19,12 +19,12 @@ class FiscalYearDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PeriodFormPanel(
-      child: Column(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TextFieldWidget(hintText: "FY2025", labelText: "FISCAL YEAR LABEL",),
-          const SizedBox(height: 12),
-          DateSelector(label: "FISCAL YEAR START DATE", selectedDate: startDate, onDateChanged: (value){}),
+          Expanded(child: TextFieldWidget(hintText: "FY2025", labelText: "FISCAL YEAR LABEL",)),
+          const SizedBox(width: 12),
+          Expanded(child: DateSelector(label: "FISCAL YEAR START DATE", selectedDate: startDate, onDateChanged: (value){})),
         ],
       ),
     );
@@ -40,7 +40,7 @@ class PeriodFormPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.only(top: 16, left: 16, right:16),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(6),
@@ -172,9 +172,10 @@ class PeriodFrequencySelector extends StatelessWidget {
                 gridDelegate:
                     SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: columns,
-                  crossAxisSpacing: 7,
+                  crossAxisSpacing: 12,
                   mainAxisSpacing: 7,
                   childAspectRatio: columns == 2 ? 2.5 : 3.5,
+                  mainAxisExtent: 60,
                 ),
                 itemBuilder: (context, index) {
                   final option = options[index];
@@ -220,13 +221,13 @@ class FrequencyOptionCard extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(5),
       child: Container(
-        padding: const EdgeInsets.all(9),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
-          color: theme.colorScheme.surfaceContainerLowest,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(5),
           border: Border.all(
             color: selected
-                ? theme.colorScheme.primary
+                ? theme.colorScheme.secondary
                 : theme.dividerColor.withValues(alpha: 0.15),
             width: selected ? 1.5 : 0.7,
           ),
@@ -239,7 +240,7 @@ class FrequencyOptionCard extends StatelessWidget {
                   : Icons.radio_button_unchecked,
               size: 17,
               color: selected
-                  ? theme.colorScheme.primary
+                  ? theme.colorScheme.secondary
                   : null,
             ),
             const SizedBox(width: 7),

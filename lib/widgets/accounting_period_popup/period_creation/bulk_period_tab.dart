@@ -142,45 +142,47 @@ class _BulkFiscalPeriodTabState
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= 850;
 
-        final form = Column(
-          children: [
-            FiscalYearDetails(
-              controller: yearController,
-              startDate: fiscalStart,
-              onDateChanged: (date) =>
-                  setState(() => fiscalStart = date),
-            ),
-            const SizedBox(height: 12),
-            PeriodFrequencySelector(
-              selected: frequency,
-              onChanged: (value) =>
-                  setState(() => frequency = value),
-            ),
-            if (frequency == PeriodFrequency.customDateSpan) ...[
+        final form = Card(
+          child: Column(
+            children: [
+              FiscalYearDetails(
+                controller: yearController,
+                startDate: fiscalStart,
+                onDateChanged: (date) =>
+                    setState(() => fiscalStart = date),
+              ),
+              const SizedBox(height: 4),
+              PeriodFrequencySelector(
+                selected: frequency,
+                onChanged: (value) =>
+                    setState(() => frequency = value),
+              ),
+              if (frequency == PeriodFrequency.customDateSpan) ...[
+                const SizedBox(height: 12),
+                CustomDateRange(
+                  startDate: customStart,
+                  endDate: customEnd,
+                  onStartChanged: (date) =>
+                      setState(() => customStart = date),
+                  onEndChanged: (date) =>
+                      setState(() => customEnd = date),
+                ),
+              ],
               const SizedBox(height: 12),
-              CustomDateRange(
-                startDate: customStart,
-                endDate: customEnd,
-                onStartChanged: (date) =>
-                    setState(() => customStart = date),
-                onEndChanged: (date) =>
-                    setState(() => customEnd = date),
+              PeriodNamingSettings(
+                controller: prefixController,
+                autoOpen: autoOpenFirst,
+                onAutoOpenChanged: (value) =>
+                    setState(() => autoOpenFirst = value),
+              ),
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                onPressed: () => widget.onGenerate?.call(periods),
+                icon: const Icon(Icons.calendar_month),
+                label: const Text('Generate Full Fiscal Year'),
               ),
             ],
-            const SizedBox(height: 12),
-            PeriodNamingSettings(
-              controller: prefixController,
-              autoOpen: autoOpenFirst,
-              onAutoOpenChanged: (value) =>
-                  setState(() => autoOpenFirst = value),
-            ),
-            const SizedBox(height: 12),
-            FilledButton.icon(
-              onPressed: () => widget.onGenerate?.call(periods),
-              icon: const Icon(Icons.calendar_month),
-              label: const Text('Generate Full Fiscal Year'),
-            ),
-          ],
+          ),
         );
 
         return SingleChildScrollView(

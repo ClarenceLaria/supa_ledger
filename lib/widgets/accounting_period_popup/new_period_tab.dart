@@ -8,16 +8,11 @@ class NewPeriodTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final selectedDate = DateTime.now();
     final colorScheme = Theme.of(context).colorScheme;
     
     return Container(
       width: double.infinity,
       height: 480,
-      // decoration: BoxDecoration(
-      //   color: Theme.of(context).colorScheme.surface,
-      //   borderRadius: BorderRadius.circular(2),
-      // ),
       padding: const EdgeInsets.symmetric(vertical: 10,),
       child: DefaultTabController(
         length: 2,
