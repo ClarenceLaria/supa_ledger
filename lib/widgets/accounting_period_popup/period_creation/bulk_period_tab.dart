@@ -150,6 +150,7 @@ class _BulkFiscalPeriodTabState
             borderRadius: BorderRadius.circular(2),
           ),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               FiscalYearDetails(
                 controller: yearController,
@@ -191,7 +192,7 @@ class _BulkFiscalPeriodTabState
           ),
         );
 
-        return SingleChildScrollView(
+        return SizedBox(
           child: wide
               ? Row(
                   crossAxisAlignment: CrossAxisAlignment.start,

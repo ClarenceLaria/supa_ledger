@@ -102,6 +102,7 @@ class PeriodDateField extends StatelessWidget {
           border: OutlineInputBorder(
             borderSide: BorderSide.none,
           ),
+          fillColor: Colors.white,
         ),
         child: Text(
           '${date.day.toString().padLeft(2, '0')}/'
