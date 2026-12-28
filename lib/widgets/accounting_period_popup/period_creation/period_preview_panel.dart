@@ -86,7 +86,7 @@ class PeriodPreviewPanel extends StatelessWidget {
           Expanded(
             flex: 4,
             child: Text(
-              '{period.code}\n${period.title}',
+              '${period.periodCode}\n${period.title}',
               style: theme.textTheme.bodySmall,
             ),
           ),

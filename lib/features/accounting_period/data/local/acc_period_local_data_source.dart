@@ -17,6 +17,7 @@ class AccPeriodLocalDataSource {
         return AccountingPeriodTable(
           id: period.id,
           title: period.name,
+          periodCode: period.code,
           status: period.status, 
           isOpeningPeriod: period.isOpeningPeriod, 
           startDate: period.startDate, 

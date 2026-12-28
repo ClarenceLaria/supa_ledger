@@ -19,6 +19,7 @@ class AccPeriodRepositoryImpl implements AccPeriodRepository{
     await _localDataSource.addAccPeriod(
       AccountingPeriodsCompanion.insert(
         name: period.title, 
+        code: period.periodCode,
         startDate: period.startDate, 
         endDate: period.endDate, 
         isOpeningPeriod: period.isOpeningPeriod,
