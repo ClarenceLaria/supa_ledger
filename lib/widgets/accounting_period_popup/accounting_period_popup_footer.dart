@@ -46,8 +46,8 @@ class AccountingPeriodPopupFooter extends StatelessWidget {
           // Save Changes
           FilledButton.icon(
             onPressed: () {},
-            icon: const Icon(Icons.save_outlined, size: 18),
-            label: const Text('Save Changes & Apply Locks'),
+            icon: const Icon(Icons.auto_awesome_outlined, size: 18),
+            label: const Text('Generate 12 Periods (FY2025)'),
           ),
         ],
       ),

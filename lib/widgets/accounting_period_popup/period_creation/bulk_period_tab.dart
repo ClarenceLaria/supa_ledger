@@ -182,12 +182,12 @@ class _BulkFiscalPeriodTabState
                 onAutoOpenChanged: (value) =>
                     setState(() => autoOpenFirst = value),
               ),
-              const SizedBox(height: 12),
-              FilledButton.icon(
-                onPressed: () => widget.onGenerate?.call(periods),
-                icon: const Icon(Icons.calendar_month),
-                label: const Text('Generate Full Fiscal Year'),
-              ),
+              const SizedBox(height:20),
+              // FilledButton.icon(
+              //   onPressed: () => widget.onGenerate?.call(periods),
+              //   icon: const Icon(Icons.calendar_month),
+              //   label: const Text('Generate Full Fiscal Year'),
+              // ),
             ],
           ),
         );
