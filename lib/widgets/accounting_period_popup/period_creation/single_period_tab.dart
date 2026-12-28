@@ -3,9 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:supa_ledger/core/database/tables/accounting_period.dart';
 import 'package:supa_ledger/features/accounting_period/domain/accounting_period.dart';
 
-// Import your AccountingPeriodTable and AccountingPeriodStatus
-// from their actual model location.
-
 class SingleCustomPeriodTab extends StatefulWidget {
   final ValueChanged<AccountingPeriodTable>? onCreate;
 
@@ -67,6 +64,7 @@ class _SingleCustomPeriodTabState
       AccountingPeriodTable(
         id: 0,
         title: title,
+        periodCode: "FY2025",
         startDate: startDate,
         endDate: endDate,
         createdAt: DateTime.now(),

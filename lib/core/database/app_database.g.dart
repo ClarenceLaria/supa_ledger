@@ -1752,6 +1752,15 @@ class $AccountingPeriodsTable extends AccountingPeriods
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _codeMeta = const VerificationMeta('code');
+  @override
+  late final GeneratedColumn<String> code = GeneratedColumn<String>(
+    'code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _startDateMeta = const VerificationMeta(
     'startDate',
   );
@@ -1828,6 +1837,7 @@ class $AccountingPeriodsTable extends AccountingPeriods
   List<GeneratedColumn> get $columns => [
     id,
     name,
+    code,
     startDate,
     endDate,
     status,
@@ -1857,6 +1867,14 @@ class $AccountingPeriodsTable extends AccountingPeriods
       );
     } else if (isInserting) {
       context.missing(_nameMeta);
+    }
+    if (data.containsKey('code')) {
+      context.handle(
+        _codeMeta,
+        code.isAcceptableOrUnknown(data['code']!, _codeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_codeMeta);
     }
     if (data.containsKey('start_date')) {
       context.handle(
@@ -1914,6 +1932,10 @@ class $AccountingPeriodsTable extends AccountingPeriods
         DriftSqlType.string,
         data['${effectivePrefix}name'],
       )!,
+      code: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}code'],
+      )!,
       startDate: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}start_date'],
@@ -1958,6 +1980,7 @@ class AccountingPeriod extends DataClass
     implements Insertable<AccountingPeriod> {
   final int id;
   final String name;
+  final String code;
   final DateTime startDate;
   final DateTime endDate;
   final AccountingPeriodStatus status;
@@ -1967,6 +1990,7 @@ class AccountingPeriod extends DataClass
   const AccountingPeriod({
     required this.id,
     required this.name,
+    required this.code,
     required this.startDate,
     required this.endDate,
     required this.status,
@@ -1979,6 +2003,7 @@ class AccountingPeriod extends DataClass
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
     map['name'] = Variable<String>(name);
+    map['code'] = Variable<String>(code);
     map['start_date'] = Variable<DateTime>(startDate);
     map['end_date'] = Variable<DateTime>(endDate);
     {
@@ -1998,6 +2023,7 @@ class AccountingPeriod extends DataClass
     return AccountingPeriodsCompanion(
       id: Value(id),
       name: Value(name),
+      code: Value(code),
       startDate: Value(startDate),
       endDate: Value(endDate),
       status: Value(status),
@@ -2017,6 +2043,7 @@ class AccountingPeriod extends DataClass
     return AccountingPeriod(
       id: serializer.fromJson<int>(json['id']),
       name: serializer.fromJson<String>(json['name']),
+      code: serializer.fromJson<String>(json['code']),
       startDate: serializer.fromJson<DateTime>(json['startDate']),
       endDate: serializer.fromJson<DateTime>(json['endDate']),
       status: $AccountingPeriodsTable.$converterstatus.fromJson(
@@ -2033,6 +2060,7 @@ class AccountingPeriod extends DataClass
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
       'name': serializer.toJson<String>(name),
+      'code': serializer.toJson<String>(code),
       'startDate': serializer.toJson<DateTime>(startDate),
       'endDate': serializer.toJson<DateTime>(endDate),
       'status': serializer.toJson<String>(
@@ -2047,6 +2075,7 @@ class AccountingPeriod extends DataClass
   AccountingPeriod copyWith({
     int? id,
     String? name,
+    String? code,
     DateTime? startDate,
     DateTime? endDate,
     AccountingPeriodStatus? status,
@@ -2056,6 +2085,7 @@ class AccountingPeriod extends DataClass
   }) => AccountingPeriod(
     id: id ?? this.id,
     name: name ?? this.name,
+    code: code ?? this.code,
     startDate: startDate ?? this.startDate,
     endDate: endDate ?? this.endDate,
     status: status ?? this.status,
@@ -2067,6 +2097,7 @@ class AccountingPeriod extends DataClass
     return AccountingPeriod(
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
+      code: data.code.present ? data.code.value : this.code,
       startDate: data.startDate.present ? data.startDate.value : this.startDate,
       endDate: data.endDate.present ? data.endDate.value : this.endDate,
       status: data.status.present ? data.status.value : this.status,
@@ -2083,6 +2114,7 @@ class AccountingPeriod extends DataClass
     return (StringBuffer('AccountingPeriod(')
           ..write('id: $id, ')
           ..write('name: $name, ')
+          ..write('code: $code, ')
           ..write('startDate: $startDate, ')
           ..write('endDate: $endDate, ')
           ..write('status: $status, ')
@@ -2097,6 +2129,7 @@ class AccountingPeriod extends DataClass
   int get hashCode => Object.hash(
     id,
     name,
+    code,
     startDate,
     endDate,
     status,
@@ -2110,6 +2143,7 @@ class AccountingPeriod extends DataClass
       (other is AccountingPeriod &&
           other.id == this.id &&
           other.name == this.name &&
+          other.code == this.code &&
           other.startDate == this.startDate &&
           other.endDate == this.endDate &&
           other.status == this.status &&
@@ -2121,6 +2155,7 @@ class AccountingPeriod extends DataClass
 class AccountingPeriodsCompanion extends UpdateCompanion<AccountingPeriod> {
   final Value<int> id;
   final Value<String> name;
+  final Value<String> code;
   final Value<DateTime> startDate;
   final Value<DateTime> endDate;
   final Value<AccountingPeriodStatus> status;
@@ -2130,6 +2165,7 @@ class AccountingPeriodsCompanion extends UpdateCompanion<AccountingPeriod> {
   const AccountingPeriodsCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
+    this.code = const Value.absent(),
     this.startDate = const Value.absent(),
     this.endDate = const Value.absent(),
     this.status = const Value.absent(),
@@ -2140,6 +2176,7 @@ class AccountingPeriodsCompanion extends UpdateCompanion<AccountingPeriod> {
   AccountingPeriodsCompanion.insert({
     this.id = const Value.absent(),
     required String name,
+    required String code,
     required DateTime startDate,
     required DateTime endDate,
     this.status = const Value.absent(),
@@ -2147,12 +2184,14 @@ class AccountingPeriodsCompanion extends UpdateCompanion<AccountingPeriod> {
     this.createdAt = const Value.absent(),
     this.lockedAt = const Value.absent(),
   }) : name = Value(name),
+       code = Value(code),
        startDate = Value(startDate),
        endDate = Value(endDate),
        isOpeningPeriod = Value(isOpeningPeriod);
   static Insertable<AccountingPeriod> custom({
     Expression<int>? id,
     Expression<String>? name,
+    Expression<String>? code,
     Expression<DateTime>? startDate,
     Expression<DateTime>? endDate,
     Expression<String>? status,
@@ -2163,6 +2202,7 @@ class AccountingPeriodsCompanion extends UpdateCompanion<AccountingPeriod> {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (name != null) 'name': name,
+      if (code != null) 'code': code,
       if (startDate != null) 'start_date': startDate,
       if (endDate != null) 'end_date': endDate,
       if (status != null) 'status': status,
@@ -2175,6 +2215,7 @@ class AccountingPeriodsCompanion extends UpdateCompanion<AccountingPeriod> {
   AccountingPeriodsCompanion copyWith({
     Value<int>? id,
     Value<String>? name,
+    Value<String>? code,
     Value<DateTime>? startDate,
     Value<DateTime>? endDate,
     Value<AccountingPeriodStatus>? status,
@@ -2185,6 +2226,7 @@ class AccountingPeriodsCompanion extends UpdateCompanion<AccountingPeriod> {
     return AccountingPeriodsCompanion(
       id: id ?? this.id,
       name: name ?? this.name,
+      code: code ?? this.code,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,
       status: status ?? this.status,
@@ -2202,6 +2244,9 @@ class AccountingPeriodsCompanion extends UpdateCompanion<AccountingPeriod> {
     }
     if (name.present) {
       map['name'] = Variable<String>(name.value);
+    }
+    if (code.present) {
+      map['code'] = Variable<String>(code.value);
     }
     if (startDate.present) {
       map['start_date'] = Variable<DateTime>(startDate.value);
@@ -2231,6 +2276,7 @@ class AccountingPeriodsCompanion extends UpdateCompanion<AccountingPeriod> {
     return (StringBuffer('AccountingPeriodsCompanion(')
           ..write('id: $id, ')
           ..write('name: $name, ')
+          ..write('code: $code, ')
           ..write('startDate: $startDate, ')
           ..write('endDate: $endDate, ')
           ..write('status: $status, ')
@@ -8312,6 +8358,7 @@ typedef $$AccountingPeriodsTableCreateCompanionBuilder =
     AccountingPeriodsCompanion Function({
       Value<int> id,
       required String name,
+      required String code,
       required DateTime startDate,
       required DateTime endDate,
       Value<AccountingPeriodStatus> status,
@@ -8323,6 +8370,7 @@ typedef $$AccountingPeriodsTableUpdateCompanionBuilder =
     AccountingPeriodsCompanion Function({
       Value<int> id,
       Value<String> name,
+      Value<String> code,
       Value<DateTime> startDate,
       Value<DateTime> endDate,
       Value<AccountingPeriodStatus> status,
@@ -8347,6 +8395,11 @@ class $$AccountingPeriodsTableFilterComposer
 
   ColumnFilters<String> get name => $composableBuilder(
     column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get code => $composableBuilder(
+    column: $table.code,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -8405,6 +8458,11 @@ class $$AccountingPeriodsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get code => $composableBuilder(
+    column: $table.code,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get startDate => $composableBuilder(
     column: $table.startDate,
     builder: (column) => ColumnOrderings(column),
@@ -8450,6 +8508,9 @@ class $$AccountingPeriodsTableAnnotationComposer
 
   GeneratedColumn<String> get name =>
       $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => column);
 
   GeneratedColumn<DateTime> get startDate =>
       $composableBuilder(column: $table.startDate, builder: (column) => column);
@@ -8514,6 +8575,7 @@ class $$AccountingPeriodsTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
+                Value<String> code = const Value.absent(),
                 Value<DateTime> startDate = const Value.absent(),
                 Value<DateTime> endDate = const Value.absent(),
                 Value<AccountingPeriodStatus> status = const Value.absent(),
@@ -8523,6 +8585,7 @@ class $$AccountingPeriodsTableTableManager
               }) => AccountingPeriodsCompanion(
                 id: id,
                 name: name,
+                code: code,
                 startDate: startDate,
                 endDate: endDate,
                 status: status,
@@ -8534,6 +8597,7 @@ class $$AccountingPeriodsTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 required String name,
+                required String code,
                 required DateTime startDate,
                 required DateTime endDate,
                 Value<AccountingPeriodStatus> status = const Value.absent(),
@@ -8543,6 +8607,7 @@ class $$AccountingPeriodsTableTableManager
               }) => AccountingPeriodsCompanion.insert(
                 id: id,
                 name: name,
+                code: code,
                 startDate: startDate,
                 endDate: endDate,
                 status: status,

@@ -5,6 +5,8 @@ class AccountingPeriods extends Table {
 
   TextColumn get name => text()();
 
+  TextColumn get code => text()();
+
   DateTimeColumn get startDate => dateTime()();
 
   DateTimeColumn get endDate => dateTime()();

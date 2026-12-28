@@ -3,7 +3,7 @@ import 'package:supa_ledger/core/database/tables/accounting_period.dart';
 class AccountingPeriodTable {
   final int id;
   final String title;
-  // final String periodCode;
+  final String periodCode;
   final DateTime startDate;
   final DateTime endDate;
   final DateTime createdAt;
@@ -14,7 +14,7 @@ class AccountingPeriodTable {
   const AccountingPeriodTable({
     required this.id,
     required this.title,
-    // required this.periodCode,
+    required this.periodCode,
     required this.status,
     required this.isOpeningPeriod,
     required this.startDate,

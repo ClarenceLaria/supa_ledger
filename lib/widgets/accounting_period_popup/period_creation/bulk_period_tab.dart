@@ -48,6 +48,7 @@ class _BulkFiscalPeriodTabState
         AccountingPeriodTable(
           id: 0,
           title: 'Custom Period',
+          periodCode: 'FY2025',
           startDate: customStart,
           endDate: customEnd,
           createdAt: createdAt,
@@ -120,6 +121,7 @@ class _BulkFiscalPeriodTabState
         AccountingPeriodTable(
           id: 0,
           title: 'Period ${i + 1}',
+          periodCode: 'FY2025',
           startDate: start,
           endDate: end,
           createdAt: createdAt,
