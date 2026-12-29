@@ -27,6 +27,7 @@ class PeriodNamingSettings extends StatelessWidget {
               Expanded(
                 child: TextFieldWidget(
                   hintText: 'FY2025-M',
+                  controller: controller,
                 ),
               ),
               const SizedBox(width: 8),

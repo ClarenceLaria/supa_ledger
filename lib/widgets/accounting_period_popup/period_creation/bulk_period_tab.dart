@@ -1,7 +1,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:supa_ledger/core/database/tables/accounting_period.dart';
 import 'package:supa_ledger/features/accounting_period/domain/accounting_period.dart';
 import 'package:supa_ledger/features/accounting_period/presentation/accounting_period_form.dart';
 import 'package:supa_ledger/widgets/accounting_period_popup/period_creation/custom_date_range.dart';
@@ -24,8 +23,8 @@ class BulkFiscalPeriodTab extends StatefulWidget {
 
 class _BulkFiscalPeriodTabState
     extends State<BulkFiscalPeriodTab> {
-  final yearController = TextEditingController(text: 'FY2025');
-  final prefixController = TextEditingController(text: 'FY2025-M');
+  TextEditingController yearController = TextEditingController(text: 'FY2026');
+  TextEditingController prefixController = TextEditingController(text: 'FY2026-M');
 
   @override
   void dispose() {
@@ -39,6 +38,10 @@ class _BulkFiscalPeriodTabState
 
     return Consumer<AccountingPeriodViewModel>(
       builder: (context, provider, child) {
+        if(provider.fyCode != null && provider.codePrefix != null) {
+          yearController.text = provider.fyCode!;
+          prefixController.text = provider.codePrefix!;
+        }
         return LayoutBuilder(
           builder: (context, constraints) {
             final wide = constraints.maxWidth >= 850;

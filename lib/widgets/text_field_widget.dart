@@ -9,6 +9,7 @@ class TextFieldWidget extends StatefulWidget {
   final bool expandToParentHeight;
   final double? fieldHeight;
   final ValueChanged<String>? onChanged;
+  final TextEditingController? controller;
 
   const TextFieldWidget({
     super.key,
@@ -20,6 +21,7 @@ class TextFieldWidget extends StatefulWidget {
     this.expandToParentHeight = false,
     this.fieldHeight,
     this.onChanged,
+    this.controller,
   });
 
   @override
@@ -27,11 +29,19 @@ class TextFieldWidget extends StatefulWidget {
 }
 
 class _TextFieldWidgetState extends State<TextFieldWidget> {
-  final TextEditingController _textController = TextEditingController();
+  late TextEditingController _internalController;
+
+  TextEditingController get _effectiveController => widget.controller ?? _internalController;
+
+  @override
+  void initState() {
+    super.initState();
+    _internalController = TextEditingController();
+  }
 
   @override
   void dispose() {
-    _textController.dispose();
+    _internalController.dispose();
     super.dispose();
   }
 
@@ -44,7 +54,7 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
       child: 
       TextField(
         onChanged: widget.onChanged,
-        controller: _textController,
+        controller: _effectiveController,
         textAlign: widget.align,
         textAlignVertical: TextAlignVertical.center,
         decoration: InputDecoration(

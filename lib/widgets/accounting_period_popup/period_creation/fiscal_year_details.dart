@@ -22,7 +22,7 @@ class FiscalYearDetails extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(child: TextFieldWidget(hintText: "FY2025", labelText: "FISCAL YEAR LABEL",)),
+          Expanded(child: TextFieldWidget(hintText: "FY2025", labelText: "FISCAL YEAR LABEL", controller: controller,)),
           const SizedBox(width: 12),
           Expanded(child: DateSelector(label: "FISCAL YEAR START DATE", selectedDate: startDate, onDateChanged: (value){})),
         ],
