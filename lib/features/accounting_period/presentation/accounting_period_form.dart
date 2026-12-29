@@ -107,6 +107,7 @@ class AccountingPeriodViewModel extends ChangeNotifier{
       late DateTime start;
       late DateTime end;
       late String code;
+      final freq = i + 1;
 
       switch (_frequency) {
         case PeriodFrequency.monthly:
@@ -115,7 +116,7 @@ class AccountingPeriodViewModel extends ChangeNotifier{
             fiscalStart.month + i,
           );
           end = DateTime(start.year, start.month + 1, 0);
-          code = '$_fyCode-M${i+1}';
+          code = '$_fyCode-M${freq.toString().padLeft(2,"0")}';
           break;
 
         case PeriodFrequency.quarterly:
@@ -124,7 +125,7 @@ class AccountingPeriodViewModel extends ChangeNotifier{
             fiscalStart.month + (i * 3),
           );
           end = DateTime(start.year, start.month + 3, 0);
-          code = '$fyCode-Q${i+1}';
+          code = '$fyCode-Q${freq.toString().padLeft(2,"0")}';
           break;
 
         case PeriodFrequency.halfYear:
@@ -133,7 +134,7 @@ class AccountingPeriodViewModel extends ChangeNotifier{
             fiscalStart.month + (i * 6),
           );
           end = DateTime(start.year, start.month + 6, 0);
-          code = '$fyCode-H${i+1}';
+          code = '$fyCode-H${freq.toString().padLeft(2,"0")}';
           break;
 
         case PeriodFrequency.retail445:
@@ -148,14 +149,13 @@ class AccountingPeriodViewModel extends ChangeNotifier{
           end = start.add(
             Duration(days: weeks[i % 3] * 7 - 1),
           );
-          final freq = i + 1;
-          code = '$fyCode-P${freq.toString().padLeft(2)}.';
+          code = '$fyCode-P${freq.toString().padLeft(2,"0")}';
           break;
 
         case PeriodFrequency.customDateSpan:
           start = customStart;
           end = customEnd;
-          code = '$fyCode-Custom${i+1}';
+          code = '$fyCode-Custom${freq.toString().padLeft(2,"0")}';
           break;
       }
 
