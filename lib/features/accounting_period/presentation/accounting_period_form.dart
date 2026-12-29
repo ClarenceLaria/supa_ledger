@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:supa_ledger/core/database/tables/accounting_period.dart';
 import 'package:supa_ledger/features/accounting_period/domain/acc_period_repository.dart';
 import 'package:supa_ledger/features/accounting_period/domain/accounting_period.dart';
 
@@ -11,15 +12,42 @@ class AccountingPeriodViewModel extends ChangeNotifier{
 
   StreamSubscription<List<AccountingPeriodTable>>? _periodSubscription;
   List<AccountingPeriodTable>? _accountingPeriods;
+  AccountingPeriodTable? _customDatePeriod;
   bool _isLoading = false;
   String? _errorMessage;
 
   List<AccountingPeriodTable>? get accountingPeriod => _accountingPeriods;
+  AccountingPeriodTable? get customDatePeriod => _customDatePeriod;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
   // Accounting Period Form Variables
+  final int _selectedYear = DateTime.now().year;
+  int get selectedYear => _selectedYear;
+
+  dateProvider () {
+    _fyCode = 'FY$_selectedYear';
+  }
+
+  late  DateTime _fiscalStart = DateTime(_selectedYear, 1, 1);
+  late DateTime _customStart = DateTime(_selectedYear, 1, 1);
+  late DateTime _customEnd = DateTime(_selectedYear, 1, 31);
+
+  DateTime get fiscalStart => _fiscalStart;
+  DateTime get customStart => _customStart;
+  DateTime get customEnd => _customEnd;
+
   String? _title;
+  late String _fyCode;
+  late String _codePrefix = "$_fyCode-M";
+  PeriodFrequency _frequency = PeriodFrequency.monthly;
+  bool _autoOpenFirst = true;
+
+  String? get title => _title;
+  String? get fyCode => _fyCode;
+  String? get codePrefix => _codePrefix;
+  PeriodFrequency get frequency => _frequency;
+  bool get autoOpenFirst => _autoOpenFirst;
 
   void start () {
     if(_periodSubscription != null) return;
@@ -40,5 +68,130 @@ class AccountingPeriodViewModel extends ChangeNotifier{
         _errorMessage = 'Could not load Accounting Periods: $error';
       },
     );
+    dateProvider();
+    generatePeriods(_frequency);
+  }
+
+  void generatePeriods(PeriodFrequency freq) {
+    _frequency = freq;
+    notifyListeners();
+    final periods = <AccountingPeriodTable>[];
+    final createdAt = DateTime.now();
+
+    if (_frequency == PeriodFrequency.customDateSpan) {
+      final customPeriod = AccountingPeriodTable(
+          id: 0,
+          title: 'Custom Period',
+          periodCode: '$fyCode-Custom01',
+          startDate: customStart,
+          endDate: customEnd,
+          createdAt: createdAt,
+          status: _autoOpenFirst
+            ? AccountingPeriodStatus.open
+            : AccountingPeriodStatus.planned,
+          isOpeningPeriod: false,
+        );
+        _accountingPeriods = [customPeriod];
+        notifyListeners();
+    }
+
+    final count = switch (_frequency) {
+      PeriodFrequency.monthly => 12,
+      PeriodFrequency.quarterly => 4,
+      PeriodFrequency.halfYear => 2,
+      PeriodFrequency.retail445 => 12,
+      PeriodFrequency.customDateSpan => 1,
+    };
+
+    for (int i = 0; i < count; i++) {
+      late DateTime start;
+      late DateTime end;
+      late String code;
+
+      switch (_frequency) {
+        case PeriodFrequency.monthly:
+          start = DateTime(
+            fiscalStart.year,
+            fiscalStart.month + i,
+          );
+          end = DateTime(start.year, start.month + 1, 0);
+          code = '$_fyCode-M${i+1}';
+          break;
+
+        case PeriodFrequency.quarterly:
+          start = DateTime(
+            fiscalStart.year,
+            fiscalStart.month + (i * 3),
+          );
+          end = DateTime(start.year, start.month + 3, 0);
+          code = '$fyCode-Q${i+1}';
+          break;
+
+        case PeriodFrequency.halfYear:
+          start = DateTime(
+            fiscalStart.year,
+            fiscalStart.month + (i * 6),
+          );
+          end = DateTime(start.year, start.month + 6, 0);
+          code = '$fyCode-H${i+1}';
+          break;
+
+        case PeriodFrequency.retail445:
+          const weeks = [4, 4, 5];
+
+          start = i == 0
+              ? fiscalStart
+              : periods.last.endDate.add(
+                  const Duration(days: 1),
+                );
+
+          end = start.add(
+            Duration(days: weeks[i % 3] * 7 - 1),
+          );
+          final freq = i + 1;
+          code = '$fyCode-P${freq.toString().padLeft(2)}.';
+          break;
+
+        case PeriodFrequency.customDateSpan:
+          start = customStart;
+          end = customEnd;
+          code = '$fyCode-Custom${i+1}';
+          break;
+      }
+
+      periods.add(
+        AccountingPeriodTable(
+          id: 0,
+          title: 'Period ${i + 1}',
+          periodCode: code,
+          startDate: start,
+          endDate: end,
+          createdAt: createdAt,
+          status: _autoOpenFirst && i == 0
+        ? AccountingPeriodStatus.open
+        : AccountingPeriodStatus.planned,
+          isOpeningPeriod: false,
+        ),
+      );
+    }
+
+    _accountingPeriods = periods;
+    notifyListeners();
+  }
+
+  void setCustomStart(DateTime date) {
+    _customStart = date;
+  }
+
+  void setCustomEnd(DateTime date) {
+    _customEnd = date;
+  }
+
+  void setFiscalStart(DateTime date) {
+    _fiscalStart = date;
+  }
+
+  void setAutoOpen(bool value){
+    _autoOpenFirst = value;
   }
 }
