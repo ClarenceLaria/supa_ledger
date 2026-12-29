@@ -7,12 +7,14 @@ class PeriodNamingSettings extends StatelessWidget {
   final TextEditingController controller;
   final bool autoOpen;
   final ValueChanged<bool> onAutoOpenChanged;
+  final ValueChanged<String> onCodePrefixChange;
 
   const PeriodNamingSettings({
     super.key,
     required this.controller,
     required this.autoOpen,
     required this.onAutoOpenChanged,
+    required this.onCodePrefixChange,
   });
 
   @override
@@ -28,6 +30,7 @@ class PeriodNamingSettings extends StatelessWidget {
                 child: TextFieldWidget(
                   hintText: 'FY2025-M',
                   controller: controller,
+                  onChanged: (value) => onCodePrefixChange(value),
                 ),
               ),
               const SizedBox(width: 8),

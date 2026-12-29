@@ -27,6 +27,13 @@ class _BulkFiscalPeriodTabState
   TextEditingController prefixController = TextEditingController(text: 'FY2026-M');
 
   @override
+  void initState() {
+    super.initState();
+    final provider = context.read<AccountingPeriodViewModel>();
+    yearController.text = provider.fyCode!;
+    prefixController.text = provider.codePrefix!;
+  }
+  @override
   void dispose() {
     yearController.dispose();
     prefixController.dispose();
@@ -38,10 +45,6 @@ class _BulkFiscalPeriodTabState
 
     return Consumer<AccountingPeriodViewModel>(
       builder: (context, provider, child) {
-        if(provider.fyCode != null && provider.codePrefix != null) {
-          yearController.text = provider.fyCode!;
-          prefixController.text = provider.codePrefix!;
-        }
         return LayoutBuilder(
           builder: (context, constraints) {
             final wide = constraints.maxWidth >= 850;
@@ -77,14 +80,10 @@ class _BulkFiscalPeriodTabState
                   PeriodNamingSettings(
                     controller: prefixController,
                     autoOpen: provider.autoOpenFirst,
+                    onCodePrefixChange: (value) => provider.setCodePrefix(value),
                     onAutoOpenChanged: (value) => provider.setAutoOpen(value)
                   ),
                   const SizedBox(height:20),
-                  // FilledButton.icon(
-                  //   onPressed: () => widget.onGenerate?.call(periods),
-                  //   icon: const Icon(Icons.calendar_month),
-                  //   label: const Text('Generate Full Fiscal Year'),
-                  // ),
                 ],
               ),
             );

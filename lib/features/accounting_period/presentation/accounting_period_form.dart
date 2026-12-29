@@ -191,17 +191,31 @@ class AccountingPeriodViewModel extends ChangeNotifier{
 
   void setCustomStart(DateTime date) {
     _customStart = date;
+    notifyListeners();
   }
 
   void setCustomEnd(DateTime date) {
     _customEnd = date;
+    notifyListeners();
   }
 
   void setFiscalStart(DateTime date) {
     _fiscalStart = date;
+    notifyListeners();
   }
 
   void setAutoOpen(bool value){
     _autoOpenFirst = value;
+    notifyListeners();
+  }
+
+  void setCodePrefix(String code){
+    _codePrefix = code;
+    notifyListeners();
+  }
+
+    void setFyCode(String code){
+    _fyCode = code;
+    notifyListeners();
   }
 }
