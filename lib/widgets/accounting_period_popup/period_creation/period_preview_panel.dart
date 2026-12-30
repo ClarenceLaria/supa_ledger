@@ -47,7 +47,7 @@ class PeriodPreviewPanel extends StatelessWidget {
             children: [
               Expanded(
                 flex: 4,
-                child: _heading(context, 'CODE & PERIOD'),
+                child: _heading(context, 'CODE & TITLE'),
               ),
               Expanded(
                 flex: 3,

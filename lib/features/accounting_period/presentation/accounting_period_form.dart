@@ -43,12 +43,14 @@ class AccountingPeriodViewModel extends ChangeNotifier{
   DateTime get customStart => _customStart;
   DateTime get customEnd => _customEnd;
 
+  String? _buttonText;
   String? _title;
   late String _fyCode;
   late String _codePrefix;
   PeriodFrequency _frequency = PeriodFrequency.monthly;
   bool _autoOpenFirst = true;
 
+  String? get buttonText => _buttonText;
   String? get title => _title;
   String? get fyCode => _fyCode;
   String? get codePrefix => _codePrefix;
@@ -75,6 +77,7 @@ class AccountingPeriodViewModel extends ChangeNotifier{
       },
     );
     dateProvider();
+    _buttonText = generateButtonText(_frequency);
     _codePrefix = generateDefaultPrefix(_frequency);
     _prefixController.text = _codePrefix;
     _yearController.text = _fyCode;
@@ -88,6 +91,16 @@ class AccountingPeriodViewModel extends ChangeNotifier{
       PeriodFrequency.halfYear => '$_fyCode-H',
       PeriodFrequency.retail445 => '$_fyCode-P',
       PeriodFrequency.customDateSpan => '$_fyCode-Custom',
+    };
+  }
+
+  String generateButtonText(PeriodFrequency frequency) {
+    return switch (frequency) {
+      PeriodFrequency.monthly => 'Generate 12 Periods ($_fyCode)',
+      PeriodFrequency.quarterly => 'Generate 4 Periods ($_fyCode)',
+      PeriodFrequency.halfYear => 'Generate 2 Periods ($_fyCode)',
+      PeriodFrequency.retail445 => 'Generate 12 Periods ($_fyCode)',
+      PeriodFrequency.customDateSpan => 'Generate 1 Period ($_fyCode)',
     };
   }
 
@@ -170,10 +183,12 @@ class AccountingPeriodViewModel extends ChangeNotifier{
           continue;
       }
 
+      final title = generateReportTitle(frequency: _frequency, startDate: start, endDate: end);
+
       periods.add(
         AccountingPeriodTable(
           id: 0,
-          title: 'Period ${i + 1}',
+          title: title,
           periodCode: '$_codePrefix$periodNumber',
           startDate: start,
           endDate: end,
@@ -190,9 +205,52 @@ class AccountingPeriodViewModel extends ChangeNotifier{
     notifyListeners();
   }
 
+String generateReportTitle({
+    required PeriodFrequency frequency,
+    required DateTime startDate,
+    required DateTime endDate,
+  }) {
+  final formattedEndDate =
+      '${monthName(endDate.month)} ${endDate.day}, ${endDate.year}';
+
+  switch (frequency) {
+    case PeriodFrequency.monthly:
+    case PeriodFrequency.retail445:
+      return 'For the Month Ended $formattedEndDate';
+
+    case PeriodFrequency.quarterly:
+    case PeriodFrequency.halfYear:
+      return 'For the ${frequency == PeriodFrequency.quarterly ? 'Three' : 'Six'} '
+          'Months Ended $formattedEndDate';
+
+    case PeriodFrequency.customDateSpan:
+      return 'For the Period Ended $formattedEndDate';
+  }
+}
+
+String monthName(int month) {
+  const months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
+
+  return months[month - 1];
+}
+
   void setFrequency (PeriodFrequency freq) {
     _frequency = freq;
-    _codePrefix = generateDefaultPrefix(frequency);
+    _codePrefix = generateDefaultPrefix(_frequency);
+    _buttonText = generateButtonText(_frequency);
     generatePeriods();
     notifyListeners();
   }
