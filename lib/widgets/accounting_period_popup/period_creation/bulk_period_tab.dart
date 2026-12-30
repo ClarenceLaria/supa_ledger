@@ -17,22 +17,13 @@ class BulkFiscalPeriodTab extends StatefulWidget {
   });
 
   @override
-  State<BulkFiscalPeriodTab> createState() =>
-      _BulkFiscalPeriodTabState();
+  State<BulkFiscalPeriodTab> createState() => _BulkFiscalPeriodTabState();
 }
 
-class _BulkFiscalPeriodTabState
-    extends State<BulkFiscalPeriodTab> {
+class _BulkFiscalPeriodTabState extends State<BulkFiscalPeriodTab> {
   TextEditingController yearController = TextEditingController(text: 'FY2026');
   TextEditingController prefixController = TextEditingController(text: 'FY2026-M');
 
-  @override
-  void initState() {
-    super.initState();
-    final provider = context.read<AccountingPeriodViewModel>();
-    yearController.text = provider.fyCode!;
-    prefixController.text = provider.codePrefix!;
-  }
   @override
   void dispose() {
     yearController.dispose();
@@ -42,9 +33,12 @@ class _BulkFiscalPeriodTabState
 
   @override
   Widget build(BuildContext context) {
-
     return Consumer<AccountingPeriodViewModel>(
       builder: (context, provider, child) {
+        if(provider.fyCode != null && provider.codePrefix != null) {
+          yearController.text = provider.fyCode!;
+          prefixController.text = provider.codePrefix!;
+        }
         return LayoutBuilder(
           builder: (context, constraints) {
             final wide = constraints.maxWidth >= 850;
@@ -65,7 +59,7 @@ class _BulkFiscalPeriodTabState
                   const SizedBox(height: 4),
                   PeriodFrequencySelector(
                     selected: provider.frequency,
-                    onChanged: (value) => provider.generatePeriods(value),
+                    onChanged: (value) => provider.setFrequency(value),
                   ),
                   if (provider.frequency == PeriodFrequency.customDateSpan) ...[
                     const SizedBox(height: 4),

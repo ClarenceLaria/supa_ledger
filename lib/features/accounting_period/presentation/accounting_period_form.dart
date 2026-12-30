@@ -69,20 +69,29 @@ class AccountingPeriodViewModel extends ChangeNotifier{
       },
     );
     dateProvider();
-    generatePeriods(_frequency);
+    _codePrefix = generateDefaultPrefix(_frequency);
+    generatePeriods();
   }
 
-  void generatePeriods(PeriodFrequency freq) {
-    _frequency = freq;
-    notifyListeners();
+  String generateDefaultPrefix(PeriodFrequency frequency) {
+    return switch (frequency) {
+      PeriodFrequency.monthly => '$_fyCode-M',
+      PeriodFrequency.quarterly => '$_fyCode-Q',
+      PeriodFrequency.halfYear => '$_fyCode-H',
+      PeriodFrequency.retail445 => '$_fyCode-P',
+      PeriodFrequency.customDateSpan => '$_fyCode-Custom',
+    };
+  }
+
+  void generatePeriods() {
     final periods = <AccountingPeriodTable>[];
     final createdAt = DateTime.now();
 
     if (_frequency == PeriodFrequency.customDateSpan) {
-      final customPeriod = AccountingPeriodTable(
+      periods.add(AccountingPeriodTable(
           id: 0,
           title: 'Custom Period',
-          periodCode: '$fyCode-Custom01',
+          periodCode: '${_codePrefix}01',
           startDate: customStart,
           endDate: customEnd,
           createdAt: createdAt,
@@ -90,9 +99,11 @@ class AccountingPeriodViewModel extends ChangeNotifier{
             ? AccountingPeriodStatus.open
             : AccountingPeriodStatus.planned,
           isOpeningPeriod: false,
-        );
-        _accountingPeriods = [customPeriod];
+        )
+      );
+        _accountingPeriods = periods;
         notifyListeners();
+        return;
     }
 
     final count = switch (_frequency) {
@@ -106,8 +117,7 @@ class AccountingPeriodViewModel extends ChangeNotifier{
     for (int i = 0; i < count; i++) {
       late DateTime start;
       late DateTime end;
-      late String code;
-      final freq = i + 1;
+      final periodNumber = (i + 1).toString().padLeft(2, "0");
 
       switch (_frequency) {
         case PeriodFrequency.monthly:
@@ -116,9 +126,6 @@ class AccountingPeriodViewModel extends ChangeNotifier{
             fiscalStart.month + i,
           );
           end = DateTime(start.year, start.month + 1, 0);
-          code = '$_fyCode-M${freq.toString().padLeft(2,"0")}';
-          _codePrefix = "$_fyCode-M";
-          notifyListeners();
           break;
 
         case PeriodFrequency.quarterly:
@@ -127,9 +134,6 @@ class AccountingPeriodViewModel extends ChangeNotifier{
             fiscalStart.month + (i * 3),
           );
           end = DateTime(start.year, start.month + 3, 0);
-          code = '$fyCode-Q${freq.toString().padLeft(2,"0")}';
-          _codePrefix = "$_fyCode-Q";
-          notifyListeners();
           break;
 
         case PeriodFrequency.halfYear:
@@ -138,9 +142,6 @@ class AccountingPeriodViewModel extends ChangeNotifier{
             fiscalStart.month + (i * 6),
           );
           end = DateTime(start.year, start.month + 6, 0);
-          code = '$fyCode-H${freq.toString().padLeft(2,"0")}';
-          _codePrefix = "$_fyCode-H";
-          notifyListeners();
           break;
 
         case PeriodFrequency.retail445:
@@ -155,25 +156,17 @@ class AccountingPeriodViewModel extends ChangeNotifier{
           end = start.add(
             Duration(days: weeks[i % 3] * 7 - 1),
           );
-          code = '$fyCode-P${freq.toString().padLeft(2,"0")}';
-          _codePrefix = "$_fyCode-P";
-          notifyListeners();
           break;
 
         case PeriodFrequency.customDateSpan:
-          start = customStart;
-          end = customEnd;
-          code = '$fyCode-Custom${freq.toString().padLeft(2,"0")}';
-          _codePrefix = "$_fyCode-Custom";
-          notifyListeners();
-          break;
+          continue;
       }
 
       periods.add(
         AccountingPeriodTable(
           id: 0,
           title: 'Period ${i + 1}',
-          periodCode: code,
+          periodCode: '$_codePrefix$periodNumber',
           startDate: start,
           endDate: end,
           createdAt: createdAt,
@@ -186,6 +179,13 @@ class AccountingPeriodViewModel extends ChangeNotifier{
     }
 
     _accountingPeriods = periods;
+    notifyListeners();
+  }
+
+  void setFrequency (PeriodFrequency freq) {
+    _frequency = freq;
+    _codePrefix = generateDefaultPrefix(frequency);
+    generatePeriods();
     notifyListeners();
   }
 
@@ -209,12 +209,13 @@ class AccountingPeriodViewModel extends ChangeNotifier{
     notifyListeners();
   }
 
-  void setCodePrefix(String code){
-    _codePrefix = code;
+  void setCodePrefix(String prefix){
+    _codePrefix = prefix;
+    generatePeriods();
     notifyListeners();
   }
 
-    void setFyCode(String code){
+  void setFyCode(String code){
     _fyCode = code;
     notifyListeners();
   }
