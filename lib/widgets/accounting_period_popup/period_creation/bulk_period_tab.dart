@@ -21,24 +21,15 @@ class BulkFiscalPeriodTab extends StatefulWidget {
 }
 
 class _BulkFiscalPeriodTabState extends State<BulkFiscalPeriodTab> {
-  TextEditingController yearController = TextEditingController(text: 'FY2026');
-  TextEditingController prefixController = TextEditingController(text: 'FY2026-M');
-
-  @override
-  void dispose() {
-    yearController.dispose();
-    prefixController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     return Consumer<AccountingPeriodViewModel>(
       builder: (context, provider, child) {
-        if(provider.fyCode != null && provider.codePrefix != null) {
-          yearController.text = provider.fyCode!;
-          prefixController.text = provider.codePrefix!;
-        }
+        // if(provider.fyCode != null && provider.codePrefix != null) {
+        //   yearController.text = provider.fyCode!;
+        //   prefixController.text = provider.codePrefix!;
+        // }
         return LayoutBuilder(
           builder: (context, constraints) {
             final wide = constraints.maxWidth >= 850;
@@ -52,7 +43,7 @@ class _BulkFiscalPeriodTabState extends State<BulkFiscalPeriodTab> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   FiscalYearDetails(
-                    controller: yearController,
+                    controller: provider.yearController,
                     startDate: provider.fiscalStart,
                     onDateChanged: (date) => provider.setFiscalStart(date)
                   ),
@@ -72,7 +63,7 @@ class _BulkFiscalPeriodTabState extends State<BulkFiscalPeriodTab> {
                   ],
                   const SizedBox(height: 12),
                   PeriodNamingSettings(
-                    controller: prefixController,
+                    controller: provider.prefixController,
                     autoOpen: provider.autoOpenFirst,
                     onCodePrefixChange: (value) => provider.setCodePrefix(value),
                     onAutoOpenChanged: (value) => provider.setAutoOpen(value)

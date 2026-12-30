@@ -10,6 +10,12 @@ class AccountingPeriodViewModel extends ChangeNotifier{
 
   final AccPeriodRepository _repository;
 
+  final TextEditingController _yearController = TextEditingController();
+  final TextEditingController _prefixController = TextEditingController();
+
+  TextEditingController get yearController => _yearController;
+  TextEditingController get prefixController => _prefixController;
+
   StreamSubscription<List<AccountingPeriodTable>>? _periodSubscription;
   List<AccountingPeriodTable>? _accountingPeriods;
   AccountingPeriodTable? _customDatePeriod;
@@ -70,6 +76,8 @@ class AccountingPeriodViewModel extends ChangeNotifier{
     );
     dateProvider();
     _codePrefix = generateDefaultPrefix(_frequency);
+    _prefixController.text = _codePrefix;
+    _yearController.text = _fyCode;
     generatePeriods();
   }
 
